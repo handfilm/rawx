@@ -50,16 +50,7 @@
     </div>
   </div>
 
-  <!-- 2. CUSTOM MAGNETIC RETICLE CURSOR ((pointer:fine) only) -->
-  <div id="rawx-cursor" aria-hidden="true">
-    <span class="cursor-ring"></span>
-    <span class="cursor-crosshair-h"></span>
-    <span class="cursor-crosshair-v"></span>
-    <span class="cursor-core"></span>
-    <span class="cursor-pill">DISCOVER</span>
-  </div>
-
-  <!-- 3. MINIMAL LUXURY HEADER -->
+  <!-- 2. MINIMAL LUXURY HEADER -->
   <header class="rawx-header">
     <div class="header-left">
       <button
@@ -68,7 +59,6 @@
         class="menu-trigger"
         aria-expanded="false"
         aria-controls="rawx-menu-curtain"
-        data-mag
       >
         <span class="menu-lines" aria-hidden="true">
           <span></span>
@@ -78,7 +68,7 @@
       </button>
     </div>
 
-    <a href="#hero" class="header-crest" aria-label="RAWx Master Atelier Home" data-mag>
+    <a href="#hero" class="header-crest" aria-label="RAWx Master Atelier Home">
       <svg class="header-crest-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect x="2" y="2" width="28" height="28" stroke="#242424" stroke-width="1.2"/>
         <path d="M8 24V8H17.5C20.2 8 22 9.5 22 12C22 14.3 20.5 15.8 18 16.2L22.5 24" stroke="#f4f3ef" stroke-width="1.6"/>
@@ -89,14 +79,13 @@
     </a>
 
     <div class="header-right">
-      <a href="/me-main/" class="header-link" data-mag>THE ARCHITECT</a>
-      <a href="/articles-main/" class="header-link" data-mag>JOURNAL</a>
+      <a href="/me-main/" class="header-link">THE ARCHITECT</a>
+      <a href="/articles-main/" class="header-link">JOURNAL</a>
       <button
         type="button"
         class="header-commission-btn"
         data-commission-trigger="true"
         data-wing="/hub-main/"
-        data-mag
       >
         <span class="btn-pulse-dot" aria-hidden="true"></span>
         <span>72H PROTOTYPE</span>
@@ -104,7 +93,7 @@
     </div>
   </header>
 
-  <!-- STAGGERED 4-PILLAR CURTAIN MENU -->
+  <!-- 3. STAGGERED 4-PILLAR CURTAIN MENU -->
   <div id="rawx-menu-curtain" aria-hidden="true" role="dialog" aria-label="RAWx Architectural Directory">
     <div class="curtain-shell">
       <nav class="curtain-pillars" aria-label="4-Pillar Navigation">
@@ -112,6 +101,7 @@
         <div
           class="pillar-block"
           data-preview-img="/rawx-root/media/capsule-tension.jpg"
+          data-preview-fallback="/assets/legacy/rwx-03.jpg"
           data-preview-tag="PILLAR 01 // DHAKA FLOOR 01–03"
           data-preview-title="Bespoke Atelier &amp; 14 Live Wings"
           data-preview-desc="MOQ 120 pcs · 7–12 days sampling · 72H prototype turnaround · Ready to produce 1,000 meters of any fabric in 3 days."
@@ -124,27 +114,28 @@
             <span class="pillar-meta">14 LIVE PRODUCTION WINGS</span>
           </div>
           <div class="pillar-wings-grid">
-            <a href="/hub-main/" class="wing-route-link" data-preview-img="/rawx-root/media/capsule-tension.jpg" data-preview-tag="01.01 // MASTER HUB" data-preview-title="Atelier Central Hub" data-preview-desc="Central technical routing across all garment, leather, knitwear, and hardware engineering divisions."><span>Atelier Hub</span><span class="wing-route-arrow">&rarr;</span></a>
-            <a href="/rawx-lingerie-main/" class="wing-route-link" data-preview-img="/rawx-root/media/product-cage.jpg" data-preview-tag="01.02 // INTIMATES" data-preview-title="RAWx Lingerie Atelier" data-preview-desc="Ultrasonic bonded intimates and precision stretch engineering with zero seam deviation."><span>Lingerie</span><span class="wing-route-arrow">&rarr;</span></a>
-            <a href="/harness-main/" class="wing-route-link" data-preview-img="/rawx-root/media/hero-harness.jpg" data-preview-tag="01.03 // RESTRAINT" data-preview-title="Harness &amp; 316L Hardware" data-preview-desc="Bridle leather tension systems anchored by custom-milled brass and 316L stainless hardware."><span>Harness</span><span class="wing-route-arrow">&rarr;</span></a>
-            <a href="/jacket-main/" class="wing-route-link" data-preview-img="/rawx-root/media/hero-origin.jpg" data-preview-tag="01.04 // OUTERWEAR" data-preview-title="Architectural Jackets" data-preview-desc="Structured shell silhouettes engineered for multi-season durability and exact storm-seal tolerances."><span>Jacket Systems</span><span class="wing-route-arrow">&rarr;</span></a>
-            <a href="/bracelets-main/" class="wing-route-link" data-preview-img="/rawx-root/media/product-leather.jpg" data-preview-tag="01.05 // HARDWARE" data-preview-title="Hide &amp; Steel 316L" data-preview-desc="Marine-grade steel links fused with hand-burnished hide inserts."><span>Bracelets</span><span class="wing-route-arrow">&rarr;</span></a>
-            <a href="/leather-main/" class="wing-route-link" data-preview-img="/rawx-root/media/product-leather.jpg" data-preview-tag="01.06 // TANNERY" data-preview-title="Leather Craft Division" data-preview-desc="Full-grain hide cutting, skiving, and hand-creased architectural leather goods."><span>Leather Main</span><span class="wing-route-arrow">&rarr;</span></a>
-            <a href="/rawx-leather-main/" class="wing-route-link" data-preview-img="/rawx-root/media/product-leather.jpg" data-preview-tag="01.07 // STUDIO HIDE" data-preview-title="RAWx Leather Studio" data-preview-desc="Small-batch flagship leather outerwear and carry systems built to ±1.2mm tolerance."><span>RAWx Leather</span><span class="wing-route-arrow">&rarr;</span></a>
-            <a href="/rmg-main/" class="wing-route-link" data-preview-img="/rawx-root/media/capsule-tension.jpg" data-preview-tag="01.08 // SCALE FLOOR" data-preview-title="RMG Production Floor" data-preview-desc="Direct-from-floor manufacturing: MOQ 120 pcs and 1,000m fabric production readiness in 3 days."><span>RMG Bulk</span><span class="wing-route-arrow">&rarr;</span></a>
-            <a href="/apparel/" class="wing-route-link" data-preview-img="/rawx-root/media/product-bodysuit.jpg" data-preview-tag="01.09 // APPAREL" data-preview-title="Apparel Architecture" data-preview-desc="Compression knitwear, technical silhouettes, and modular layering systems."><span>Apparel</span><span class="wing-route-arrow">&rarr;</span></a>
-            <a href="/b2b-desk-main/" class="wing-route-link" data-preview-img="/rawx-root/media/capsule-tension.jpg" data-preview-tag="01.10 // TRADE DESK" data-preview-title="B2B Trade Desk" data-preview-desc="Private-label and OEM brand partnerships with 7–12 days sampling turnarounds."><span>B2B Desk</span><span class="wing-route-arrow">&rarr;</span></a>
-            <a href="/footwear-main/" class="wing-route-link" data-preview-img="/rawx-root/media/product-leather.jpg" data-preview-tag="01.11 // LASTED" data-preview-title="Footwear Atelier" data-preview-desc="Hand-lasted vegetable-tanned sandals and architectural vulcanized silhouettes."><span>Footwear</span><span class="wing-route-arrow">&rarr;</span></a>
-            <a href="/hat-main/" class="wing-route-link" data-preview-img="/assets/legacy/rwx-02.jpg" data-preview-tag="01.12 // HEADWEAR" data-preview-title="Structured Headwear" data-preview-desc="Six-panel heavyweight cotton and coated nylon caps calibrated for clean crown geometry."><span>Headwear</span><span class="wing-route-arrow">&rarr;</span></a>
-            <a href="/tee-main/" class="wing-route-link" data-preview-img="/assets/legacy/rwx-01.jpg" data-preview-tag="01.13 // 450 GSM" data-preview-title="450 GSM Heavy Jersey" data-preview-desc="Signature combed ring-spun 450 GSM dropped-shoulder knitwear built for zero distortion."><span>Heavy Tee</span><span class="wing-route-arrow">&rarr;</span></a>
-            <a href="/rawx-clothes-main/" class="wing-route-link" data-preview-img="/assets/legacy/rwx-04.jpg" data-preview-tag="01.14 // COLLECTION" data-preview-title="RAWx Garment Index" data-preview-desc="Unified seasonal clothing archive direct from our Dhaka manufacturing floor."><span>Clothes</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/hub-main/" class="wing-route-link" data-preview-img="/rawx-root/media/capsule-tension.jpg" data-preview-fallback="/assets/legacy/rwx-03.jpg" data-preview-tag="01.01 // MASTER HUB" data-preview-title="Atelier Central Hub" data-preview-desc="Central technical routing across all garment, leather, knitwear, and hardware engineering divisions."><span>Atelier Hub</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/rawx-lingerie-main/" class="wing-route-link" data-preview-img="/rawx-root/media/product-cage.jpg" data-preview-fallback="/rawx-root/media/product-bodysuit.jpg" data-preview-tag="01.02 // INTIMATES" data-preview-title="RAWx Lingerie Atelier" data-preview-desc="Ultrasonic bonded intimates and precision stretch engineering with zero seam deviation."><span>Lingerie</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/harness-main/" class="wing-route-link" data-preview-img="/harness-main/assets/images/harness-2%20(1).jpg" data-preview-fallback="/rawx-root/media/hero-harness.jpg" data-preview-tag="01.03 // RESTRAINT" data-preview-title="Harness &amp; 316L Hardware" data-preview-desc="Bridle leather tension systems anchored by custom-milled brass and 316L stainless hardware."><span>Harness</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/jacket-main/" class="wing-route-link" data-preview-img="/rawx-root/media/hero-origin.jpg" data-preview-fallback="/assets/legacy/rwx-09.jpg" data-preview-tag="01.04 // OUTERWEAR" data-preview-title="Architectural Jackets" data-preview-desc="Structured shell silhouettes engineered for multi-season durability and exact storm-seal tolerances."><span>Jacket Systems</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/bracelets-main/" class="wing-route-link" data-preview-img="/bracelets-main/assets/edge-hero.png" data-preview-fallback="/rawx-root/media/hero-harness.jpg" data-preview-tag="01.05 // HARDWARE" data-preview-title="Hide &amp; Steel 316L" data-preview-desc="Marine-grade steel links fused with hand-burnished hide inserts."><span>Bracelets</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/leather-main/" class="wing-route-link" data-preview-img="/bracelets-main/assets/embossed-collection.jpg" data-preview-fallback="/rawx-root/media/product-leather.jpg" data-preview-tag="01.06 // TANNERY" data-preview-title="Leather Craft Division" data-preview-desc="Full-grain hide cutting, skiving, and hand-creased architectural leather goods."><span>Leather Main</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/rawx-leather-main/" class="wing-route-link" data-preview-img="/bracelets-main/assets/family-flatlay.jpg" data-preview-fallback="/rawx-root/media/product-leather.jpg" data-preview-tag="01.07 // STUDIO HIDE" data-preview-title="RAWx Leather Studio" data-preview-desc="Small-batch flagship leather outerwear and carry systems built to ±1.2mm tolerance."><span>RAWx Leather</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/rmg-main/" class="wing-route-link" data-preview-img="/bracelets-main/assets/new/blackout-ctbx062.png" data-preview-fallback="/rawx-root/media/capsule-tension.jpg" data-preview-tag="01.08 // SCALE FLOOR" data-preview-title="RMG Production Floor" data-preview-desc="Direct-from-floor manufacturing: MOQ 120 pcs and 1,000m fabric production readiness in 3 days."><span>RMG Bulk</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/apparel/" class="wing-route-link" data-preview-img="/rawx-root/media/product-bodysuit.jpg" data-preview-fallback="/assets/legacy/rwx-08.jpg" data-preview-tag="01.09 // APPAREL" data-preview-title="Apparel Architecture" data-preview-desc="Compression knitwear, technical silhouettes, and modular layering systems."><span>Apparel</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/b2b-desk-main/" class="wing-route-link" data-preview-img="/bracelets-main/assets/new/style-hardware-guide.png" data-preview-fallback="/rawx-root/media/capsule-tension.jpg" data-preview-tag="01.10 // TRADE DESK" data-preview-title="B2B Trade Desk" data-preview-desc="Private-label and OEM brand partnerships with 7–12 days sampling turnarounds."><span>B2B Desk</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/footwear-main/" class="wing-route-link" data-preview-img="/rawx-root/media/product-leather.jpg" data-preview-fallback="/assets/legacy/rwx-06.jpg" data-preview-tag="01.11 // LASTED" data-preview-title="Footwear Atelier" data-preview-desc="Hand-lasted vegetable-tanned sandals and architectural vulcanized silhouettes."><span>Footwear</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/hat-main/" class="wing-route-link" data-preview-img="/assets/legacy/rwx-02.jpg" data-preview-fallback="/rawx-root/media/capsule-tension.jpg" data-preview-tag="01.12 // HEADWEAR" data-preview-title="Structured Headwear" data-preview-desc="Six-panel heavyweight cotton and coated nylon caps calibrated for clean crown geometry."><span>Headwear</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/tee-main/" class="wing-route-link" data-preview-img="/assets/legacy/rwx-01.jpg" data-preview-fallback="/assets/legacy/rwx-05.jpg" data-preview-tag="01.13 // 450 GSM" data-preview-title="450 GSM Heavy Jersey" data-preview-desc="Signature combed ring-spun 450 GSM dropped-shoulder knitwear built for zero distortion."><span>Heavy Tee</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/rawx-clothes-main/" class="wing-route-link" data-preview-img="/assets/legacy/rwx-04.jpg" data-preview-fallback="/assets/legacy/rwx-01.jpg" data-preview-tag="01.14 // COLLECTION" data-preview-title="RAWx Garment Index" data-preview-desc="Unified seasonal clothing archive direct from our Dhaka manufacturing floor."><span>Clothes</span><span class="wing-route-arrow">&rarr;</span></a>
           </div>
         </div>
 
         <!-- PILLAR 02 -->
         <div
           class="pillar-block"
-          data-preview-img="/rawx-root/media/hero-origin.jpg"
+          data-preview-img="/harness-main/assets/images/harness-2%20(10).jpg"
+          data-preview-fallback="/rawx-root/media/hero-origin.jpg"
           data-preview-tag="PILLAR 02 // CINEMA UNIT"
           data-preview-title="MOTION LAB &amp; HANDFILM"
           data-preview-desc="Director-led kinetic lookbooks, industrial process films, and optical textile studies by HANDFILM."
@@ -161,7 +152,8 @@
         <!-- PILLAR 03 -->
         <div
           class="pillar-block"
-          data-preview-img="/rawx-root/media/hero-harness.jpg"
+          data-preview-img="/bracelets-main/assets/buckle-macro.jpg"
+          data-preview-fallback="/rawx-root/media/hero-harness.jpg"
           data-preview-tag="PILLAR 03 // LEADERSHIP"
           data-preview-title="THE ARCHITECT (RAKIB HIMON)"
           data-preview-desc="Founder &amp; systems architect behind HANDS &amp; HEAD, uniting Bangladesh precision fabrication with digital directness."
@@ -178,7 +170,8 @@
         <!-- PILLAR 04 -->
         <div
           class="pillar-block"
-          data-preview-img="/rawx-root/media/product-bodysuit.jpg"
+          data-preview-img="/bracelets-main/assets/edge-detail-01.jpg"
+          data-preview-fallback="/rawx-root/media/product-bodysuit.jpg"
           data-preview-tag="PILLAR 04 // EDITORIAL"
           data-preview-title="JOURNAL &amp; MANIFESTO"
           data-preview-desc="Field essays on cutting accuracy, zero-markup brand economics, and supply-chain sovereignty."
@@ -200,6 +193,7 @@
             id="curtain-preview-img"
             class="curtain-preview-img"
             src="/rawx-root/media/capsule-tension.jpg"
+            data-fallback-src="/assets/legacy/rwx-03.jpg"
             alt="RAWx Dhaka Atelier Preview"
           >
           <div class="curtain-preview-overlay">
@@ -232,6 +226,7 @@
       <div class="hero-backdrop" aria-hidden="true">
         <img
           src="/rawx-root/media/hero-origin.jpg"
+          data-fallback-src="/assets/legacy/rwx-09.jpg"
           alt=""
           class="hero-backdrop-img"
         >
@@ -249,46 +244,84 @@
             <span class="hero-eyebrow-rule" aria-hidden="true"></span>
             VOICE OF THE MAKER // HERITAGE
           </span>
-          <a href="/rawx-motion-lab/" class="hero-motion-chip" data-cursor="PLAY REEL" data-mag>
+          <a href="/rawx-motion-lab/" class="hero-motion-chip">
             <span>HANDFILM // MOTION LAB</span>
             <span>&#9654;</span>
           </a>
         </div>
 
-        <div class="hero-center-copy">
-          <h1 class="hero-headline">
-            <span class="line-mask"><span class="line-inner">NO MARKUP FOR A NAME //</span></span>
-            <span class="line-mask"><span class="line-inner"><span class="hero-headline-serif">Zero-Deviation</span> APPAREL</span></span>
-          </h1>
+        <div class="hero-main-layout">
+          <div class="hero-center-copy">
+            <h1 class="hero-headline">
+              <span class="line-mask"><span class="line-inner">NO MARKUP FOR A NAME //</span></span>
+              <span class="line-mask"><span class="line-inner"><span class="hero-headline-serif">Zero-Deviation</span> APPAREL</span></span>
+            </h1>
 
-          <div class="hero-lead-row hero-reveal-fade">
-            <p class="hero-lead">
-              Direct from <strong>HANDS &amp; HEAD</strong> in Dhaka with cinema documentation by <strong>HANDFILM</strong>.
-              <strong>Ready to produce 1,000 meters of any fabric in 3 days</strong> — executing at <strong>MOQ 120 pcs</strong>,
-              <strong>7–12 days sampling</strong>, and <strong>72H prototype turnaround</strong>.
-            </p>
+            <div class="hero-lead-row hero-reveal-fade">
+              <p class="hero-lead">
+                Direct from <strong>HANDS &amp; HEAD</strong> in Dhaka with cinema documentation by <strong>HANDFILM</strong>.
+                <strong>Ready to produce 1,000 meters of any fabric in 3 days</strong> — executing at <strong>MOQ 120 pcs</strong>,
+                <strong>7–12 days sampling</strong>, and <strong>72H prototype turnaround</strong>.
+              </p>
 
-            <div class="hero-cta-cluster">
-              <a
-                href="#journey-showcase"
-                class="mag-pill-cta"
-                data-mag
-                data-cursor="DISCOVER"
-              >
-                <span>DISCOVER THE ATELIER</span>
-                <span>&darr;</span>
-              </a>
-              <button
-                type="button"
-                class="hero-secondary-cta"
-                data-commission-trigger="true"
-                data-wing="/hub-main/"
-                data-mag
-              >
-                <span>72H PROTOTYPE COMMISSION</span>
-                <span>&rarr;</span>
-              </button>
+              <div class="hero-cta-cluster">
+                <a href="#journey-showcase" class="mag-pill-cta">
+                  <span>DISCOVER THE ATELIER</span>
+                  <span>&darr;</span>
+                </a>
+                <button
+                  type="button"
+                  class="hero-secondary-cta"
+                  data-commission-trigger="true"
+                  data-wing="/hub-main/"
+                >
+                  <span>72H PROTOTYPE COMMISSION</span>
+                  <span>&rarr;</span>
+                </button>
+              </div>
             </div>
+          </div>
+
+          <!-- REAL SUB-DIRECTORY PHOTOGRAPHY FRAMES -->
+          <div class="hero-wing-frames hero-reveal-fade" aria-label="Live Sub-Directory Wing Frames">
+            <a href="/rawx-lingerie-main/" class="hero-wing-card">
+              <img
+                src="/rawx-root/media/product-cage.jpg"
+                data-fallback-src="/rawx-root/media/product-bodysuit.jpg"
+                alt="RAWx Lingerie Atelier Wing"
+              >
+              <span class="hero-wing-badge">INTIMATES · 72H</span>
+              <div class="hero-wing-overlay">
+                <span class="hero-wing-title">Lingerie Atelier</span>
+                <span class="hero-wing-route">/rawx-lingerie-main/ &rarr;</span>
+              </div>
+            </a>
+
+            <a href="/harness-main/" class="hero-wing-card">
+              <img
+                src="/harness-main/assets/images/harness-2%20(1).jpg"
+                data-fallback-src="/rawx-root/media/hero-harness.jpg"
+                alt="RAWx Harness & 316L Hardware Wing"
+              >
+              <span class="hero-wing-badge">HARNESS · 316L</span>
+              <div class="hero-wing-overlay">
+                <span class="hero-wing-title">Harness Systems</span>
+                <span class="hero-wing-route">/harness-main/ &rarr;</span>
+              </div>
+            </a>
+
+            <a href="/hub-main/" class="hero-wing-card hero-wing-card--wide">
+              <img
+                src="/rawx-root/media/capsule-tension.jpg"
+                data-fallback-src="/assets/legacy/rwx-03.jpg"
+                alt="HANDS & HEAD Dhaka Atelier Hub"
+              >
+              <span class="hero-wing-badge">DHAKA FLOOR 01–03</span>
+              <div class="hero-wing-overlay">
+                <span class="hero-wing-title">Atelier Central Hub &amp; Bracelets Hardware</span>
+                <span class="hero-wing-route">/hub-main/ · MOQ 120 PCS &rarr;</span>
+              </div>
+            </a>
           </div>
         </div>
 
@@ -331,7 +364,7 @@
       </div>
 
       <div class="qa-grid">
-        <div class="qa-radar-pane" data-cursor="INSPECT">
+        <div class="qa-radar-pane">
           <div class="qa-canvas-wrap">
             <canvas id="rawx-qa-radar" aria-label="RAWx 3-Node QA Telemetry Radar"></canvas>
           </div>
@@ -436,26 +469,32 @@
       <div id="journey-viewport" class="journey-viewport">
         <div id="journey-track" class="journey-track">
           <!-- CARD 1: BESPOKE ATELIER (72H) -->
-          <article class="journey-card" data-tilt data-cursor="DISCOVER">
+          <article class="journey-card">
             <div class="journey-card-media">
-              <img src="/rawx-root/media/capsule-tension.jpg" alt="RAWx Bespoke Atelier Floor in Dhaka" loading="lazy">
+              <img
+                src="/bracelets-main/assets/edge-hero.png"
+                data-fallback-src="/rawx-root/media/capsule-tension.jpg"
+                alt="RAWx Bespoke Atelier Floor & Hardware Wing"
+                loading="lazy"
+              >
               <span class="journey-card-index">01 // BESPOKE ATELIER (72H)</span>
+              <span class="journey-card-badge">MOQ 120 PCS · LIVE</span>
             </div>
             <div class="journey-card-body">
               <div>
                 <h3 class="journey-card-title">Bespoke Atelier &amp; Production Wings</h3>
                 <p class="journey-card-desc">
-                  Explore 14 specialized production wings spanning leather outerwear, tension harnesses, 316L steel hardware, 450 GSM knitwear, and RMG scaling at MOQ 120 pcs.
+                  Explore 14 specialized production wings spanning intimates, leather outerwear, tension harnesses, 316L steel hardware, 450 GSM knitwear, and RMG scaling at MOQ 120 pcs.
                 </p>
               </div>
               <div class="journey-wing-chips">
                 <a href="/hub-main/" class="journey-wing-chip">/hub-main/</a>
-                <a href="/jacket-main/" class="journey-wing-chip">/jacket-main/</a>
-                <a href="/harness-main/" class="journey-wing-chip">/harness-main/</a>
-                <a href="/rawx-leather-main/" class="journey-wing-chip">/rawx-leather-main/</a>
                 <a href="/rawx-lingerie-main/" class="journey-wing-chip">/rawx-lingerie-main/</a>
-                <a href="/tee-main/" class="journey-wing-chip">/tee-main/</a>
-                <a href="/b2b-desk-main/" class="journey-wing-chip">/b2b-desk-main/</a>
+                <a href="/jacket-main/" class="journey-wing-chip">/jacket-main/</a>
+                <a href="/leather-main/" class="journey-wing-chip">/leather-main/</a>
+                <a href="/bracelets-main/" class="journey-wing-chip">/bracelets-main/</a>
+                <a href="/harness-main/" class="journey-wing-chip">/harness-main/</a>
+                <a href="/rmg-main/" class="journey-wing-chip">/rmg-main/</a>
               </div>
               <div class="journey-card-actions">
                 <a href="/hub-main/" class="journey-primary-link">ENTER ATELIER HUB &rarr;</a>
@@ -464,7 +503,6 @@
                   class="journey-commission-trigger"
                   data-commission-trigger="true"
                   data-wing="/hub-main/"
-                  data-mag
                 >
                   72H PROTOTYPE
                 </button>
@@ -473,10 +511,16 @@
           </article>
 
           <!-- CARD 2: MOTION LAB (HANDFILM) -->
-          <article class="journey-card" data-tilt data-cursor="PLAY REEL">
+          <article class="journey-card">
             <div class="journey-card-media">
-              <img src="/rawx-root/media/hero-origin.jpg" alt="HANDFILM Motion Lab Editorial Reel" loading="lazy">
+              <img
+                src="/harness-main/assets/images/harness-2%20(10).jpg"
+                data-fallback-src="/rawx-root/media/hero-origin.jpg"
+                alt="HANDFILM Motion Lab Editorial Reel"
+                loading="lazy"
+              >
               <span class="journey-card-index">02 // MOTION LAB (HANDFILM)</span>
+              <span class="journey-card-badge">CINEMA REEL</span>
             </div>
             <div class="journey-card-body">
               <div>
@@ -497,7 +541,6 @@
                   class="journey-commission-trigger"
                   data-commission-trigger="true"
                   data-wing="/rawx-motion-lab/"
-                  data-mag
                 >
                   BOOK CAMPAIGN RUN
                 </button>
@@ -506,10 +549,16 @@
           </article>
 
           <!-- CARD 3: THE ARCHITECT (me-main) -->
-          <article class="journey-card" data-tilt data-cursor="DISCOVER">
+          <article class="journey-card">
             <div class="journey-card-media">
-              <img src="/rawx-root/media/hero-harness.jpg" alt="Rakib Himon Engineering Standards" loading="lazy">
+              <img
+                src="/bracelets-main/assets/buckle-macro.jpg"
+                data-fallback-src="/rawx-root/media/hero-harness.jpg"
+                alt="Rakib Himon Hardware Engineering Standards"
+                loading="lazy"
+              >
               <span class="journey-card-index">03 // THE ARCHITECT (me-main)</span>
+              <span class="journey-card-badge">FOUNDER · ARCHITECT</span>
             </div>
             <div class="journey-card-body">
               <div>
@@ -531,7 +580,6 @@
                   class="journey-commission-trigger"
                   data-commission-trigger="true"
                   data-wing="/b2b-desk-main/"
-                  data-mag
                 >
                   DIRECT INQUIRY
                 </button>
@@ -540,10 +588,16 @@
           </article>
 
           <!-- CARD 4: THE JOURNAL (articles-main) -->
-          <article class="journey-card" data-tilt data-cursor="DISCOVER">
+          <article class="journey-card">
             <div class="journey-card-media">
-              <img src="/rawx-root/media/product-bodysuit.jpg" alt="RAWx Engineering Journal" loading="lazy">
+              <img
+                src="/bracelets-main/assets/edge-detail-01.jpg"
+                data-fallback-src="/rawx-root/media/product-bodysuit.jpg"
+                alt="RAWx Engineering Journal & Textile Telemetry"
+                loading="lazy"
+              >
               <span class="journey-card-index">04 // THE JOURNAL (articles-main)</span>
+              <span class="journey-card-badge">EDITORIAL</span>
             </div>
             <div class="journey-card-body">
               <div>
@@ -564,7 +618,6 @@
                   class="journey-commission-trigger"
                   data-commission-trigger="true"
                   data-wing="/articles-main/"
-                  data-mag
                 >
                   REQUEST SPEC BRIEF
                 </button>
@@ -605,7 +658,7 @@
       </div>
 
       <div id="specimen-grid" class="specimen-grid" aria-live="polite">
-        <!-- Populated dynamically by /rawx-root/rawx.js from /api/products + fallback specimens -->
+        <!-- Populated dynamically by /rawx-root/rawx.js from /api/products + real sub-directory photography -->
       </div>
     </section>
   </main>
@@ -724,6 +777,8 @@
             <option value="/rawx-lingerie-main/ · Lingerie Atelier">01 // RAWx Lingerie (/rawx-lingerie-main/)</option>
             <option value="/harness-main/ · Harness &amp; 316L Hardware">01 // Harness Architecture (/harness-main/)</option>
             <option value="/jacket-main/ · Structural Jacket Studio">01 // Jacket Systems (/jacket-main/)</option>
+            <option value="/bracelets-main/ · 316L Hardware &amp; Hide">01 // Bracelets Hardware (/bracelets-main/)</option>
+            <option value="/leather-main/ · Leather Main Division">01 // Leather Main (/leather-main/)</option>
             <option value="/rawx-leather-main/ · Leather &amp; Hide">01 // RAWx Leather (/rawx-leather-main/)</option>
             <option value="/tee-main/ · 450 GSM Heavy Jersey">01 // 450 GSM Heavy Tee (/tee-main/)</option>
             <option value="/rmg-main/ · RMG 1,000m Fabric Sprint">01 // RMG Production Floor (/rmg-main/)</option>
@@ -769,7 +824,7 @@
           ></textarea>
         </div>
 
-        <button id="commission-submit-btn" type="submit" class="drawer-submit-btn" data-mag>
+        <button id="commission-submit-btn" type="submit" class="drawer-submit-btn">
           TRANSMIT 72H COMMISSION
         </button>
 
