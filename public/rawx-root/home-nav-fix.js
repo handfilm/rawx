@@ -1,14 +1,14 @@
-(function() {
+﻿(function() {
   // Clean UTF-8 mojibake across visible text
   function cleanUTF8(root) {
     const walker = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, null, false);
     let node;
     while ((node = walker.nextNode())) {
-      if (node.nodeValue && (node.nodeValue.includes('') || node.nodeValue.includes('â'))) {
+      if (node.nodeValue && (node.nodeValue.includes('Â') || node.nodeValue.includes('â'))) {
         node.nodeValue = node.nodeValue
-          .replace(/±/g, '±').replace(/·/g, '·').replace(/°/g, '°')
-          .replace(/—/g, '—').replace(/–/g, '–').replace(/→/g, '→')
-          .replace(//g, '');
+          .replace(/Â±/g, '±').replace(/Â·/g, '·').replace(/Â°/g, '°')
+          .replace(/â€”/g, '—').replace(/â€“/g, '–').replace(/â†’/g, '→')
+          .replace(/Â/g, '');
       }
     }
   }
