@@ -1,9 +1,9 @@
 /* ==========================================================================
-   RAWx // EXTREME UI MOTION, VIDEO-SATURATED ENGINE & LIVE D1 COMMERCE
+   RAWx // EXTREME UI MOTION, RAWxLocalBrain & STORY-DRIVEN VIDEO ENGINE
    GSAP 3 + ScrollTrigger + Lenis Smooth Scroll
-   Fast Native OS Cursor · Zero Blank Blocks Self-Healing UI
-   Verified Cloudflare Media Manifest + Intersection-Gated Video Saturation
-   Dual-Track Commission Drawer + Quick-Inspect Specimen Sheet
+   Fast Native OS Cursor · Zero White/Unstyled Screen Guarantee
+   Facial & Hip Story-Driven Short Video Loops · 60fps 200px Viewport Gating
+   LocalStorage + IndexedDB Manifest Cache · Dual-Track & Quick-Inspect Drawers
    ========================================================================== */
 
 (function () {
@@ -12,6 +12,9 @@
   var INGEST_URL = 'https://admin.handsandhead.com/api/ingest/event';
   var PROD_ORIGIN = 'https://rawx.handsandhead.com';
   var MANIFEST_URL = '/rawx-root/media-manifest.json';
+  var LS_CACHE_KEY = 'rawx_manifest_cache_v1';
+  var IDB_NAME = 'rawx_media_db';
+  var IDB_STORE = 'manifests';
   var WHATSAPP_NUMBER = '8801700000000';
 
   var prefersReducedMotion =
@@ -158,21 +161,24 @@
         fallback: '/rawx-root/media/product-leather.jpg',
         video: '/rawx-lingerie-main/assets/videos/generated_video (28).mp4',
         wing: '/leather-main/',
-        flashGroup: 'leather'
+        flashGroup: 'leather',
+        frameClass: 'frame-hip'
       },
       {
         src: '/rawx-leather-main/assets/categories/bag.jpg',
         fallback: '/rawx-root/media/product-leather.jpg',
         video: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (2).mp4',
         wing: '/rawx-leather-main/',
-        flashGroup: 'leather'
+        flashGroup: 'leather',
+        frameClass: 'frame-facial'
       },
       {
         src: '/bracelets-main/assets/embossed-collection.jpg',
         fallback: '/rawx-root/media/product-leather.jpg',
         video: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (3).mp4',
         wing: '/bracelets-main/',
-        flashGroup: 'bracelets'
+        flashGroup: 'bracelets',
+        frameClass: 'frame-hip'
       }
     ],
     harness: [
@@ -181,21 +187,24 @@
         fallback: '/rawx-root/media/hero-harness.jpg',
         video: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (5).mp4',
         wing: '/harness-main/',
-        flashGroup: 'harness'
+        flashGroup: 'harness',
+        frameClass: 'frame-hip'
       },
       {
         src: '/harness-main/assets/images/rawx-harness (1).webp',
         fallback: '/rawx-root/media/hero-harness.jpg',
         video: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (6).mp4',
         wing: '/harness-main/',
-        flashGroup: 'harness'
+        flashGroup: 'harness',
+        frameClass: 'frame-hip'
       },
       {
         src: '/bracelets-main/assets/edge-hero.png',
         fallback: '/rawx-root/media/hero-harness.jpg',
         video: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (7).mp4',
         wing: '/bracelets-main/',
-        flashGroup: 'bracelets'
+        flashGroup: 'bracelets',
+        frameClass: 'frame-facial'
       }
     ],
     outerwear: [
@@ -204,21 +213,24 @@
         fallback: '/rawx-root/media/capsule-tension.jpg',
         video: '/rawx-lingerie-main/assets/videos/ash (1).mp4',
         wing: '/jacket-main/',
-        flashGroup: 'jacket'
+        flashGroup: 'jacket',
+        frameClass: 'frame-facial'
       },
       {
         src: '/rmg-main/IMG_COM_202606271706444130.webp',
         fallback: '/rawx-root/media/capsule-tension.jpg',
         video: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (8).mp4',
         wing: '/rmg-main/',
-        flashGroup: 'rmg'
+        flashGroup: 'rmg',
+        frameClass: 'frame-hip'
       },
       {
         src: '/hub-main/assets/rawx-denim.jpg',
         fallback: '/rawx-root/media/hero-origin.jpg',
         video: '/rawx-lingerie-main/assets/videos/rawx-intro.mp4',
         wing: '/hub-main/',
-        flashGroup: 'hub'
+        flashGroup: 'hub',
+        frameClass: 'frame-facial'
       }
     ],
     performance: [
@@ -227,26 +239,29 @@
         fallback: '/rawx-root/media/product-cage.jpg',
         video: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (1).mp4',
         wing: '/rawx-lingerie-main/',
-        flashGroup: 'lingerie'
+        flashGroup: 'lingerie',
+        frameClass: 'frame-facial'
       },
       {
         src: '/rawx-lingerie-main/assets/images/2set (1).webp',
         fallback: '/rawx-root/media/product-bodysuit.jpg',
         video: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (4).mp4',
         wing: '/rawx-lingerie-main/',
-        flashGroup: 'lingerie'
+        flashGroup: 'lingerie',
+        frameClass: 'frame-hip'
       },
       {
         src: '/hub-main/assets/rooftop-campaign.png',
         fallback: '/rawx-root/media/hero-origin.jpg',
         video: '/rawx-lingerie-main/assets/videos/kareena-k (1).mp4',
         wing: '/rawx-motion-lab/',
-        flashGroup: 'hub'
+        flashGroup: 'hub',
+        frameClass: 'frame-facial'
       }
     ]
   };
 
-  /* ---------- INITIAL VERIFIED MANIFEST CATALOG (8 BALANCED ROWS) ---------- */
+  /* ---------- INITIAL VERIFIED MANIFEST CATALOG (FACIAL & HIP STORY SEQUENCE) ---------- */
   var FALLBACK_SPECIMENS = [
     {
       id: 1,
@@ -259,7 +274,8 @@
       fallback_url: '/rawx-root/media/product-leather.jpg',
       video_url: '/rawx-lingerie-main/assets/videos/generated_video (28).mp4',
       wing: '/leather-main/',
-      flashGroup: 'leather'
+      flashGroup: 'leather',
+      frameClass: 'frame-hip'
     },
     {
       id: 2,
@@ -272,7 +288,8 @@
       fallback_url: '/rawx-root/media/hero-harness.jpg',
       video_url: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (5).mp4',
       wing: '/harness-main/',
-      flashGroup: 'harness'
+      flashGroup: 'harness',
+      frameClass: 'frame-hip'
     },
     {
       id: 3,
@@ -285,7 +302,8 @@
       fallback_url: '/rawx-root/media/capsule-tension.jpg',
       video_url: '/rawx-lingerie-main/assets/videos/ash (1).mp4',
       wing: '/jacket-main/',
-      flashGroup: 'jacket'
+      flashGroup: 'jacket',
+      frameClass: 'frame-facial'
     },
     {
       id: 4,
@@ -298,7 +316,8 @@
       fallback_url: '/rawx-root/media/product-cage.jpg',
       video_url: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (1).mp4',
       wing: '/rawx-lingerie-main/',
-      flashGroup: 'lingerie'
+      flashGroup: 'lingerie',
+      frameClass: 'frame-facial'
     },
     {
       id: 5,
@@ -311,7 +330,8 @@
       fallback_url: '/rawx-root/media/hero-harness.jpg',
       video_url: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (7).mp4',
       wing: '/bracelets-main/',
-      flashGroup: 'bracelets'
+      flashGroup: 'bracelets',
+      frameClass: 'frame-facial'
     },
     {
       id: 6,
@@ -324,7 +344,8 @@
       fallback_url: '/rawx-root/media/capsule-tension.jpg',
       video_url: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (8).mp4',
       wing: '/rmg-main/',
-      flashGroup: 'rmg'
+      flashGroup: 'rmg',
+      frameClass: 'frame-hip'
     },
     {
       id: 7,
@@ -337,7 +358,8 @@
       fallback_url: '/rawx-root/media/hero-origin.jpg',
       video_url: '/rawx-lingerie-main/assets/videos/rawx-intro.mp4',
       wing: '/hub-main/',
-      flashGroup: 'hub'
+      flashGroup: 'hub',
+      frameClass: 'frame-facial'
     },
     {
       id: 8,
@@ -350,7 +372,8 @@
       fallback_url: '/rawx-root/media/product-leather.jpg',
       video_url: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (2).mp4',
       wing: '/rawx-leather-main/',
-      flashGroup: 'leather'
+      flashGroup: 'leather',
+      frameClass: 'frame-hip'
     }
   ];
 
@@ -455,12 +478,8 @@
         body: body,
         keepalive: true,
         mode: 'cors'
-      }).catch(function () {
-        /* non-blocking telemetry ingest */
-      });
-    } catch (_err) {
-      /* ignore network unavailability */
-    }
+      }).catch(function () {});
+    } catch (_err) {}
   }
 
   function getPoolForGroup(groupName) {
@@ -486,8 +505,129 @@
     return manifestVideos[0];
   }
 
-  /* ---------- LIVE MANIFEST LOADER (/rawx-root/media-manifest.json) ---------- */
+  /* ---------- RAWxLocalBrain: OBSIDIAN GUARD, SANITIZER & MANIFEST CACHE ---------- */
+  function absorbManifestPayload(manifest) {
+    if (!manifest || typeof manifest !== 'object') return;
+
+    if (Array.isArray(manifest.images) && manifest.images.length > 0) {
+      var buckets = {
+        hub: [],
+        lingerie: [],
+        jacket: [],
+        leather: [],
+        harness: [],
+        bracelets: [],
+        rmg: []
+      };
+
+      manifest.images.forEach(function (path) {
+        if (typeof path !== 'string' || !path) return;
+        if (path.indexOf('/hub-main/') === 0 && path.indexOf('/logo-') === -1) {
+          buckets.hub.push(path);
+        } else if (path.indexOf('/jacket-main/') === 0) {
+          buckets.jacket.push(path);
+        } else if (path.indexOf('/rawx-leather-main/') === 0) {
+          buckets.leather.push(path);
+        } else if (path.indexOf('/harness-main/') === 0) {
+          buckets.harness.push(path);
+        } else if (path.indexOf('/bracelets-main/') === 0) {
+          buckets.bracelets.push(path);
+        } else if (path.indexOf('/rmg-main/') === 0) {
+          buckets.rmg.push(path);
+        } else if (path.indexOf('/rawx-lingerie-main/') === 0) {
+          if (
+            path.indexOf('bodysuit') !== -1 ||
+            path.indexOf('2set') !== -1 ||
+            path.indexOf('essential') !== -1 ||
+            path.indexOf('activewear') !== -1 ||
+            path.indexOf('Lingerie') !== -1 ||
+            buckets.lingerie.length < 48
+          ) {
+            buckets.lingerie.push(path);
+          }
+        }
+      });
+
+      Object.keys(buckets).forEach(function (key) {
+        if (buckets[key].length > 0) {
+          var merged = VERIFIED_MANIFEST_SEED[key].slice();
+          buckets[key].slice(0, 40).forEach(function (p) {
+            if (merged.indexOf(p) === -1) merged.push(p);
+          });
+          manifestPools[key] = merged;
+        }
+      });
+      rebuildAllPool();
+    }
+
+    if (Array.isArray(manifest.videos) && manifest.videos.length > 0) {
+      var vMerged = VERIFIED_VIDEOS_SEED.slice();
+      manifest.videos.forEach(function (vp) {
+        if (typeof vp === 'string' && vp && vMerged.indexOf(vp) === -1) {
+          vMerged.push(vp);
+        }
+      });
+      manifestVideos = vMerged;
+    }
+  }
+
+  function hydrateManifestFromCache() {
+    try {
+      var cachedRaw = window.localStorage.getItem(LS_CACHE_KEY);
+      if (cachedRaw) {
+        var parsed = JSON.parse(cachedRaw);
+        absorbManifestPayload(parsed);
+      }
+    } catch (_e) {}
+
+    if (window.RAWxLocalBrain && window.RAWxLocalBrain.videos && window.RAWxLocalBrain.videos.length) {
+      absorbManifestPayload({
+        images: window.RAWxLocalBrain.images,
+        videos: window.RAWxLocalBrain.videos
+      });
+    }
+  }
+
+  function persistManifestCaches(manifest) {
+    try {
+      window.localStorage.setItem(
+        LS_CACHE_KEY,
+        JSON.stringify({
+          ts: Date.now(),
+          images: Array.isArray(manifest.images) ? manifest.images.slice(0, 320) : [],
+          videos: Array.isArray(manifest.videos) ? manifest.videos : []
+        })
+      );
+    } catch (_e) {}
+
+    try {
+      if (window.indexedDB) {
+        var req = window.indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = function (evt) {
+          var db = evt.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = function (evt) {
+          try {
+            var db = evt.target.result;
+            var tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put({
+              id: 'primary',
+              ts: Date.now(),
+              images: manifest.images || [],
+              videos: manifest.videos || []
+            });
+          } catch (_txErr) {}
+        };
+      }
+    } catch (_idbErr) {}
+  }
+
   function loadMediaManifest() {
+    hydrateManifestFromCache();
+
     return fetch(MANIFEST_URL, { headers: { Accept: 'application/json' } })
       .then(function (res) {
         if (!res.ok) throw new Error('MANIFEST_UNAVAILABLE');
@@ -499,74 +639,15 @@
       })
       .then(function (manifest) {
         if (!manifest) return;
-
-        if (Array.isArray(manifest.images) && manifest.images.length > 0) {
-          var buckets = {
-            hub: [],
-            lingerie: [],
-            jacket: [],
-            leather: [],
-            harness: [],
-            bracelets: [],
-            rmg: []
-          };
-
-          manifest.images.forEach(function (path) {
-            if (typeof path !== 'string' || !path) return;
-            if (path.indexOf('/hub-main/') === 0 && path.indexOf('/logo-') === -1) {
-              buckets.hub.push(path);
-            } else if (path.indexOf('/jacket-main/') === 0) {
-              buckets.jacket.push(path);
-            } else if (path.indexOf('/rawx-leather-main/') === 0) {
-              buckets.leather.push(path);
-            } else if (path.indexOf('/harness-main/') === 0) {
-              buckets.harness.push(path);
-            } else if (path.indexOf('/bracelets-main/') === 0) {
-              buckets.bracelets.push(path);
-            } else if (path.indexOf('/rmg-main/') === 0) {
-              buckets.rmg.push(path);
-            } else if (path.indexOf('/rawx-lingerie-main/') === 0) {
-              if (
-                path.indexOf('bodysuit') !== -1 ||
-                path.indexOf('2set') !== -1 ||
-                path.indexOf('essential') !== -1 ||
-                path.indexOf('activewear') !== -1 ||
-                path.indexOf('Lingerie') !== -1 ||
-                buckets.lingerie.length < 48
-              ) {
-                buckets.lingerie.push(path);
-              }
-            }
-          });
-
-          Object.keys(buckets).forEach(function (key) {
-            if (buckets[key].length > 0) {
-              var merged = VERIFIED_MANIFEST_SEED[key].slice();
-              buckets[key].slice(0, 40).forEach(function (p) {
-                if (merged.indexOf(p) === -1) merged.push(p);
-              });
-              manifestPools[key] = merged;
-            }
-          });
-          rebuildAllPool();
-        }
-
-        if (Array.isArray(manifest.videos) && manifest.videos.length > 0) {
-          var vMerged = VERIFIED_VIDEOS_SEED.slice();
-          manifest.videos.forEach(function (vp) {
-            if (typeof vp === 'string' && vp && vMerged.indexOf(vp) === -1) {
-              vMerged.push(vp);
-            }
-          });
-          manifestVideos = vMerged;
-        }
+        absorbManifestPayload(manifest);
+        persistManifestCaches(manifest);
       })
       .catch(function () {
-        /* Hardcoded verified subset remains active seamlessly */
+        /* Cached LocalStorage / IndexedDB / Hardcoded seed remain active at 0ms */
       });
   }
 
-  /* ---------- GLOBAL SELF-HEALING IMAGE & VIDEO HANDLERS ---------- */
+  /* ---------- GLOBAL SELF-HEALING IMAGE & VIDEO HANDLERS (ERROR + STALLED) ---------- */
   function handleImageError(img) {
     if (!img || img.tagName !== 'IMG') return;
     var step = parseInt(img.getAttribute('data-fb-step') || '0', 10);
@@ -581,14 +662,12 @@
       origSrc.indexOf('/rawx-root/') !== 0 &&
       origSrc.indexOf('/assets/legacy/') !== 0;
 
-    // Stage 0 -> try live Cloudflare Pages origin if previewed outside production host
     if (step === 0 && !isProdHost && isSubdir) {
       img.setAttribute('data-fb-step', '1');
       img.src = PROD_ORIGIN + safeMediaUrl(origSrc);
       return;
     }
 
-    // Stage 1 -> swap in another verified manifest brand photo from the card's group or pool
     if (step <= 1) {
       img.setAttribute('data-fb-step', '2');
       var flashHost = img.closest('[data-flash-group], [data-wing-dir]');
@@ -603,7 +682,6 @@
       }
     }
 
-    // Stage 2 -> explicit verified local fallback
     var explicitFallback = img.getAttribute('data-fallback-src') || LOCAL_SAFETY_FALLBACKS[0];
     if (step <= 2 && img.getAttribute('src') !== explicitFallback) {
       img.setAttribute('data-fb-step', '3');
@@ -611,14 +689,12 @@
       return;
     }
 
-    // Stage 3 -> guaranteed local atelier image
     if (step === 3 && img.getAttribute('src') !== LOCAL_SAFETY_FALLBACKS[0]) {
       img.setAttribute('data-fb-step', '4');
       img.src = LOCAL_SAFETY_FALLBACKS[0];
       return;
     }
 
-    // Final guarantee: collapse broken node so zero blank boxes remain
     if (step >= 4) {
       img.classList.add('is-collapsed-empty');
       var parentTile = img.closest('.wing-tile-media');
@@ -628,7 +704,7 @@
     }
   }
 
-  function handleVideoError(video) {
+  function handleVideoError(video, reason) {
     if (!video || video.tagName !== 'VIDEO') return;
     var step = parseInt(video.getAttribute('data-vfb-step') || '0', 10);
     var origSrc = video.getAttribute('data-orig-src') || video.getAttribute('src') || '';
@@ -638,7 +714,6 @@
 
     var isProdHost = window.location.origin === PROD_ORIGIN;
 
-    // Stage 0 -> try live Cloudflare Pages origin if in local preview
     if (step === 0 && !isProdHost && origSrc.charAt(0) === '/') {
       video.setAttribute('data-vfb-step', '1');
       video.src = PROD_ORIGIN + safeMediaUrl(origSrc);
@@ -649,9 +724,8 @@
       return;
     }
 
-    // Stage 1 -> dynamically assign another verified .mp4 from /rawx-root/media-manifest.json
-    if (step <= 1 && manifestVideos.length > 0) {
-      video.setAttribute('data-vfb-step', '2');
+    if (step <= 2 && manifestVideos.length > 0) {
+      video.setAttribute('data-vfb-step', String(step + 1));
       var altVideo = pickNextVerifiedVideo(origSrc);
       var nextUrl = isProdHost ? safeMediaUrl(altVideo) : PROD_ORIGIN + safeMediaUrl(altVideo);
       if (video.getAttribute('src') !== nextUrl) {
@@ -664,9 +738,10 @@
       }
     }
 
-    // Stage 2 -> gracefully hide video layer so underlying Ken Burns photo shines cleanly
-    video.classList.remove('is-playing');
-    video.classList.add('is-collapsed-empty');
+    if (reason !== 'stalled' || step >= 3) {
+      video.classList.remove('is-playing');
+      video.classList.add('is-collapsed-empty');
+    }
   }
 
   function attachSafeMediaHandlers(rootEl) {
@@ -707,38 +782,44 @@
       }
       video.setAttribute('data-orig-src', initialSrc);
 
+      var stallTimer = null;
+
       video.addEventListener('playing', function () {
+        if (stallTimer) clearTimeout(stallTimer);
         video.classList.add('is-playing');
       });
 
-      video.addEventListener('canplay', function () {
-        if (video.id === 'hero-backdrop-video' || video.id === 'inspect-video' || video.id === 'motion-lab-autoplay-video') {
-          if (!prefersReducedMotion) {
-            video.muted = true;
-            video.playsInline = true;
-            video.play().catch(function () {});
+      video.addEventListener('stalled', function () {
+        if (stallTimer) clearTimeout(stallTimer);
+        var snap = video.currentTime;
+        stallTimer = setTimeout(function () {
+          if (!video.paused && video.readyState < 3 && Math.abs(video.currentTime - snap) < 0.01) {
+            handleVideoError(video, 'stalled');
           }
+        }, 2800);
+      });
+
+      video.addEventListener('canplay', function () {
+        if (video.id === 'inspect-video' && !prefersReducedMotion) {
+          video.muted = true;
+          video.playsInline = true;
+          video.play().catch(function () {});
         }
       });
 
       video.addEventListener('error', function () {
-        handleVideoError(video);
+        if (stallTimer) clearTimeout(stallTimer);
+        handleVideoError(video, 'error');
       });
-
-      if ((video.id === 'hero-backdrop-video' || video.id === 'motion-lab-autoplay-video') && !prefersReducedMotion) {
-        video.muted = true;
-        video.playsInline = true;
-        video.play().catch(function () {});
-      }
     });
   }
 
-  /* ---------- SMART VIEWPORT-GATED AUTOPLAY VIDEOS (60FPS ZERO BLOAT) ---------- */
+  /* ---------- 60FPS 200PX VIEWPORT-GATED VIDEO ENGINE ---------- */
   function initSmartAutoplayVideos(rootEl) {
     if (prefersReducedMotion) return;
     var scope = rootEl || document;
-    var cardVideos = scope.querySelectorAll('video.card-autoplay-video');
-    if (!cardVideos.length) return;
+    var observedVideos = scope.querySelectorAll('video.card-autoplay-video, #hero-backdrop-video');
+    if (!observedVideos.length) return;
 
     function playVideoSafe(video) {
       if (!video || video.classList.contains('is-collapsed-empty')) return;
@@ -765,11 +846,11 @@
               }
             });
           },
-          { rootMargin: '180px 0px', threshold: 0.05 }
+          { rootMargin: '200px 0px', threshold: 0.01 }
         );
       }
 
-      cardVideos.forEach(function (vid) {
+      observedVideos.forEach(function (vid) {
         if (vid.getAttribute('data-io-bound') !== 'true') {
           vid.setAttribute('data-io-bound', 'true');
           videoIntersectionObserver.observe(vid);
@@ -783,11 +864,18 @@
         }
       });
     } else {
-      cardVideos.forEach(playVideoSafe);
+      observedVideos.forEach(playVideoSafe);
     }
   }
 
   function auditAndHealEmptyNodes() {
+    if (window.RAWxLocalBrain && typeof window.RAWxLocalBrain.ensureObsidian === 'function') {
+      window.RAWxLocalBrain.ensureObsidian();
+    }
+    if (window.RAWxLocalBrain && typeof window.RAWxLocalBrain.sanitize === 'function') {
+      window.RAWxLocalBrain.sanitize(document);
+    }
+
     var actionEls = document.querySelectorAll(
       '.wing-route-link, .journey-wing-chip, .specimen-action-btn, .hero-wing-card, .wing-detail-card'
     );
@@ -874,7 +962,7 @@
     }, 3600);
   }
 
-  /* ---------- HERO LIVE REEL SWITCHER PILL ---------- */
+  /* ---------- HERO LIVE REEL SWITCHER PILL (FACIAL / HIP NARRATIVE ARC) ---------- */
   function initHeroReelSwitcher() {
     if (!heroReelButtons.length || !heroBackdropVideo) return;
 
@@ -882,11 +970,20 @@
       btn.addEventListener('click', function () {
         var rawVideo = btn.getAttribute('data-reel-video');
         var rawPoster = btn.getAttribute('data-reel-poster');
+        var reelIdx = parseInt(btn.getAttribute('data-reel-index') || '0', 10);
+        var frameClass = reelIdx === 2 ? 'frame-hip' : 'frame-facial';
         var reelLabel = (btn.textContent || '').trim();
 
         heroReelButtons.forEach(function (b) {
           b.classList.toggle('is-active', b === btn);
         });
+
+        heroBackdropVideo.classList.remove('frame-facial', 'frame-hip');
+        heroBackdropVideo.classList.add(frameClass);
+        if (heroBackdropImg) {
+          heroBackdropImg.classList.remove('frame-facial', 'frame-hip');
+          heroBackdropImg.classList.add(frameClass);
+        }
 
         if (rawPoster && heroBackdropImg) {
           swapImageWithEditorialFlash(heroBackdropImg, rawPoster, '/rawx-root/media/hero-origin.jpg');
@@ -1074,6 +1171,7 @@
 
       if (previewFrame && previewVideo && !prefersReducedMotion && !previewVideo.classList.contains('is-collapsed-empty')) {
         previewFrame.classList.add('is-video-active');
+        previewVideo.classList.add('frame-facial');
         previewVideo.muted = true;
         previewVideo.playsInline = true;
         previewVideo.play().catch(function () {});
@@ -1137,9 +1235,12 @@
         var tag = node.getAttribute('data-preview-tag');
         var title = node.getAttribute('data-preview-title');
         var desc = node.getAttribute('data-preview-desc');
+        var wingDir = node.getAttribute('data-wing-dir') || '';
+        var frameClass = (wingDir === 'harness' || wingDir === 'leather') ? 'frame-hip' : 'frame-facial';
 
         if (previewImg && img) {
-          previewImg.classList.remove('is-collapsed-empty');
+          previewImg.classList.remove('is-collapsed-empty', 'frame-facial', 'frame-hip');
+          previewImg.classList.add(frameClass);
           previewImg.setAttribute('data-fb-step', '0');
           previewImg.setAttribute('data-orig-src', img);
           previewImg.setAttribute('data-fallback-src', fallback);
@@ -1153,6 +1254,8 @@
         }
 
         if (previewVideo && videoSrc && !prefersReducedMotion) {
+          previewVideo.classList.remove('frame-facial', 'frame-hip');
+          previewVideo.classList.add(frameClass);
           var normalizedVid = safeMediaUrl(videoSrc);
           if (previewVideo.getAttribute('data-orig-src') !== videoSrc) {
             previewVideo.classList.remove('is-collapsed-empty');
@@ -1200,7 +1303,7 @@
     var nodes = [
       { label: 'NODE 01 · CAD CUT (99.2%)', rRatio: 0.34, angle: -0.95, color: '#eab308' },
       { label: 'NODE 02 · ±1.2mm STITCH', rRatio: 0.60, angle: 1.15, color: '#e11d48' },
-      { label: 'NODE 03 · <0.8% QA SEAL', rRatio: 0.84, angle: 2.75, color: '#f4f3ef' }
+      { label: 'NODE 03 · <0.8% QA SEAL', rRatio: 0.84, angle: 2.75, color: '#f4f4f5' }
     ];
 
     function resizeCanvas() {
@@ -1295,7 +1398,7 @@
 
       ctx.beginPath();
       ctx.arc(cx, cy, 4, 0, Math.PI * 2);
-      ctx.fillStyle = '#f4f3ef';
+      ctx.fillStyle = '#f4f4f5';
       ctx.fill();
     }
 
@@ -1424,7 +1527,7 @@
     });
   }
 
-  /* ---------- 7. LIVE D1 SPECIMEN STRIP (/api/products + VIDEO-SATURATED CARDS) ---------- */
+  /* ---------- 7. LIVE D1 SPECIMEN STRIP (/api/products + FACIAL & HIP STORY ARCS) ---------- */
   function deriveFilterKey(category, sku) {
     var upper = ((category || '') + ' ' + (sku || '')).toUpperCase();
     if (upper.indexOf('HARNESS') !== -1 || upper.indexOf('BRACELET') !== -1 || upper.indexOf('317') !== -1 || upper.indexOf('BRC') !== -1) {
@@ -1461,13 +1564,15 @@
     var preset = pool[index % pool.length];
     var flashGroup = item.flashGroup || preset.flashGroup || 'hub';
     var imgSrc = item.image_url || pickVerifiedMedia(flashGroup, index) || preset.src;
+    var frameClass = item.frameClass || preset.frameClass || (index % 2 === 0 ? 'frame-facial' : 'frame-hip');
 
     return {
       src: safeMediaUrl(imgSrc),
       fallback: safeMediaUrl(item.fallback_url || preset.fallback),
       video: safeMediaUrl(item.video_url || preset.video || manifestVideos[index % manifestVideos.length]),
       wing: item.wing || preset.wing,
-      flashGroup: flashGroup
+      flashGroup: flashGroup,
+      frameClass: frameClass
     };
   }
 
@@ -1494,7 +1599,9 @@
         var wingLabel = resolved.wing.replace(/\//g, '').toUpperCase() || 'HUB-MAIN';
 
         return (
-          '<article class="specimen-card" data-inspect-trigger="true" data-flash-group="' +
+          '<article class="specimen-card" data-inspect-trigger="true" data-frame="' +
+          escapeHtml(resolved.frameClass) +
+          '" data-flash-group="' +
           escapeHtml(resolved.flashGroup) +
           '" data-sku="' +
           escapeHtml(sku) +
@@ -1526,10 +1633,14 @@
           escapeHtml(resolved.src) +
           '" alt="' +
           escapeHtml(title) +
-          '" loading="lazy" class="ken-burns-card" data-fallback-src="' +
+          '" loading="lazy" class="ken-burns-card ' +
+          escapeHtml(resolved.frameClass) +
+          '" data-fallback-src="' +
           escapeHtml(resolved.fallback) +
           '">' +
-          '<video class="card-autoplay-video" autoplay muted loop playsinline preload="metadata" poster="' +
+          '<video class="card-autoplay-video ' +
+          escapeHtml(resolved.frameClass) +
+          '" autoplay muted loop playsinline preload="metadata" poster="' +
           escapeHtml(resolved.src) +
           '" src="' +
           escapeHtml(resolved.video) +
@@ -1603,7 +1714,8 @@
               fallback_url: preset.fallback,
               video_url: preset.video || manifestVideos[idx % manifestVideos.length],
               wing: preset.wing,
-              flashGroup: preset.flashGroup
+              flashGroup: preset.flashGroup,
+              frameClass: preset.frameClass
             };
           });
           if (d1Pill) d1Pill.setAttribute('data-state', 'live');
@@ -1636,6 +1748,7 @@
   function openInspectDrawer(data) {
     if (!inspectDrawer || !inspectBackdrop) return;
     activeInspectData = data;
+    var frameCls = data.frame === 'frame-hip' ? 'frame-hip' : 'frame-facial';
 
     if (inspectSkuEl) inspectSkuEl.textContent = data.sku || 'RAWx SPEC SHEET';
     if (inspectTitleEl) inspectTitleEl.textContent = data.title || 'RAWx Atelier Wing';
@@ -1650,7 +1763,8 @@
 
     if (inspectFallbackImg) {
       var imgUrl = safeMediaUrl(data.image || LOCAL_SAFETY_FALLBACKS[0]);
-      inspectFallbackImg.classList.remove('is-collapsed-empty');
+      inspectFallbackImg.classList.remove('is-collapsed-empty', 'frame-facial', 'frame-hip');
+      inspectFallbackImg.classList.add(frameCls);
       inspectFallbackImg.setAttribute('data-fb-step', '0');
       inspectFallbackImg.setAttribute('data-orig-src', data.image || LOCAL_SAFETY_FALLBACKS[0]);
       inspectFallbackImg.setAttribute('src', imgUrl);
@@ -1658,8 +1772,8 @@
 
     if (inspectVideo) {
       var videoPath = data.video || manifestVideos[0];
-      inspectVideo.classList.remove('is-collapsed-empty');
-      inspectVideo.classList.remove('is-playing');
+      inspectVideo.classList.remove('is-collapsed-empty', 'is-playing', 'frame-facial', 'frame-hip');
+      inspectVideo.classList.add(frameCls);
       inspectVideo.setAttribute('data-vfb-step', '0');
       inspectVideo.setAttribute('data-orig-src', videoPath);
       if (data.image) inspectVideo.setAttribute('poster', safeMediaUrl(data.image));
@@ -1713,7 +1827,8 @@
         specs: card.getAttribute('data-specs') || '',
         video: card.getAttribute('data-video') || '',
         image: card.getAttribute('data-image') || '',
-        wing: card.getAttribute('data-wing') || '/hub-main/'
+        wing: card.getAttribute('data-wing') || '/hub-main/',
+        frame: card.getAttribute('data-frame') || 'frame-facial'
       });
     });
 
@@ -2098,6 +2213,7 @@
       window.gsap.registerPlugin(window.ScrollTrigger);
     }
 
+    hydrateManifestFromCache();
     attachSafeMediaHandlers(document);
     initSmartAutoplayVideos(document);
     auditAndHealEmptyNodes();
