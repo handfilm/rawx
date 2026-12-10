@@ -132,6 +132,48 @@ const SEED_IMGS = ["/hub-main/assets/images/activewear (1).png","/hub-main/asset
       font-family: ui-monospace, monospace; font-size: 11px;
     }
     .mv-stat strong { display: block; font-size: 20px; color: #e6c79c; margin-bottom: 3px; }
+    /* Pinned Top Dimension Bar — Zero Mid-Hero Floating Clutter */
+    .mv-topbar {
+      position: sticky; top: 0; left: 0; right: 0; z-index: 95;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 8px; padding: 10px 28px;
+      background: rgba(5,5,7,0.94); backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .mv-nav {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0;
+    }
+    .mv-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border: 1px solid rgba(255,255,255,0.2);
+      background: #111116; color: #f4f4f5; text-decoration: none; text-transform: uppercase;
+      font-family: ui-monospace, monospace; font-size: 10px; font-weight: 600;
+      letter-spacing: 0.12em; line-height: 1; white-space: nowrap;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .mv-btn:hover { transform: translateY(-1px); border-color: #e6c79c; background: #1a1a22; }
+    .mv-btn.active, .mv-btn.primary { background: #e11d48; border-color: #e11d48; color: #fff; font-weight: 700; }
+    .mv-btn.champagne { background: #e6c79c; border-color: #e6c79c; color: #050507; font-weight: 800; }
+    .mv-btn.champagne:hover { background: #fff; border-color: #fff; }
+
+    /* Compact, Unclipped Hero so B2B Controls & Stats Sit Cleanly in View */
+    .mv-hero {
+      position: relative; width: 100%; height: auto; min-height: 540px;
+      display: flex; align-items: flex-end;
+      padding: 56px 32px 36px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      overflow: hidden; background: #050507;
+    }
+    .mv-stats {
+      display: grid; grid-template-columns: repeat(4, minmax(130px, 1fr)); gap: 16px;
+      border-top: 1px solid rgba(255,255,255,0.16); padding-top: 16px; margin-top: 8px;
+      font-family: ui-monospace, monospace; font-size: 11px;
+    }
+    @media (max-width: 768px) {
+      .mv-stats { grid-template-columns: repeat(2, 1fr); }
+      .mv-topbar { padding: 10px 16px; }
+      .mv-hero { padding: 40px 20px 28px; min-height: 460px; }
+    }
 
     /* =========================================================================
        3. TRANSFORMED B2B SPEC & TELEMETRY DECK (REPLACES BROKEN WHITE BLOCK)
@@ -389,6 +431,21 @@ const SEED_IMGS = ["/hub-main/assets/images/activewear (1).png","/hub-main/asset
   // =========================================================================
   function buildHero(videos, images) {
     if (document.getElementById('mv-hero-root')) return;
+        let topbar = document.getElementById('mv-topbar-root');
+    if (!topbar) {
+      topbar = document.createElement('div');
+      topbar.id = 'mv-topbar-root';
+      topbar.className = 'mv-topbar';
+      topbar.innerHTML = \<nav class="mv-nav">
+          <a href="/" class="mv-btn">← MASTER ATELIER</a>
+          <a href="/hub-main/" class="mv-btn ${cfg.key==='HUB'?'active':''}">01 // SECOND-SKIN HUB</a>
+          <a href="/hub-main/index-b2b.html" class="mv-btn ${cfg.key==='B2B'?'active':''}">02 // B2B ENGINE (766)</a>
+          <a href="/hub-main/rawx-catalogue-dual-mode.html" class="mv-btn ${cfg.key==='DUAL'?'active':''}">03 // DUAL MODE</a>
+          <a href="/hub-main/index-about.html" class="mv-btn ${cfg.key==='ABOUT'?'active':''}">04 // ARCHITECT DOSSIER</a>
+          <a href="/rawx-lingerie-main/" class="mv-btn champagne">05 // INTIMATE FLAGSHIP ↗</a>
+        </nav>\;
+      document.body.insertBefore(topbar, document.body.firstChild);
+    }
     const hero = document.createElement('section');
     hero.id = 'mv-hero-root';
     hero.className = 'mv-hero';
@@ -408,14 +465,7 @@ const SEED_IMGS = ["/hub-main/assets/images/activewear (1).png","/hub-main/asset
       <video id="mv-vid-b" class="standby-cut" muted playsinline></video>
       <div class="mv-grad"></div>
       <div class="mv-inner">
-        <div class="mv-nav">
-          <a href="/" class="mv-btn">← MASTER ATELIER</a>
-          <a href="/hub-main/" class="mv-btn ${cfg.key==='HUB'?'active':''}">01 // SECOND-SKIN HUB</a>
-          <a href="/hub-main/index-b2b.html" class="mv-btn ${cfg.key==='B2B'?'active':''}">02 // B2B ENGINE (766)</a>
-          <a href="/hub-main/rawx-catalogue-dual-mode.html" class="mv-btn ${cfg.key==='DUAL'?'active':''}">03 // DUAL MODE</a>
-          <a href="/hub-main/index-about.html" class="mv-btn ${cfg.key==='ABOUT'?'active':''}">04 // ARCHITECT DOSSIER</a>
-          <a href="/rawx-lingerie-main/" class="mv-btn champagne">05 // INTIMATE FLAGSHIP ↗</a>
-        </div>
+        
 
         <div class="mv-story-bar">
           ${clips.map((_, idx) => `<div class="mv-seg" data-seg="${idx}"><div class="mv-seg-fill" id="mv-fill-${idx}"></div></div>`).join('')}
@@ -684,3 +734,4 @@ const SEED_IMGS = ["/hub-main/assets/images/activewear (1).png","/hub-main/asset
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
