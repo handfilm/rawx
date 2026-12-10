@@ -44,3 +44,5 @@ images/
 *.zip
 
 !public/rawx-root/media-manifest.json
+
+!public/rawx-root/media-manifest.json
