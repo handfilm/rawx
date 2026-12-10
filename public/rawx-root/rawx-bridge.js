@@ -243,7 +243,8 @@
     function syncManifestNetwork() {
       return fetch(MANIFEST_URL, { headers: { Accept: 'application/json' } })
         .then(function (res) {
-          if (!res.ok) throw new Error('MANIFEST_HTTP_' + res.status);
+          var ct = (res.headers.get('content-type') || '').toLowerCase();
+          if (!res.ok || ct.indexOf('text/html') !== -1) throw new Error('MANIFEST_HTTP_' + res.status);
           return res.text();
         })
         .then(function (rawText) {

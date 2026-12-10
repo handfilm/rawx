@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -601,7 +601,11 @@
   function checkoutWhatsApp() {
     if (!bag.length) return;
     const summary = bag.map(i => i.name + ' (' + i.size + ') - $' + i.price).join('%0A');
-    window.open('https://wa.me/8801711000000?text=RAWx%20Direct%20Order:%0A' + summary, '_blank');
+    const a = document.createElement('a');
+    a.href = 'https://wa.me/8801711000000?text=RAWx%20Direct%20Order:%0A' + summary;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.click();
   }
 
   initHero();
@@ -614,8 +618,13 @@
   }, { rootMargin: '600px' });
   observer.observe(document.getElementById('scroll-sentinel'));
 
-  fetch('/rawx-root/lingerie-manifest.json')
-    .then(r => r.json())
+  fetch('/rawx-root/lingerie-manifest.json', { headers: { Accept: 'application/json' } })
+    .then(r => {
+      const ct = (r.headers.get('content-type') || '').toLowerCase();
+      if (!r.ok || ct.includes('text/html')) throw new Error('BAD_MANIFEST');
+      return r.text();
+    })
+    .then(t => JSON.parse((t || '').replace(/^\uFEFF/, '')))
     .then(data => {
       if (data.images && data.images.length) ALL_IMAGES = data.images;
       if (data.videos && data.videos.length) ALL_VIDEOS = data.videos;
@@ -628,7 +637,6 @@
       document.getElementById('archive-counter').textContent = FULL_CATALOGUE.length + ' ARCHIVE PIECES';
     });
 </script>
-<script src="/rawx-root/home-nav-fix.js?v=20261210-smartbar"></script>
 <script src="/rawx-root/lingerie-terminal.js?v=20261210"></script>
 </body>
 </html>

@@ -630,7 +630,8 @@
 
     return fetch(MANIFEST_URL, { headers: { Accept: 'application/json' } })
       .then(function (res) {
-        if (!res.ok) throw new Error('MANIFEST_UNAVAILABLE');
+        var ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (!res.ok || ct.indexOf('text/html') !== -1) throw new Error('MANIFEST_UNAVAILABLE');
         return res.text();
       })
       .then(function (rawText) {
@@ -959,6 +960,7 @@
 
   function initSmartAutoplayVideos(rootEl) {
     if (prefersReducedMotion) return;
+    window.__RAWX_VIDEO_POOL_ACTIVE__ = true;
     if (!videoDecoderPool) {
       videoDecoderPool = new VideoDecoderPool(4);
     }
@@ -1325,10 +1327,59 @@
     }
   }
 
+  function initHeaderDropdowns() {
+    var drops = document.querySelectorAll('.rawx-header [data-rawx-dropdown]');
+    if (!drops.length) return;
+
+    function closeAllDropdowns() {
+      drops.forEach(function (drop) {
+        drop.classList.remove('is-open');
+        var btn = drop.querySelector('.header-drop-trigger');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    drops.forEach(function (drop) {
+      var trigger = drop.querySelector('.header-drop-trigger');
+      if (!trigger) return;
+      trigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var willOpen = !drop.classList.contains('is-open');
+        closeAllDropdowns();
+        if (willOpen) {
+          drop.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+      drop.querySelectorAll('.header-drop-item').forEach(function (link) {
+        link.addEventListener('click', function () {
+          closeAllDropdowns();
+        });
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.rawx-header [data-rawx-dropdown]')) {
+        closeAllDropdowns();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeAllDropdowns();
+      }
+    });
+  }
+
   function initCurtainMenu() {
     if (!menuTrigger || !menuCurtain) return;
 
     menuTrigger.addEventListener('click', function () {
+      document.querySelectorAll('.rawx-header [data-rawx-dropdown]').forEach(function (drop) {
+        drop.classList.remove('is-open');
+        var btn = drop.querySelector('.header-drop-trigger');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
       var open = menuTrigger.getAttribute('aria-expanded') === 'true';
       setCurtainState(!open);
     });
@@ -1972,7 +2023,8 @@
 
     fetch('/api/products', { headers: { Accept: 'application/json' } })
       .then(function (res) {
-        if (!res.ok) throw new Error('D1_UNAVAILABLE');
+        var ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (!res.ok || ct.indexOf('application/json') === -1) throw new Error('D1_UNAVAILABLE');
         return res.json();
       })
       .then(function (data) {
@@ -2433,6 +2485,10 @@
           })
         })
           .then(function (res) {
+            var ct = (res.headers.get('content-type') || '').toLowerCase();
+            if (ct.indexOf('application/json') === -1) {
+              return { status: res.status, ok: res.ok, body: {} };
+            }
             return res
               .json()
               .catch(function () {
@@ -2509,6 +2565,7 @@
     initHeroReelSwitcher();
     initSmoothScroll();
     initPreloader();
+    initHeaderDropdowns();
     initCurtainMenu();
     initHeroParallax();
     initQaRadarAndPin();

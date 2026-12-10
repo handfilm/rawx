@@ -8,12 +8,17 @@ const SEED_IMGS = ["/hub-main/assets/images/activewear (1).png","/hub-main/asset
     const walker = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, null, false);
     let n;
     while ((n = walker.nextNode())) {
-      if (n.nodeValue && (n.nodeValue.includes('') || n.nodeValue.includes('â'))) {
+      if (n.nodeValue && (n.nodeValue.includes('\u00C2') || n.nodeValue.includes('\u00E2'))) {
         n.nodeValue = n.nodeValue
-          .replace(/·/g, '·').replace(/°/g, '°')
-          .replace(/—/g, '—').replace(/–/g, '–')
-          .replace(/→/g, '→').replace(/â–¼/g, '▼').replace(/â–¶/g, '▶')
-          .replace(//g, '');
+          .replace(/\u00C2\u00B7/g, '\u00B7')
+          .replace(/\u00C2\u00B0/g, '\u00B0')
+          .replace(/\u00C2\u00B1/g, '\u00B1')
+          .replace(/\u00E2\u20AC\u201D/g, '\u2014')
+          .replace(/\u00E2\u20AC\u201C/g, '\u2013')
+          .replace(/\u00E2\u2020\u2019/g, '\u2192')
+          .replace(/\u00E2\u2013\u00BC/g, '\u25BC')
+          .replace(/\u00E2\u2013\u00B6/g, '\u25B6')
+          .replace(/\u00C2/g, '');
       }
     }
   }
@@ -622,10 +627,18 @@ const SEED_IMGS = ["/hub-main/assets/images/activewear (1).png","/hub-main/asset
       if (entries[0].isIntersecting) loadNextWave();
     }, { rootMargin: '650px' }).observe(document.getElementById('mv-sentinel'));
 
-    fetch('/rawx-root/lingerie-manifest.json').then(r => r.json()).then(d => {
-      if (d.images && d.images.length) fullImgs = d.images;
-      if (d.videos && d.videos.length) fullVids = d.videos;
-    }).catch(() => {});
+    fetch('/rawx-root/lingerie-manifest.json', { headers: { Accept: 'application/json' } })
+      .then(r => {
+        const ct = (r.headers.get('content-type') || '').toLowerCase();
+        if (!r.ok || ct.includes('text/html')) throw new Error('BAD_MANIFEST');
+        return r.text();
+      })
+      .then(t => JSON.parse((t || '').replace(/^\uFEFF/, '')))
+      .then(d => {
+        if (d.images && d.images.length) fullImgs = d.images;
+        if (d.videos && d.videos.length) fullVids = d.videos;
+      })
+      .catch(() => {});
   }
 
   function boot() {

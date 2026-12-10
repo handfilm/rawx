@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -96,7 +96,7 @@
     </div>
   </div>
 
-  <!-- 2. MINIMAL LUXURY HEADER -->
+  <!-- 2. MASTER 3-DROPDOWN LUXURY HEADER -->
   <header class="rawx-header">
     <div class="header-left">
       <button
@@ -112,23 +112,87 @@
         </span>
         <span class="menu-trigger-label">MENU</span>
       </button>
+
+      <a href="#hero" class="header-crest" aria-label="RAWx Master Atelier Home">
+        <svg class="header-crest-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" stroke="#242424" stroke-width="1.2"/>
+          <path d="M8 24V8H17.5C20.2 8 22 9.5 22 12C22 14.3 20.5 15.8 18 16.2L22.5 24" stroke="#f4f3ef" stroke-width="1.6"/>
+          <path d="M18 18L24 24M24 18L18 24" stroke="#e11d48" stroke-width="1.6"/>
+          <circle cx="25.5" cy="6.5" r="1.5" fill="#eab308"/>
+        </svg>
+        <span class="header-crest-wordmark">RAWx</span>
+      </a>
     </div>
 
-    <a href="#hero" class="header-crest" aria-label="RAWx Master Atelier Home">
-      <svg class="header-crest-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="2" y="2" width="28" height="28" stroke="#242424" stroke-width="1.2"/>
-        <path d="M8 24V8H17.5C20.2 8 22 9.5 22 12C22 14.3 20.5 15.8 18 16.2L22.5 24" stroke="#f4f3ef" stroke-width="1.6"/>
-        <path d="M18 18L24 24M24 18L18 24" stroke="#e11d48" stroke-width="1.6"/>
-        <circle cx="25.5" cy="6.5" r="1.5" fill="#eab308"/>
-      </svg>
-      <span class="header-crest-wordmark">RAWx</span>
-    </a>
+    <nav class="header-center-nav" aria-label="Primary Atelier Navigation">
+      <!-- Dropdown 1: Atelier Wings -->
+      <div class="header-drop" data-rawx-dropdown="wings">
+        <button
+          type="button"
+          class="header-drop-trigger"
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          <span class="header-pulse-dot" aria-hidden="true"></span>
+          <span>ATELIER WINGS</span>
+          <span class="header-drop-chevron" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="header-drop-panel" role="menu" aria-label="Atelier Wings">
+          <a href="/rawx-lingerie-main/" class="header-drop-item" role="menuitem"><span>01 // SHAPEWEAR &amp; LINGERIE</span><span class="header-drop-tag">1,778</span></a>
+          <a href="/hub-main/" class="header-drop-item" role="menuitem"><span>02 // D2C STOREFRONT HUB</span><span class="header-drop-tag">LIVE</span></a>
+          <a href="/hub-main/index-b2b.html" class="header-drop-item" role="menuitem"><span>03 // B2B SPEC ENGINE</span><span class="header-drop-tag">766</span></a>
+          <a href="/hub-main/rawx-catalogue-dual-mode.html" class="header-drop-item" role="menuitem"><span>04 // DUAL MODE (SERIOUS/CANDY)</span><span class="header-drop-tag">DROP</span></a>
+          <a href="/rawx-motion-lab/" class="header-drop-item" role="menuitem"><span>05 // RAWx MOTION LAB</span><span class="header-drop-tag">VIDEO</span></a>
+          <a href="/jacket-main/" class="header-drop-item" role="menuitem"><span>06 // FULL-GRAIN JACKETS</span><span class="header-drop-tag">HIDE</span></a>
+          <a href="/leather-main/" class="header-drop-item" role="menuitem"><span>07 // LEATHER &amp; BRACELETS</span><span class="header-drop-tag">316L</span></a>
+          <a href="/harness-main/" class="header-drop-item" role="menuitem"><span>08 // HARNESS SYSTEMS</span><span class="header-drop-tag">STEEL</span></a>
+        </div>
+      </div>
 
-    <nav class="header-right" aria-label="Primary Atelier Navigation">
-      <a href="#storyboard-engine" class="header-link">STORYBOARD ENGINE</a>
-      <a href="#the-architect" class="header-link">RAKIB HIMON</a>
-      <a href="/hub-main/" class="header-link">ATELIER HUB</a>
-      <a href="/articles-main/" class="header-link">JOURNAL</a>
+      <!-- Dropdown 2: Ecosystem Apps -->
+      <div class="header-drop" data-rawx-dropdown="apps">
+        <button
+          type="button"
+          class="header-drop-trigger"
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          <span>ECOSYSTEM APPS</span>
+          <span class="header-drop-chevron" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="header-drop-panel" role="menu" aria-label="Ecosystem Apps">
+          <a href="https://storyboard.handsandhead.com" target="_blank" rel="noopener noreferrer" class="header-drop-item" role="menuitem"><span>STORYBOARD ENGINE &#8599;</span><span class="header-drop-tag">AI CINEMA</span></a>
+          <a href="https://admin.handsandhead.com" target="_blank" rel="noopener noreferrer" class="header-drop-item" role="menuitem"><span>NEXOS COMMAND COCKPIT &#8599;</span><span class="header-drop-tag">OS</span></a>
+          <a href="https://b2b.handsandhead.com" target="_blank" rel="noopener noreferrer" class="header-drop-item" role="menuitem"><span>B2B EXPORT PORTAL &#8599;</span><span class="header-drop-tag">2,400+</span></a>
+          <a href="https://gapcut.handsandhead.com" target="_blank" rel="noopener noreferrer" class="header-drop-item" role="menuitem"><span>GAPCUT BRUTALIST NLE &#8599;</span><span class="header-drop-tag">EDIT</span></a>
+          <a href="https://gapshot.handsandhead.com" target="_blank" rel="noopener noreferrer" class="header-drop-item" role="menuitem"><span>GAPSHOT MEDIA VAULT &#8599;</span><span class="header-drop-tag">R2</span></a>
+          <a href="https://hr.handsandhead.com" target="_blank" rel="noopener noreferrer" class="header-drop-item" role="menuitem"><span>HUMAN RESOURCE EXPORT &#8599;</span><span class="header-drop-tag">JP/BD</span></a>
+        </div>
+      </div>
+
+      <!-- Dropdown 3: Architect -->
+      <div class="header-drop" data-rawx-dropdown="architect">
+        <button
+          type="button"
+          class="header-drop-trigger"
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          <span>ARCHITECT</span>
+          <span class="header-drop-chevron" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="header-drop-panel" role="menu" aria-label="Architect">
+          <a href="/me-main/" class="header-drop-item" role="menuitem"><span>RAKIB HIMON MONOGRAPH</span><span class="header-drop-tag">FOUNDER</span></a>
+          <a href="/hub-main/index-about.html" class="header-drop-item" role="menuitem"><span>HANDS &amp; HEAD (EST. 2006)</span><span class="header-drop-tag">DHAKA</span></a>
+          <a href="/hub-main/index-about.html#protocol" class="header-drop-item" role="menuitem"><span>72H PROTOTYPE PROTOCOL</span><span class="header-drop-tag">MOQ 120</span></a>
+          <a href="/articles-main/" class="header-drop-item" role="menuitem"><span>JOURNAL &amp; MANIFESTO</span><span class="header-drop-tag">EDITORIAL</span></a>
+          <a href="#storyboard-engine" class="header-drop-item" role="menuitem"><span>STORYBOARD ENGINE</span><span class="header-drop-tag">SECTION</span></a>
+          <a href="#the-architect" class="header-drop-item" role="menuitem"><span>THE ARCHITECT</span><span class="header-drop-tag">SECTION</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="header-right">
       <button
         type="button"
         class="header-commission-btn"
@@ -138,7 +202,7 @@
       >
         <span>72H PROTOTYPE</span>
       </button>
-    </nav>
+    </div>
   </header>
 
   <!-- 3. STAGGERED 4-PILLAR CURTAIN MENU (WITH AUTOPLAYING VIDEO PREVIEW) -->
@@ -1946,8 +2010,6 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script defer src="/rawx-root/rawx.js"></script>
   <script defer src="/rawx-root/rawx-bridge.js"></script>
-
-<script src="/rawx-root/home-nav-fix.js?v=20261210-smartbar"></script>
 </body>
 </html>
 

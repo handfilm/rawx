@@ -18,6 +18,7 @@ export function HeroSection({
   const [selectedBadgeId, setSelectedBadgeId] = useState<string>('brass-ring');
 
   useEffect(() => {
+    if (slides.length <= 1) return;
     const timer = window.setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % slides.length);
     }, 9000);
@@ -25,6 +26,7 @@ export function HeroSection({
   }, [slides.length]);
 
   const current = slides[activeSlide] ?? slides[0];
+  if (!current) return null;
   const activeBadge = current.hardwareBadges?.find((b) => b.id === selectedBadgeId) ||
     current.hardwareBadges?.[0];
 
@@ -193,3 +195,5 @@ export function HeroSection({
     </section>
   );
 }
+
+export default HeroSection;

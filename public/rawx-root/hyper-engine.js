@@ -1,4 +1,4 @@
-﻿(function() {
+(function() {
   if (window.__RAWX_HYPER_ACTIVE__) return;
   window.__RAWX_HYPER_ACTIVE__ = true;
 
@@ -51,8 +51,10 @@
   // 4. Global Hardware Video Decoder Guard (Caps concurrent playing videos to 4)
   const playingRegistry = new Set();
   const visObserver = new IntersectionObserver((entries) => {
+    if (window.__RAWX_VIDEO_POOL_ACTIVE__) return;
     for (const entry of entries) {
       const v = entry.target;
+      if (v.hasAttribute('data-pooled-src') || v.closest('[aria-hidden="true"]')) continue;
       if (!entry.isIntersecting) {
         if (!v.paused) v.pause();
         playingRegistry.delete(v);
@@ -71,13 +73,16 @@
   }, { rootMargin: '150px' });
 
   function bindVideos(root) {
+    if (window.__RAWX_VIDEO_POOL_ACTIVE__) return;
     (root || document).querySelectorAll('video').forEach((v) => {
+      if (v.closest('[aria-hidden="true"]')) return;
       if (!v.dataset.hyperBound) {
         v.dataset.hyperBound = '1';
         v.playsInline = true;
         v.muted = true;
         visObserver.observe(v);
         v.addEventListener('play', () => {
+          if (window.__RAWX_VIDEO_POOL_ACTIVE__) return;
           if (playingRegistry.size >= 4 && !playingRegistry.has(v)) {
             const oldest = playingRegistry.values().next().value;
             if (oldest) { oldest.pause(); playingRegistry.delete(oldest); }

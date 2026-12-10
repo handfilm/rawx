@@ -246,6 +246,7 @@ export function App() {
         bagCount={bagCount}
         onOpenBag={() => setCartOpen(true)}
         onNavigate={scrollToSection}
+        onOpenPrototype={() => scrollToSection('wholesale-terminal')}
       />
 
       <main>

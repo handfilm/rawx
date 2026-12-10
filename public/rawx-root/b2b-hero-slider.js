@@ -5,10 +5,15 @@ const B2B_IMGS = ["/hub-main/assets/images/activewear (1).png","/hub-main/assets
     const walker = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, null, false);
     let n;
     while ((n = walker.nextNode())) {
-      if (n.nodeValue && (n.nodeValue.includes('') || n.nodeValue.includes('â'))) {
+      if (n.nodeValue && (n.nodeValue.includes('\u00C2') || n.nodeValue.includes('\u00E2'))) {
         n.nodeValue = n.nodeValue
-          .replace(/→/g, '→').replace(/—/g, '—').replace(/–/g, '–')
-          .replace(/·/g, '·').replace(/±/g, '±').replace(//g, '');
+          .replace(/\u00E2\u2020\u2019/g, '\u2192')
+          .replace(/\u00E2\u20AC\u201D/g, '\u2014')
+          .replace(/\u00E2\u20AC\u201C/g, '\u2013')
+          .replace(/\u00C2\u00B7/g, '\u00B7')
+          .replace(/\u00C2\u00B1/g, '\u00B1')
+          .replace(/\u00C2\u00B0/g, '\u00B0')
+          .replace(/\u00C2/g, '');
       }
     }
   }
