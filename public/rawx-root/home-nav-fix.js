@@ -1,35 +1,5 @@
-﻿const AVAILABLE_DIRS = ["articles-main","bracelets-main","harness-main","hub-main","images","jacket-main","leather-main","me-main","rawx-leather-main","rawx-lingerie-main","rawx-motion-lab","rmg-main"];
-(function() {
-  // আসল রুট ম্যাপ (যাতে কোনো লিঙ্ক কখনো হ্যাশ বা 404-এ আটকে না থাকে)
-  function resolveRoute(label, currentHref) {
-    const t = (label || '').toUpperCase().trim();
-    const h = (currentHref || '').toLowerCase();
-
-    if (t.includes('STORYBOARD') || h.includes('storyboard')) return { url: 'https://storyboard.handsandhead.com', ext: true };
-    if (t.includes('NEXOS') || t.includes('ADMIN')) return { url: 'https://admin.handsandhead.com', ext: true };
-    if (t.includes('GAPCUT')) return { url: 'https://gapcut.handsandhead.com', ext: true };
-    if (t.includes('GAPSHOT')) return { url: 'https://gapshot.handsandhead.com', ext: true };
-    if (t.includes('HR EXPORT')) return { url: 'https://hr.handsandhead.com', ext: true };
-    if (t.includes('B2B PORTAL') || t.includes('RMG BULK')) return { url: '/hub-main/index-b2b.html', ext: false };
-    if (t.includes('B2B DESK')) return { url: '/hub-main/index-b2b.html', ext: false };
-    if (t.includes('DUAL MODE')) return { url: '/hub-main/rawx-catalogue-dual-mode.html', ext: false };
-    if (t.includes('ATELIER HUB') || t === 'HUB') return { url: '/hub-main/', ext: false };
-    if (t.includes('LINGERIE')) return { url: '/rawx-lingerie-main/', ext: false };
-    if (t.includes('MOTION LAB') || t.includes('HANDFILM')) return { url: '/rawx-motion-lab/', ext: false };
-    if (t.includes('JACKET')) return { url: '/jacket-main/', ext: false };
-    if (t.includes('HARNESS')) return { url: '/harness-main/', ext: false };
-    if (t.includes('LEATHER') || t.includes('BRACELET')) return { url: '/leather-main/', ext: false };
-    if (t.includes('RAKIB') || t.includes('ARCHITECT') || t.includes('JOURNAL')) return { url: '/me-main/', ext: false };
-    if (t.includes('APPAREL') || t.includes('HEAVY TEE') || t.includes('CLOTHES') || t.includes('FOOTWEAR') || t.includes('HEADWEAR')) {
-      // লোকাল ফোল্ডারে থাকলে সরাসরি সেখানে যাবে, না থাকলে হাব ক্যাটালগে যাবে
-      const slug = t.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      const match = AVAILABLE_DIRS.find(d => d.toLowerCase().includes(slug));
-      return { url: match ? `/${match}/` : '/hub-main/rawx-catalogue-dual-mode.html', ext: false };
-    }
-    return null;
-  }
-
-  // UTF-8 ক্যারেক্টার ক্লিনআপ
+﻿(function() {
+  // Clean UTF-8 mojibake across visible text
   function cleanUTF8(root) {
     const walker = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, null, false);
     let node;
@@ -43,108 +13,213 @@
     }
   }
 
-  // টপ বার ও কার্টেন মেনু ফিক্স স্টাইল (কোনো মিনিমাইজিং ছাড়া সব অ্যাপ ও প্যানেল একসাথে)
+  // Resolve any hash links (#storyboard-engine, etc.) to real URLs
+  function resolveRoute(label, href) {
+    const t = (label || '').toUpperCase().trim();
+    const h = (href || '').toLowerCase();
+    if (t.includes('STORYBOARD') || h.includes('storyboard')) return { url: 'https://storyboard.handsandhead.com', ext: true };
+    if (t.includes('NEXOS') || t.includes('ADMIN')) return { url: 'https://admin.handsandhead.com', ext: true };
+    if (t.includes('B2B DESK') || t.includes('RMG BULK')) return { url: '/hub-main/index-b2b.html', ext: false };
+    if (t.includes('ATELIER HUB') || t === 'HUB') return { url: '/hub-main/', ext: false };
+    if (t.includes('LINGERIE')) return { url: '/rawx-lingerie-main/', ext: false };
+    if (t.includes('MOTION LAB') || t.includes('HANDFILM')) return { url: '/rawx-motion-lab/', ext: false };
+    if (t.includes('JACKET')) return { url: '/jacket-main/', ext: false };
+    if (t.includes('HARNESS')) return { url: '/harness-main/', ext: false };
+    if (t.includes('LEATHER') || t.includes('BRACELET')) return { url: '/leather-main/', ext: false };
+    if (t.includes('RAKIB') || t.includes('ARCHITECT') || t.includes('JOURNAL')) return { url: '/me-main/', ext: false };
+    return null;
+  }
+
   const style = document.createElement('style');
   style.textContent = `
     * { cursor: auto !important; box-sizing: border-box; }
     a, button { cursor: pointer !important; }
 
-    /* টপ বার: সব অ্যাপ এবং বাটন এক সারিতে পরিষ্কার ও ক্লিকেবল রাখা */
-    header, .site-header {
-      position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important;
-      z-index: 99999 !important;
-      display: flex !important; align-items: center !important; justify-content: space-between !important;
-      flex-wrap: wrap !important; gap: 8px !important;
-      padding: 10px 24px !important;
-      background: rgba(6, 6, 8, 0.96) !important;
-      backdrop-filter: blur(20px) !important;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
-    }
-    header a, header button {
-      pointer-events: auto !important;
-      white-space: nowrap !important;
-      font-size: 10px !important;
-      letter-spacing: 0.13em !important;
-      padding: 7px 11px !important;
-      border: 1px solid rgba(255,255,255,0.14) !important;
-      background: rgba(16,16,22,0.85) !important;
-      color: #f4f4f5 !important;
-      text-decoration: none !important;
-      transition: all 0.2s ease !important;
-    }
-    header a:hover, header button:hover {
-      border-color: #e11d48 !important;
-      background: #e11d48 !important;
-      color: #fff !important;
+    /* Remove the old cluttered 2-row headers & extra strip */
+    #rx-all-apps-strip,
+    body > header:not(#rx-smart-header),
+    .site-header:not(#rx-smart-header) {
+      display: none !important;
     }
 
-    /* সব অ্যাপ কুইক-ডক বার (টপ বারের ঠিক নিচে সব লাইভ অ্যাপ ও পোর্টাল এক ক্লিকে) */
-    #rx-all-apps-strip {
-      position: fixed; top: 52px; left: 0; right: 0; z-index: 99990;
-      display: flex; align-items: center; gap: 6px; overflow-x: auto;
-      padding: 6px 24px;
-      background: rgba(11, 11, 15, 0.94);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(230, 199, 156, 0.22);
-      scrollbar-width: none;
+    /* Single, Ultra-Clean 56px Master Top Bar */
+    #rx-smart-header {
+      position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 99999;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 0 28px;
+      background: rgba(6, 6, 8, 0.94);
+      backdrop-filter: blur(22px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
-    #rx-all-apps-strip::-webkit-scrollbar { display: none; }
-    .rx-app-chip {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 5px 10px;
-      background: #14141b; border: 1px solid rgba(255,255,255,0.14);
-      color: #e5e7eb; font-family: ui-monospace, monospace; font-size: 9.5px;
-      letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none;
-      white-space: nowrap; transition: all 0.2s ease;
+    .rx-sh-left, .rx-sh-center, .rx-sh-right {
+      display: flex; align-items: center; gap: 10px;
     }
-    .rx-app-chip:hover {
-      border-color: #e6c79c; background: #1f1f29; color: #fff;
+    .rx-sh-brand {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 900; font-size: 17px; letter-spacing: 0.18em; color: #fff;
+      text-decoration: none; margin-left: 4px;
     }
-    .rx-app-chip.live {
-      border-color: rgba(225, 29, 72, 0.55); color: #fff;
+    .rx-sh-brand span { color: #e11d48; }
+
+    /* Clean Glass Toggle Buttons & Smart Dropdowns */
+    .rx-drop { position: relative; }
+    .rx-sh-btn {
+      height: 34px; padding: 0 14px;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #111116; border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f4f4f5; font-family: inherit; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
     }
-    .rx-app-chip.live::before {
-      content: ""; width: 5px; height: 5px; border-radius: 50%; background: #e11d48;
+    .rx-sh-btn:hover, .rx-drop.open .rx-sh-btn {
+      border-color: #e6c79c; background: #1a1a22; color: #fff;
+    }
+    .rx-sh-btn .pulse {
+      width: 6px; height: 6px; border-radius: 50%; background: #e11d48;
+    }
+    .rx-sh-btn.crimson {
+      border-color: #e11d48; background: rgba(225, 29, 72, 0.16); color: #fff;
+    }
+    .rx-sh-btn.crimson:hover { background: #e11d48; }
+
+    /* Dropdown Glass Panel */
+    .rx-drop-panel {
+      position: absolute; top: calc(100% + 10px); left: 0;
+      min-width: 290px; max-height: 76vh; overflow-y: auto;
+      background: rgba(10, 10, 14, 0.98);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(230, 199, 156, 0.34);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.92);
+      padding: 6px; display: none; flex-direction: column; gap: 2px;
+      z-index: 100000;
+    }
+    .rx-drop.open .rx-drop-panel {
+      display: flex;
+      animation: rxDropReveal 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes rxDropReveal {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .rx-drop-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      padding: 10px 12px; color: #d1d5db; text-decoration: none;
+      font-size: 10.5px; letter-spacing: 0.11em; text-transform: uppercase;
+      transition: background 0.15s, color 0.15s;
+    }
+    .rx-drop-item:hover {
+      background: rgba(225, 29, 72, 0.18); color: #fff;
+    }
+    .rx-drop-item span.tag {
+      font-size: 9px; color: #e6c79c; opacity: 0.85;
     }
 
-    /* হিরো এবং কার্টেন মেনু যেন টপ বারের নিচে পরিষ্কারভাবে দেখা যায় */
-    main, section:first-of-type { padding-top: 86px !important; }
+    @media (max-width: 960px) {
+      .rx-sh-center { display: none !important; }
+      #rx-smart-header { padding: 0 16px; }
+    }
+
+    /* Restore proper single-header spacing so Zero-Deviation APPAREL never clips */
+    main, section:first-of-type { padding-top: 56px !important; }
     #curtain-menu, [class*="curtain"], [id*="curtain"] {
-      padding-top: 92px !important;
-      overflow-y: auto !important;
+      padding-top: 64px !important;
+      z-index: 100010 !important;
     }
   `;
   document.head.appendChild(style);
 
-  function buildAllAppsStrip() {
-    if (document.getElementById('rx-all-apps-strip')) return;
-    const apps = [
-      { name: '01 // LINGERIE (1,700+)', href: '/rawx-lingerie-main/', live: true },
-      { name: '02 // HUB STOREFRONT', href: '/hub-main/', live: true },
-      { name: '03 // B2B ENGINE (766)', href: '/hub-main/index-b2b.html', live: true },
-      { name: '04 // DUAL MODE', href: '/hub-main/rawx-catalogue-dual-mode.html', live: false },
-      { name: '05 // MOTION LAB', href: '/rawx-motion-lab/', live: true },
-      { name: '06 // JACKETS', href: '/jacket-main/', live: false },
-      { name: '07 // LEATHER', href: '/leather-main/', live: false },
-      { name: '08 // HARNESS', href: '/harness-main/', live: false },
-      { name: '09 // ARCHITECT (RAKIB HIMON)', href: '/me-main/', live: false },
-      { name: '10 // STORYBOARD.HANDSANDHEAD ↗', href: 'https://storyboard.handsandhead.com', ext: true, live: true },
-      { name: '11 // NEXOS ADMIN ↗', href: 'https://admin.handsandhead.com', ext: true, live: false },
-      { name: '12 // B2B GLOBAL ↗', href: 'https://b2b.handsandhead.com', ext: true, live: false },
-      { name: '13 // GAPCUT NLE ↗', href: 'https://gapcut.handsandhead.com', ext: true, live: false },
-      { name: '14 // HR EXPORT ↗', href: 'https://hr.handsandhead.com', ext: true, live: false }
-    ];
+  function buildSmartHeader() {
+    if (document.getElementById('rx-smart-header')) return;
 
-    const strip = document.createElement('div');
-    strip.id = 'rx-all-apps-strip';
-    strip.innerHTML = apps.map(a =>
-      `<a href="${a.href}" ${a.ext ? 'target="_blank"' : ''} class="rx-app-chip ${a.live ? 'live' : ''}">${a.name}</a>`
-    ).join('');
-    document.body.appendChild(strip);
+    const hdr = document.createElement('header');
+    hdr.id = 'rx-smart-header';
+    hdr.innerHTML = `
+      <div class="rx-sh-left">
+        <button type="button" id="rx-smart-menu-trigger" class="rx-sh-btn">☰ MENU</button>
+        <a href="/" class="rx-sh-brand">RAW<span>x</span></a>
+      </div>
+
+      <nav class="rx-sh-center">
+        <!-- Smart Dropdown 1: All Atelier Wings -->
+        <div class="rx-drop" id="rx-drop-wings">
+          <button type="button" class="rx-sh-btn"><span class="pulse"></span> ATELIER WINGS ▾</button>
+          <div class="rx-drop-panel">
+            <a href="/rawx-lingerie-main/" class="rx-drop-item"><span>01 // SHAPEWEAR &amp; LINGERIE</span><span class="tag">1,778</span></a>
+            <a href="/hub-main/" class="rx-drop-item"><span>02 // D2C STOREFRONT HUB</span><span class="tag">LIVE</span></a>
+            <a href="/hub-main/index-b2b.html" class="rx-drop-item"><span>03 // B2B SPEC ENGINE</span><span class="tag">766</span></a>
+            <a href="/hub-main/rawx-catalogue-dual-mode.html" class="rx-drop-item"><span>04 // DUAL MODE (SERIOUS/CANDY)</span><span class="tag">DROP</span></a>
+            <a href="/rawx-motion-lab/" class="rx-drop-item"><span>05 // RAWx MOTION LAB</span><span class="tag">VIDEO</span></a>
+            <a href="/jacket-main/" class="rx-drop-item"><span>06 // FULL-GRAIN JACKETS</span><span class="tag">HIDE</span></a>
+            <a href="/leather-main/" class="rx-drop-item"><span>07 // LEATHER &amp; BRACELETS</span><span class="tag">316L</span></a>
+            <a href="/harness-main/" class="rx-drop-item"><span>08 // HARNESS SYSTEMS</span><span class="tag">STEEL</span></a>
+          </div>
+        </div>
+
+        <!-- Smart Dropdown 2: Ecosystem & AI Portals -->
+        <div class="rx-drop" id="rx-drop-apps">
+          <button type="button" class="rx-sh-btn">ECOSYSTEM APPS ▾</button>
+          <div class="rx-drop-panel">
+            <a href="https://storyboard.handsandhead.com" target="_blank" class="rx-drop-item"><span>STORYBOARD ENGINE ↗</span><span class="tag">AI CINEMA</span></a>
+            <a href="https://admin.handsandhead.com" target="_blank" class="rx-drop-item"><span>NEXOS COMMAND COCKPIT ↗</span><span class="tag">OS</span></a>
+            <a href="https://b2b.handsandhead.com" target="_blank" class="rx-drop-item"><span>B2B EXPORT PORTAL ↗</span><span class="tag">2,400+</span></a>
+            <a href="https://gapcut.handsandhead.com" target="_blank" class="rx-drop-item"><span>GAPCUT BRUTALIST NLE ↗</span><span class="tag">EDIT</span></a>
+            <a href="https://gapshot.handsandhead.com" target="_blank" class="rx-drop-item"><span>GAPSHOT MEDIA VAULT ↗</span><span class="tag">R2</span></a>
+            <a href="https://hr.handsandhead.com" target="_blank" class="rx-drop-item"><span>HUMAN RESOURCE EXPORT ↗</span><span class="tag">JP/BD</span></a>
+          </div>
+        </div>
+
+        <!-- Smart Dropdown 3: Architect & Dossier -->
+        <div class="rx-drop" id="rx-drop-arch">
+          <button type="button" class="rx-sh-btn">ARCHITECT ▾</button>
+          <div class="rx-drop-panel">
+            <a href="/me-main/" class="rx-drop-item"><span>RAKIB HIMON MONOGRAPH</span><span class="tag">FOUNDER</span></a>
+            <a href="/hub-main/index-about.html" class="rx-drop-item"><span>HANDS &amp; HEAD (EST. 2006)</span><span class="tag">DHAKA</span></a>
+            <a href="/hub-main/index-about.html#protocol" class="rx-drop-item"><span>72H PROTOTYPE PROTOCOL</span><span class="tag">MOQ 120</span></a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="rx-sh-right">
+        <button type="button" id="rx-smart-proto-trigger" class="rx-sh-btn crimson">72H PROTOTYPE</button>
+      </div>
+    `;
+    document.body.insertBefore(hdr, document.body.firstChild);
+
+    // Toggle smart dropdowns cleanly (closes others automatically)
+    hdr.querySelectorAll('.rx-drop').forEach(drop => {
+      const btn = drop.querySelector('.rx-sh-btn');
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = drop.classList.contains('open');
+        hdr.querySelectorAll('.rx-drop').forEach(d => d.classList.remove('open'));
+        if (!isOpen) drop.classList.add('open');
+      });
+    });
+    document.addEventListener('click', () => {
+      hdr.querySelectorAll('.rx-drop').forEach(d => d.classList.remove('open'));
+    });
+
+    // Forward ☰ MENU click to the native Curtain Menu button
+    document.getElementById('rx-smart-menu-trigger').addEventListener('click', () => {
+      const nativeMenuBtn = Array.from(document.querySelectorAll('button')).find(b =>
+        !b.closest('#rx-smart-header') && (b.innerText || '').toUpperCase().includes('MENU')
+      );
+      if (nativeMenuBtn) nativeMenuBtn.click();
+    });
+
+    // Forward 72H PROTOTYPE click to the native Prototype Drawer button (or WhatsApp fallback)
+    document.getElementById('rx-smart-proto-trigger').addEventListener('click', () => {
+      const nativeProtoBtn = Array.from(document.querySelectorAll('button, a')).find(b =>
+        !b.closest('#rx-smart-header') && (b.innerText || '').toUpperCase().includes('72H PROTOTYPE')
+      );
+      if (nativeProtoBtn) nativeProtoBtn.click();
+      else window.open('https://wa.me/8801711000000?text=RAWx%2072H%20Prototype%20Commission', '_blank');
+    });
   }
 
-  // সব ব্রোকেন বা হ্যাশ অ্যাংকর (#storyboard-engine ইত্যাদি) ঠিক করা
-  function repairAllLinks() {
+  function repairLinks() {
     document.querySelectorAll('a').forEach(a => {
       const href = a.getAttribute('href') || '';
       const label = a.innerText || a.textContent || '';
@@ -156,32 +231,11 @@
     });
   }
 
-  // গ্লোবাল ক্লিক ইন্টারসেপ্টর: কোনো বাটন বা প্যানেল যেন হ্যাশ লিঙ্কে আটকে না যায়
-  document.addEventListener('click', function(e) {
-    const target = e.target.closest('a, button');
-    if (!target) return;
-    if (target.id === 'rx-all-apps-strip' || target.closest('#rx-all-apps-strip')) return;
-
-    const href = target.getAttribute('href') || '';
-    const label = (target.innerText || target.textContent || '').trim();
-
-    // যদি লিঙ্কটি ব্রোকেন হ্যাশ (#...) হয় তবে সরাসরি আসল পেইজে নিয়ে যাওয়া
-    if (href.startsWith('#') && href.length > 1) {
-      const resolved = resolveRoute(label, href);
-      if (resolved) {
-        e.preventDefault();
-        e.stopPropagation();
-        if (resolved.ext) window.open(resolved.url, '_blank');
-        else window.location.href = resolved.url;
-      }
-    }
-  }, true);
-
   function boot() {
     cleanUTF8(document.body);
-    buildAllAppsStrip();
-    repairAllLinks();
-    setTimeout(() => { cleanUTF8(document.body); repairAllLinks(); }, 700);
+    buildSmartHeader();
+    repairLinks();
+    setTimeout(() => { cleanUTF8(document.body); repairLinks(); }, 600);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
