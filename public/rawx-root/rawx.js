@@ -1,13 +1,15 @@
 /* ==========================================================================
    RAWx // EXTREME UI MOTION & LIVE D1 COMMERCE ENGINE
    GSAP 3 + ScrollTrigger + Lenis Smooth Scroll
-   GPU-composited animations · Cloudflare D1 (/api/products & /api/leads)
+   Native 0ms OS Cursor · Real Sub-Directory Photography + Multi-Stage Fallbacks
+   Cloudflare D1 (/api/products & /api/leads)
    ========================================================================== */
 
 (function () {
   'use strict';
 
   var INGEST_URL = 'https://admin.handsandhead.com/api/ingest/event';
+  var PROD_ORIGIN = 'https://rawx.handsandhead.com';
   var WHATSAPP_NUMBER = '8801700000000';
 
   var prefersReducedMotion =
@@ -15,12 +17,79 @@
     window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var isFinePointer =
-    typeof window !== 'undefined' &&
-    window.matchMedia &&
-    window.matchMedia('(pointer: fine) and (hover: hover)').matches;
+  /* ---------- VERIFIED SUB-DIRECTORY PHOTOGRAPHY & LOCAL FALLBACKS ---------- */
+  var VERIFIED_MEDIA_BY_CATEGORY = {
+    leather: [
+      {
+        src: '/bracelets-main/assets/embossed-collection.jpg',
+        fallback: '/rawx-root/media/product-leather.jpg',
+        wing: '/leather-main/'
+      },
+      {
+        src: '/bracelets-main/assets/family-flatlay.jpg',
+        fallback: '/rawx-root/media/product-leather.jpg',
+        wing: '/rawx-leather-main/'
+      },
+      {
+        src: '/bracelets-main/assets/edge-hero.png',
+        fallback: '/rawx-root/media/hero-harness.jpg',
+        wing: '/bracelets-main/'
+      }
+    ],
+    harness: [
+      {
+        src: '/harness-main/assets/images/harness-2%20(1).jpg',
+        fallback: '/rawx-root/media/hero-harness.jpg',
+        wing: '/harness-main/'
+      },
+      {
+        src: '/harness-main/assets/images/harness-2%20(10).jpg',
+        fallback: '/rawx-root/media/hero-harness.jpg',
+        wing: '/harness-main/'
+      },
+      {
+        src: '/bracelets-main/assets/buckle-macro.jpg',
+        fallback: '/rawx-root/media/hero-harness.jpg',
+        wing: '/bracelets-main/'
+      }
+    ],
+    outerwear: [
+      {
+        src: '/rawx-root/media/capsule-tension.jpg',
+        fallback: '/assets/legacy/rwx-03.jpg',
+        wing: '/jacket-main/'
+      },
+      {
+        src: '/bracelets-main/assets/new/blackout-ctbx062.png',
+        fallback: '/assets/legacy/rwx-05.jpg',
+        wing: '/rmg-main/'
+      },
+      {
+        src: '/bracelets-main/assets/oring-studio.jpg',
+        fallback: '/assets/legacy/rwx-01.jpg',
+        wing: '/hub-main/'
+      }
+    ],
+    performance: [
+      {
+        src: '/rawx-root/media/product-cage.jpg',
+        fallback: '/rawx-root/media/product-bodysuit.jpg',
+        wing: '/rawx-lingerie-main/'
+      },
+      {
+        src: '/rawx-root/media/product-bodysuit.jpg',
+        fallback: '/assets/legacy/rwx-09.jpg',
+        wing: '/rawx-lingerie-main/'
+      },
+      {
+        src: '/bracelets-main/assets/edge-worn-01.jpg',
+        fallback: '/rawx-root/media/hero-origin.jpg',
+        wing: '/hub-main/'
+      }
+    ]
+  };
 
-  /* ---------- FALLBACK D1 SPECIMEN CATALOGUE ---------- */
+  /* ---------- FALLBACK D1 SPECIMEN CATALOGUE (REAL PHOTOS ONLY) ---------- */
   var FALLBACK_SPECIMENS = [
     {
       id: 1,
@@ -29,8 +98,9 @@
       category: 'LEATHER & OUTERWEAR',
       filterKey: 'leather',
       specs: '2.0mm Veg-Tan Hide · 316L Hardware · MOQ 120 pcs · 72H Prototype',
-      image_url: '/rawx-root/media/product-leather.jpg',
-      wing: '/jacket-main/'
+      image_url: '/bracelets-main/assets/embossed-collection.jpg',
+      fallback_url: '/rawx-root/media/product-leather.jpg',
+      wing: '/leather-main/'
     },
     {
       id: 2,
@@ -39,7 +109,8 @@
       category: 'HARNESS & HARDWARE',
       filterKey: 'harness',
       specs: 'Bridle Calfskin · Milled Brass Castings · MOQ 120 pcs · 7–12 Days Sampling',
-      image_url: '/rawx-root/media/hero-harness.jpg',
+      image_url: '/harness-main/assets/images/harness-2%20(1).jpg',
+      fallback_url: '/rawx-root/media/hero-harness.jpg',
       wing: '/harness-main/'
     },
     {
@@ -49,8 +120,9 @@
       category: 'HEAVY OUTERWEAR',
       filterKey: 'outerwear',
       specs: '450 GSM Bonded Cotton · Ready to produce 1,000 meters of any fabric in 3 days',
-      image_url: null,
-      wing: '/rmg-main/'
+      image_url: '/rawx-root/media/capsule-tension.jpg',
+      fallback_url: '/assets/legacy/rwx-03.jpg',
+      wing: '/jacket-main/'
     },
     {
       id: 4,
@@ -59,7 +131,8 @@
       category: 'INTIMATE & PERFORMANCE',
       filterKey: 'performance',
       specs: '280 GSM Lycra Interlock · ±1.2mm Stitch Tolerance · 72H Prototype',
-      image_url: '/rawx-root/media/product-bodysuit.jpg',
+      image_url: '/rawx-root/media/product-cage.jpg',
+      fallback_url: '/rawx-root/media/product-bodysuit.jpg',
       wing: '/rawx-lingerie-main/'
     }
   ];
@@ -141,12 +214,61 @@
     }
   }
 
+  /* ---------- GLOBAL RESILIENT IMAGE FALLBACK HANDLER ---------- */
+  function handleImageError(img) {
+    if (!img || img.tagName !== 'IMG') return;
+    var step = parseInt(img.getAttribute('data-fb-step') || '0', 10);
+    var origSrc = img.getAttribute('data-orig-src') || img.getAttribute('src') || '';
+    if (!img.getAttribute('data-orig-src')) {
+      img.setAttribute('data-orig-src', origSrc);
+    }
+
+    var explicitFallback = img.getAttribute('data-fallback-src') || '/rawx-root/media/capsule-tension.jpg';
+
+    // Stage 0 -> try live production origin for sub-directory paths when previewed locally
+    if (step === 0 && origSrc.charAt(0) === '/' && origSrc.indexOf('/rawx-root/') !== 0 && origSrc.indexOf('/assets/legacy/') !== 0) {
+      img.setAttribute('data-fb-step', '1');
+      img.src = PROD_ORIGIN + origSrc;
+      return;
+    }
+
+    // Stage 1 -> verified fallback photo
+    if (step <= 1 && img.getAttribute('src') !== explicitFallback) {
+      img.setAttribute('data-fb-step', '2');
+      img.src = explicitFallback;
+      return;
+    }
+
+    // Final guaranteed safety net (guaranteed local file)
+    if (step < 3) {
+      img.setAttribute('data-fb-step', '3');
+      img.src = '/rawx-root/media/capsule-tension.jpg';
+    }
+  }
+
+  function attachSafeImageHandlers(rootEl) {
+    var scope = rootEl || document;
+    var imgs = scope.querySelectorAll('img');
+    imgs.forEach(function (img) {
+      if (img.getAttribute('data-safe-bound') === 'true') return;
+      img.setAttribute('data-safe-bound', 'true');
+      img.setAttribute('data-orig-src', img.getAttribute('src') || '');
+      img.addEventListener('error', function () {
+        handleImageError(img);
+      });
+      // Catch already-failed images before listener attached
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) {
+        handleImageError(img);
+      }
+    });
+  }
+
   /* ---------- 1. LENIS SMOOTH SCROLL + GSAP TICKER SYNC ---------- */
   function initSmoothScroll() {
     if (prefersReducedMotion || typeof window.Lenis === 'undefined') return;
 
     lenisInstance = new window.Lenis({
-      duration: 1.15,
+      duration: 1.1,
       easing: function (t) {
         return Math.min(1, 1.001 - Math.pow(2, -10 * t));
       },
@@ -154,7 +276,7 @@
       gestureOrientation: 'vertical',
       smoothWheel: true,
       wheelMultiplier: 0.95,
-      touchMultiplier: 1.6
+      touchMultiplier: 1.5
     });
 
     document.body.classList.add('lenis-smooth');
@@ -195,11 +317,11 @@
     tl.fromTo(
       lines,
       { yPercent: 112, opacity: 0 },
-      { yPercent: 0, opacity: 1, duration: 0.95, stagger: 0.11 }
+      { yPercent: 0, opacity: 1, duration: 0.9, stagger: 0.1 }
     ).fromTo(
       fadeItems,
-      { y: 18, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.7, stagger: 0.08 },
+      { y: 16, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.65, stagger: 0.07 },
       '-=0.55'
     );
   }
@@ -228,7 +350,7 @@
       if (hasGsap()) {
         window.gsap.to(preloader, {
           clipPath: 'inset(0 0 100% 0)',
-          duration: 0.85,
+          duration: 0.82,
           ease: 'power4.inOut',
           onComplete: function () {
             preloader.classList.add('is-complete');
@@ -251,7 +373,7 @@
       var counterState = { val: 0 };
       window.gsap.to(counterState, {
         val: 100,
-        duration: 1.35,
+        duration: 1.25,
         ease: 'power2.inOut',
         onUpdate: function () {
           var rounded = Math.round(counterState.val);
@@ -271,135 +393,19 @@
           }
         },
         onComplete: function () {
-          setTimeout(finishShutter, 160);
+          setTimeout(finishShutter, 140);
         }
       });
     } else {
       if (preloaderCounter) preloaderCounter.textContent = '100';
       if (preloaderFill) preloaderFill.style.transform = 'scaleX(1)';
-      setTimeout(finishShutter, 350);
+      setTimeout(finishShutter, 320);
     }
 
-    // Hard fail-safe so the viewport never stays obscured
-    setTimeout(finishShutter, 2600);
+    setTimeout(finishShutter, 2400);
   }
 
-  /* ---------- 3. CUSTOM MAGNETIC RETICLE CURSOR & 3D TILT ---------- */
-  function initCursorAndPhysics() {
-    var cursor = document.getElementById('rawx-cursor');
-    if (!isFinePointer || prefersReducedMotion || !cursor) return;
-
-    document.body.classList.add('rawx-cursor-ready');
-    var cursorLabelEl = cursor.querySelector('.cursor-pill');
-
-    var mouseX = window.innerWidth / 2;
-    var mouseY = window.innerHeight / 2;
-    var currX = mouseX;
-    var currY = mouseY;
-    var hasMoved = false;
-
-    window.addEventListener('pointermove', function (e) {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      if (!hasMoved) {
-        hasMoved = true;
-        currX = mouseX;
-        currY = mouseY;
-        cursor.classList.add('is-visible');
-      }
-    });
-
-    document.addEventListener('mouseleave', function () {
-      cursor.classList.remove('is-visible');
-    });
-    document.addEventListener('mouseenter', function () {
-      if (hasMoved) cursor.classList.add('is-visible');
-    });
-
-    function tickCursor() {
-      currX += (mouseX - currX) * 0.22;
-      currY += (mouseY - currY) * 0.22;
-      cursor.style.transform = 'translate3d(' + currX.toFixed(2) + 'px, ' + currY.toFixed(2) + 'px, 0)';
-      window.requestAnimationFrame(tickCursor);
-    }
-    window.requestAnimationFrame(tickCursor);
-
-    // Magnetic Pull on [data-mag]
-    var magElements = document.querySelectorAll('[data-mag]');
-    magElements.forEach(function (el) {
-      var strength = parseFloat(el.getAttribute('data-mag-strength')) || 0.32;
-
-      el.addEventListener('pointerenter', function () {
-        cursor.classList.add('is-magnetic');
-      });
-
-      el.addEventListener('pointermove', function (e) {
-        var rect = el.getBoundingClientRect();
-        var relX = e.clientX - (rect.left + rect.width / 2);
-        var relY = e.clientY - (rect.top + rect.height / 2);
-        var tx = Math.max(-18, Math.min(18, relX * strength));
-        var ty = Math.max(-14, Math.min(14, relY * strength));
-        el.style.transform = 'translate3d(' + tx.toFixed(1) + 'px, ' + ty.toFixed(1) + 'px, 0)';
-      });
-
-      el.addEventListener('pointerleave', function () {
-        cursor.classList.remove('is-magnetic');
-        if (hasGsap()) {
-          window.gsap.to(el, {
-            x: 0,
-            y: 0,
-            duration: 0.55,
-            ease: 'elastic.out(1, 0.45)',
-            clearProps: 'transform'
-          });
-        } else {
-          el.style.transform = '';
-        }
-      });
-    });
-
-    // Dynamic Cursor Label Delegation ([data-cursor])
-    document.addEventListener('pointerover', function (e) {
-      var target = e.target.closest('[data-cursor]');
-      if (target) {
-        var text = target.getAttribute('data-cursor') || 'INSPECT';
-        if (cursorLabelEl) cursorLabelEl.textContent = text;
-        cursor.classList.add('has-label');
-      }
-    });
-
-    document.addEventListener('pointerout', function (e) {
-      var fromTarget = e.target.closest('[data-cursor]');
-      var toTarget = e.relatedTarget ? e.relatedTarget.closest('[data-cursor]') : null;
-      if (fromTarget && !toTarget) {
-        cursor.classList.remove('has-label');
-      }
-    });
-
-    // Subtle 3D Velocity Tilt on [data-tilt]
-    document.addEventListener('pointermove', function (e) {
-      var card = e.target.closest('[data-tilt]');
-      if (!card) return;
-      var rect = card.getBoundingClientRect();
-      var nx = (e.clientX - rect.left) / rect.width - 0.5;
-      var ny = (e.clientY - rect.top) / rect.height - 0.5;
-      var rotY = (nx * 7).toFixed(2);
-      var rotX = (-ny * 7).toFixed(2);
-      card.style.transform =
-        'perspective(1100px) rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg) translateZ(0)';
-    });
-
-    document.addEventListener('pointerout', function (e) {
-      var card = e.target.closest('[data-tilt]');
-      if (!card) return;
-      var relatedCard = e.relatedTarget ? e.relatedTarget.closest('[data-tilt]') : null;
-      if (relatedCard !== card) {
-        card.style.transform = '';
-      }
-    });
-  }
-
-  /* ---------- 4. STAGGERED 4-PILLAR CURTAIN MENU ---------- */
+  /* ---------- 3. STAGGERED 4-PILLAR CURTAIN MENU ---------- */
   function setCurtainState(isOpen) {
     if (!menuCurtain || !menuTrigger) return;
     menuTrigger.setAttribute('aria-expanded', String(isOpen));
@@ -424,8 +430,8 @@
         );
         window.gsap.fromTo(
           pillars,
-          { y: 28, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.55, stagger: 0.08, delay: 0.25, ease: 'power3.out' }
+          { y: 26, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55, stagger: 0.08, delay: 0.22, ease: 'power3.out' }
         );
       } else {
         menuCurtain.style.clipPath = 'inset(0 0 0% 0)';
@@ -437,7 +443,7 @@
       if (hasGsap() && !prefersReducedMotion) {
         window.gsap.to(menuCurtain, {
           clipPath: 'inset(0 0 100% 0)',
-          duration: 0.52,
+          duration: 0.5,
           ease: 'power3.inOut',
           onComplete: function () {
             menuCurtain.classList.remove('is-open');
@@ -460,20 +466,25 @@
       setCurtainState(!open);
     });
 
-    // Hover visual preview swap across pillars & wing routes
     var previewTriggers = menuCurtain.querySelectorAll('[data-preview-img]');
     previewTriggers.forEach(function (node) {
       function updatePreview() {
         var img = node.getAttribute('data-preview-img');
+        var fallback = node.getAttribute('data-preview-fallback') || '/rawx-root/media/capsule-tension.jpg';
         var tag = node.getAttribute('data-preview-tag');
         var title = node.getAttribute('data-preview-title');
         var desc = node.getAttribute('data-preview-desc');
-        if (previewImg && img && previewImg.getAttribute('src') !== img) {
-          previewImg.style.opacity = '0.35';
-          previewImg.setAttribute('src', img);
-          setTimeout(function () {
-            if (previewImg) previewImg.style.opacity = '1';
-          }, 80);
+        if (previewImg && img) {
+          previewImg.setAttribute('data-fb-step', '0');
+          previewImg.setAttribute('data-orig-src', img);
+          previewImg.setAttribute('data-fallback-src', fallback);
+          if (previewImg.getAttribute('src') !== img) {
+            previewImg.style.opacity = '0.4';
+            previewImg.setAttribute('src', img);
+            setTimeout(function () {
+              if (previewImg) previewImg.style.opacity = '1';
+            }, 70);
+          }
         }
         if (previewTag && tag) previewTag.textContent = tag;
         if (previewTitle && title) previewTitle.textContent = title;
@@ -485,7 +496,7 @@
     });
   }
 
-  /* ---------- 5. PINNED PATEK-INSPIRED QA PROTOCOL RADAR ---------- */
+  /* ---------- 4. PINNED PATEK-INSPIRED QA PROTOCOL RADAR ---------- */
   function initQaRadarAndPin() {
     var canvas = document.getElementById('rawx-qa-radar');
     var qaSection = document.getElementById('qa-protocol');
@@ -528,7 +539,6 @@
 
       ctx.clearRect(0, 0, w, h);
 
-      // Subtle crosshair grid
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -538,7 +548,6 @@
       ctx.lineTo(cx, cy + radius);
       ctx.stroke();
 
-      // Concentric calibrated rings
       [0.25, 0.5, 0.75, 1].forEach(function (ratio, idx) {
         ctx.beginPath();
         ctx.arc(cx, cy, radius * ratio, 0, Math.PI * 2);
@@ -547,7 +556,6 @@
         ctx.stroke();
       });
 
-      // Outer horological vernier degree ticks
       for (var i = 0; i < 72; i++) {
         var tickAngle = (i / 72) * Math.PI * 2;
         var isMajor = i % 6 === 0;
@@ -559,7 +567,6 @@
         ctx.stroke();
       }
 
-      // Sweep wedge
       var wedgeGrad = ctx.createRadialGradient(cx, cy, 8, cx, cy, radius);
       wedgeGrad.addColorStop(0, 'rgba(225, 29, 72, 0.04)');
       wedgeGrad.addColorStop(1, 'rgba(225, 29, 72, 0.28)');
@@ -571,7 +578,6 @@
       ctx.fillStyle = wedgeGrad;
       ctx.fill();
 
-      // Leading sweep vector
       ctx.beginPath();
       ctx.moveTo(cx, cy);
       ctx.lineTo(cx + Math.cos(sweepAngle) * radius, cy + Math.sin(sweepAngle) * radius);
@@ -579,7 +585,6 @@
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      // Plot QA Intervention Nodes
       nodes.forEach(function (node) {
         var nr = radius * node.rRatio;
         var nx = cx + Math.cos(node.angle) * nr;
@@ -602,7 +607,6 @@
         ctx.fillText(node.label, nx + (nx > cx ? 13 : -13), ny + 3);
       });
 
-      // Center pivot lock
       ctx.beginPath();
       ctx.arc(cx, cy, 4, 0, Math.PI * 2);
       ctx.fillStyle = '#f4f3ef';
@@ -631,7 +635,6 @@
       }
     }
 
-    // ScrollTrigger pin & meter choreography on desktop
     if (hasGsap() && typeof window.ScrollTrigger !== 'undefined' && !prefersReducedMotion && qaSection) {
       var mm = window.gsap.matchMedia();
       mm.add('(min-width: 1024px)', function () {
@@ -666,7 +669,7 @@
     }
   }
 
-  /* ---------- 6. HORIZONTAL KINETIC SHOWCASE ("CONTINUE YOUR JOURNEY") ---------- */
+  /* ---------- 5. HORIZONTAL KINETIC SHOWCASE ("CONTINUE YOUR JOURNEY") ---------- */
   function initJourneyShowcase() {
     var section = document.getElementById('journey-showcase');
     var viewport = document.getElementById('journey-viewport');
@@ -715,7 +718,7 @@
     });
   }
 
-  /* ---------- 7. HERO PARALLAX ---------- */
+  /* ---------- 6. HERO PARALLAX ---------- */
   function initHeroParallax() {
     var heroImg = document.querySelector('.hero-backdrop-img');
     var heroSection = document.getElementById('hero');
@@ -735,49 +738,46 @@
     });
   }
 
-  /* ---------- 8. LIVE D1 SPECIMEN STRIP (/api/products) ---------- */
-  function deriveFilterKey(category) {
-    var upper = (category || '').toUpperCase();
-    if (upper.indexOf('HARNESS') !== -1 || upper.indexOf('BRACELET') !== -1) return 'harness';
-    if (upper.indexOf('LEATHER') !== -1 || upper.indexOf('FOOTWEAR') !== -1) return 'leather';
-    if (upper.indexOf('OUTER') !== -1 || upper.indexOf('JACKET') !== -1 || upper.indexOf('SHELL') !== -1 || upper.indexOf('TEE') !== -1 || upper.indexOf('RMG') !== -1) {
+  /* ---------- 7. LIVE D1 SPECIMEN STRIP (/api/products — REAL PHOTOS ONLY) ---------- */
+  function deriveFilterKey(category, sku) {
+    var upper = ((category || '') + ' ' + (sku || '')).toUpperCase();
+    if (upper.indexOf('HARNESS') !== -1 || upper.indexOf('BRACELET') !== -1 || upper.indexOf('317') !== -1) {
+      return 'harness';
+    }
+    if (upper.indexOf('LEATHER') !== -1 || upper.indexOf('LTH') !== -1 || upper.indexOf('FOOTWEAR') !== -1) {
+      return 'leather';
+    }
+    if (
+      upper.indexOf('OUTER') !== -1 ||
+      upper.indexOf('OTW') !== -1 ||
+      upper.indexOf('JACKET') !== -1 ||
+      upper.indexOf('SHELL') !== -1 ||
+      upper.indexOf('TEE') !== -1 ||
+      upper.indexOf('RMG') !== -1
+    ) {
       return 'outerwear';
     }
-    if (upper.indexOf('ACT') !== -1 || upper.indexOf('LINGERIE') !== -1 || upper.indexOf('PERF') !== -1 || upper.indexOf('BODY') !== -1) {
+    if (
+      upper.indexOf('ACT') !== -1 ||
+      upper.indexOf('LINGERIE') !== -1 ||
+      upper.indexOf('PERF') !== -1 ||
+      upper.indexOf('BODY') !== -1
+    ) {
       return 'performance';
     }
     return 'leather';
   }
 
-  function buildArchitecturalFallbackSvg(sku, category) {
-    return (
-      '<div class="specimen-arch-fallback" role="img" aria-label="Architectural technical pattern for ' +
-      escapeHtml(sku) +
-      '">' +
-      '<div class="arch-fallback-header">' +
-      '<span>CAD // PLATE</span>' +
-      '<span class="arch-fallback-sku tabular">' +
-      escapeHtml(sku) +
-      '</span>' +
-      '</div>' +
-      '<svg viewBox="0 0 240 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-      '<rect x="16" y="16" width="208" height="248" stroke="#242424" stroke-width="1"/>' +
-      '<line x1="120" y1="16" x2="120" y2="264" stroke="#242424" stroke-dasharray="4 4"/>' +
-      '<line x1="16" y1="140" x2="224" y2="140" stroke="#242424" stroke-dasharray="4 4"/>' +
-      '<path d="M72 58 L98 46 L120 56 L142 46 L168 58 L194 98 L172 114 L160 94 L160 226 L80 226 L80 94 L68 114 L46 98 Z" stroke="#f4f3ef" stroke-width="1.2"/>' +
-      '<path d="M88 64 L120 82 L152 64" stroke="#eab308" stroke-width="1"/>' +
-      '<circle cx="120" cy="140" r="34" stroke="#e11d48" stroke-width="1" stroke-dasharray="2 3"/>' +
-      '<circle cx="120" cy="140" r="3" fill="#e11d48"/>' +
-      '<line x1="80" y1="184" x2="160" y2="184" stroke="#eab308" stroke-width="0.9"/>' +
-      '</svg>' +
-      '<div class="arch-fallback-footer">' +
-      '<span>' +
-      escapeHtml(category || 'PATTERN SPEC') +
-      '</span>' +
-      '<span>TOL ±1.2MM</span>' +
-      '</div>' +
-      '</div>'
-    );
+  function resolveVerifiedSpecimenMedia(item, index) {
+    var key = item.filterKey || deriveFilterKey(item.category, item.sku);
+    var pool = VERIFIED_MEDIA_BY_CATEGORY[key] || VERIFIED_MEDIA_BY_CATEGORY.leather;
+    var preset = pool[index % pool.length];
+
+    return {
+      src: item.image_url || preset.src,
+      fallback: item.fallback_url || preset.fallback,
+      wing: item.wing || preset.wing
+    };
   }
 
   function renderSpecimens() {
@@ -785,7 +785,7 @@
 
     var visible = activeSpecimens.filter(function (item) {
       if (currentFilter === 'all') return true;
-      var key = item.filterKey || deriveFilterKey(item.category);
+      var key = item.filterKey || deriveFilterKey(item.category, item.sku);
       return key === currentFilter;
     });
 
@@ -794,37 +794,46 @@
     }
 
     var html = visible
-      .map(function (item) {
+      .map(function (item, idx) {
         var sku = item.sku || 'RAWX-SPEC';
         var title = item.title || 'Atelier Prototype';
         var cat = item.category || 'RAWx DIVISION';
         var specs = item.specs || 'MOQ 120 pcs · 7–12 days sampling · 72H prototype turnaround';
-        var imgUrl = item.image_url;
-
-        var visualHtml = imgUrl
-          ? '<img src="' +
-            escapeHtml(imgUrl) +
-            '" alt="' +
-            escapeHtml(title) +
-            '" loading="lazy" data-fallback-sku="' +
-            escapeHtml(sku) +
-            '" data-fallback-cat="' +
-            escapeHtml(cat) +
-            '">'
-          : buildArchitecturalFallbackSvg(sku, cat);
+        var resolved = resolveVerifiedSpecimenMedia(item, idx);
+        var wingLabel = resolved.wing.replace(/\//g, '').toUpperCase() || 'HUB-MAIN';
 
         return (
-          '<article class="specimen-card" data-tilt data-cursor="INSPECT">' +
+          '<article class="specimen-card">' +
           '<div class="specimen-visual">' +
           '<span class="specimen-cat-corner">' +
           escapeHtml(cat) +
           '</span>' +
-          visualHtml +
+          '<a href="' +
+          escapeHtml(resolved.wing) +
+          '" class="specimen-wing-pill" aria-label="Explore ' +
+          escapeHtml(wingLabel) +
+          ' wing">' +
+          escapeHtml(wingLabel) +
+          ' &nearr;</a>' +
+          '<img src="' +
+          escapeHtml(resolved.src) +
+          '" alt="' +
+          escapeHtml(title) +
+          '" loading="lazy" data-fallback-src="' +
+          escapeHtml(resolved.fallback) +
+          '">' +
           '</div>' +
           '<div class="specimen-body">' +
+          '<div class="specimen-meta-row">' +
           '<span class="specimen-sku tabular">' +
           escapeHtml(sku) +
           '</span>' +
+          '<a href="' +
+          escapeHtml(resolved.wing) +
+          '" class="specimen-wing-link">' +
+          escapeHtml(resolved.wing) +
+          ' &rarr;</a>' +
+          '</div>' +
           '<h3 class="specimen-title">' +
           escapeHtml(title) +
           '</h3>' +
@@ -836,8 +845,8 @@
           '" data-title="' +
           escapeHtml(title) +
           '" data-wing="' +
-          escapeHtml(item.wing || '/hub-main/') +
-          '" data-mag>' +
+          escapeHtml(resolved.wing) +
+          '">' +
           '<span>COMMISSION 72H PROTOTYPE</span>' +
           '<span>&rarr;</span>' +
           '</button>' +
@@ -848,19 +857,7 @@
       .join('');
 
     specimenGrid.innerHTML = html;
-
-    // Attach crisp architectural SVG fallback if an external/D1 image_url fails to load
-    var imgs = specimenGrid.querySelectorAll('img[data-fallback-sku]');
-    imgs.forEach(function (imgEl) {
-      imgEl.addEventListener('error', function () {
-        var parent = imgEl.parentElement;
-        if (!parent) return;
-        var fSku = imgEl.getAttribute('data-fallback-sku') || 'RAWX-CAD';
-        var fCat = imgEl.getAttribute('data-fallback-cat') || 'PATTERN';
-        imgEl.remove();
-        parent.insertAdjacentHTML('beforeend', buildArchitecturalFallbackSvg(fSku, fCat));
-      });
-    });
+    attachSafeImageHandlers(specimenGrid);
 
     if (hasGsap() && typeof window.ScrollTrigger !== 'undefined') {
       window.ScrollTrigger.refresh();
@@ -877,16 +874,20 @@
       })
       .then(function (data) {
         if (data && data.ok && Array.isArray(data.products) && data.products.length > 0) {
-          activeSpecimens = data.products.map(function (row) {
+          activeSpecimens = data.products.map(function (row, idx) {
+            var key = deriveFilterKey(row.category, row.sku);
+            var pool = VERIFIED_MEDIA_BY_CATEGORY[key] || VERIFIED_MEDIA_BY_CATEGORY.leather;
+            var preset = pool[idx % pool.length];
             return {
               id: row.id,
               sku: row.sku,
               title: row.title,
               category: row.category || 'RAWx SPECIMEN',
-              filterKey: deriveFilterKey(row.category || row.sku),
+              filterKey: key,
               specs: row.specs || 'MOQ 120 pcs · 7–12 days sampling · 72H prototype turnaround',
-              image_url: row.image_url || null,
-              wing: '/hub-main/'
+              image_url: row.image_url || preset.src,
+              fallback_url: preset.fallback,
+              wing: preset.wing
             };
           });
           if (d1Pill) d1Pill.setAttribute('data-state', 'live');
@@ -915,7 +916,7 @@
     });
   }
 
-  /* ---------- 9. 72H PROTOTYPE COMMISSION SLIDE-OVER DRAWER ---------- */
+  /* ---------- 8. 72H PROTOTYPE COMMISSION SLIDE-OVER DRAWER ---------- */
   function updateWhatsappHref() {
     if (!whatsappBtn) return;
     var name = (nameInput && nameInput.value.trim()) || 'Atelier Partner';
@@ -1150,9 +1151,9 @@
       window.gsap.registerPlugin(window.ScrollTrigger);
     }
 
+    attachSafeImageHandlers(document);
     initSmoothScroll();
     initPreloader();
-    initCursorAndPhysics();
     initCurtainMenu();
     initHeroParallax();
     initQaRadarAndPin();
