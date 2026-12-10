@@ -42,3 +42,5 @@ images/
 *.webm
 *.webp
 *.zip
+
+!public/rawx-root/media-manifest.json
