@@ -1,31 +1,91 @@
 ﻿(function() {
-  // Force top bar above all hero overlays & enable instant mobile touch response
+  // 1. Clean UTF-8 Mojibake across all visible text nodes on Home
+  function cleanUTF8(root) {
+    const walker = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, null, false);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && (node.nodeValue.includes('Â') || node.nodeValue.includes('â'))) {
+        node.nodeValue = node.nodeValue
+          .replace(/Â·/g, '·')
+          .replace(/Â°/g, '°')
+          .replace(/â€”/g, '—')
+          .replace(/â€“/g, '–')
+          .replace(/â†’/g, '→')
+          .replace(/â–¼/g, '▼')
+          .replace(/â–¶/g, '▶')
+          .replace(/Â/g, '');
+      }
+    }
+  }
+
+  // 2. Inject crisp, non-overlapping CSS for Hero Mini-Cards, Top Bar & Section Animations
   const css = document.createElement('style');
   css.textContent = `
-    header, .site-header, nav[role="banner"] {
-      position: fixed !important;
-      top: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      z-index: 9999 !important;
-      pointer-events: auto !important;
-      touch-action: manipulation !important;
+    * { cursor: auto !important; box-sizing: border-box; }
+    a, button { cursor: pointer !important; }
+
+    /* Top Bar Lock */
+    header, .site-header {
+      position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important;
+      z-index: 9999 !important; pointer-events: auto !important;
+      background: rgba(6,6,8,0.92) !important; backdrop-filter: blur(18px) !important;
+      border-bottom: 1px solid rgba(255,255,255,0.1) !important;
     }
-    header button, header a, .hero-tabs button, .reel-switcher button {
-      pointer-events: auto !important;
-      touch-action: manipulation !important;
-      cursor: pointer !important;
+    header button, header a { pointer-events: auto !important; touch-action: manipulation !important; }
+
+    /* Fix Hero Bottom-Right 2x2 Wing Cards so they NEVER overlap or clip */
+    .hero-wing-grid, [class*="wing-grid"], [class*="hero-cards"] {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(195px, 225px)) !important;
+      gap: 12px !important;
+      align-items: stretch !important;
+      z-index: 20 !important;
+    }
+    .hero-wing-grid > a, .hero-wing-grid > div, [class*="hero-cards"] > a, [class*="hero-cards"] > div {
       position: relative !important;
-      z-index: 10000 !important;
+      min-height: 118px !important;
+      padding: 14px !important;
+      border-radius: 2px !important;
+      overflow: hidden !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      background: rgba(12,12,16,0.88) !important;
+      border: 1px solid rgba(255,255,255,0.16) !important;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, box-shadow 0.35s !important;
+    }
+    .hero-wing-grid > a:hover, [class*="hero-cards"] > a:hover {
+      transform: translateY(-5px) scale(1.02) !important;
+      border-color: #e11d48 !important;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.8), 0 0 20px rgba(225,29,72,0.3) !important;
     }
 
-    /* Full-Screen 4-Pillar Curtain Menu */
+    /* Smooth Section Entrance & Card Hover Physics across entire Home Page */
+    section {
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    article, [class*="card"], [class*="specimen"], [class*="wing-item"] {
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.38s ease !important;
+      will-change: transform;
+    }
+    article:hover, [class*="card"]:hover, [class*="specimen"]:hover {
+      transform: translateY(-6px) !important;
+      border-color: rgba(230,199,156,0.55) !important;
+      box-shadow: 0 20px 42px rgba(0,0,0,0.78), 0 0 24px rgba(225,29,72,0.2) !important;
+    }
+    article img, article video, [class*="card"] img, [class*="card"] video {
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease !important;
+    }
+    article:hover img, [class*="card"]:hover img {
+      transform: scale(1.05) !important;
+    }
+
+    /* Curtain Menu & 72H Drawer */
     #rx-curtain-menu {
       position: fixed; inset: 0; z-index: 10050;
       background: rgba(6,6,8,0.97); backdrop-filter: blur(22px);
       display: none; flex-direction: column; justify-content: space-between;
       padding: 28px 24px 36px; overflow-y: auto;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     #rx-curtain-menu.open { display: flex; }
     .rx-menu-grid {
@@ -36,13 +96,10 @@
       background: #101015; border: 1px solid rgba(255,255,255,0.14);
       padding: 22px; text-decoration: none; color: #f4f4f5;
       display: flex; flex-direction: column; gap: 8px;
-      transition: border-color 0.2s, transform 0.2s;
+      transition: border-color 0.25s, transform 0.25s;
     }
-    .rx-menu-card:hover, .rx-menu-card:active {
-      border-color: #e11d48; transform: translateY(-2px);
-    }
+    .rx-menu-card:hover { border-color: #e11d48; transform: translateY(-3px); }
 
-    /* Slide-Over 72H Prototype & Storyboard Commission Drawer */
     #rx-proto-drawer {
       position: fixed; inset: 0; z-index: 10060;
       background: rgba(0,0,0,0.82); backdrop-filter: blur(12px);
@@ -53,7 +110,7 @@
       width: 100%; max-width: 440px; height: 100%; background: #0c0c10;
       border-left: 1px solid rgba(225,29,72,0.45); padding: 28px 24px;
       display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto;
-      color: #f4f4f5; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #f4f4f5;
     }
     .rx-input {
       width: 100%; padding: 12px 14px; background: #14141a;
@@ -69,7 +126,6 @@
   document.head.appendChild(css);
 
   function ensureOverlays() {
-    // 1. Curtain Menu Overlay
     if (!document.getElementById('rx-curtain-menu')) {
       const menu = document.createElement('div');
       menu.id = 'rx-curtain-menu';
@@ -119,7 +175,6 @@
       document.getElementById('rx-close-menu').addEventListener('click', () => menu.classList.remove('open'));
     }
 
-    // 2. 72H Prototype & Enterprise Commission Drawer
     if (!document.getElementById('rx-proto-drawer')) {
       const drawer = document.createElement('div');
       drawer.id = 'rx-proto-drawer';
@@ -159,37 +214,31 @@
     }
   }
 
-  // Global delegated click/tap interceptor so top bar buttons ALWAYS respond on mobile & desktop
   document.addEventListener('click', function(e) {
     const target = e.target.closest('button, a');
     if (!target) return;
     const label = (target.innerText || target.textContent || '').trim().toUpperCase();
 
     if (label === 'MENU' || label.includes('MENU')) {
-      e.preventDefault();
-      e.stopPropagation();
+      e.preventDefault(); e.stopPropagation();
       ensureOverlays();
       document.getElementById('rx-curtain-menu').classList.toggle('open');
       return;
     }
-
-    if (label.includes('72H PROTOTYPE') || label.includes('COMMISSION')) {
-      e.preventDefault();
-      e.stopPropagation();
+    if (label.includes('72H PROTOTYPE') || label.includes('COMMISSION') || label.includes('LICENSE STACK')) {
+      e.preventDefault(); e.stopPropagation();
       ensureOverlays();
       document.getElementById('rx-proto-drawer').classList.add('open');
       return;
     }
-
-    if (label === 'RAWX' || target.closest('.brand')) {
-      if (window.location.pathname !== '/') {
-        window.location.href = '/';
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }
   }, true);
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureOverlays);
-  else ensureOverlays();
+  function bootHome() {
+    cleanUTF8(document.body);
+    ensureOverlays();
+    setTimeout(() => cleanUTF8(document.body), 800);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootHome);
+  else bootHome();
 })();
