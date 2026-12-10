@@ -659,8 +659,54 @@ video {
 }
 
 @media (max-width: 960px) {
+  .rawx-header {
+    height: auto;
+    min-height: var(--header-h);
+    flex-wrap: wrap;
+    padding: 0.5rem 0.75rem;
+    gap: 0.5rem;
+  }
+  .header-left {
+    order: 1;
+    gap: 0.5rem;
+  }
+  .header-right {
+    order: 2;
+    gap: 0.5rem;
+  }
   .header-center-nav {
-    display: none;
+    order: 3;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--line-subtle);
+  }
+  .header-drop-trigger {
+    height: 32px;
+    padding: 0 0.6rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    gap: 0.35rem;
+  }
+  .rawx-hero {
+    padding-top: 112px;
+  }
+  #rawx-menu-curtain {
+    padding-top: 112px;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-drop-panel {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    top: 106px;
+    min-width: 0;
+    max-height: 70vh;
   }
 }
 
@@ -672,9 +718,12 @@ video {
 
 @media (max-width: 520px) {
   .header-commission-btn {
-    padding: 0.48rem 0.72rem;
-    font-size: 0.6rem;
-    letter-spacing: 0.11em;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+  }
+  .menu-trigger {
+    padding: 0.45rem 0.65rem;
   }
   .menu-trigger-label {
     display: none;

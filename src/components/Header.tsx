@@ -112,7 +112,7 @@ export function Header({
   const renderDropdownPanel = (items: DropdownMenuItem[], includeSections = false) => (
     <div
       role="menu"
-      className="absolute left-0 top-[calc(100%+10px)] z-50 min-w-[295px] max-h-[76vh] overflow-y-auto border border-[#eab308]/35 bg-[#0a0a0e]/98 p-1.5 shadow-[0_24px_52px_rgba(0,0,0,0.92)] backdrop-blur-xl"
+      className="fixed inset-x-3 top-[108px] sm:inset-x-auto sm:absolute sm:left-0 sm:top-[calc(100%+10px)] z-50 sm:min-w-[295px] max-h-[72vh] overflow-y-auto border border-[#eab308]/35 bg-[#0a0a0e]/98 p-1.5 shadow-[0_24px_52px_rgba(0,0,0,0.92)] backdrop-blur-xl"
     >
       <div className="flex flex-col gap-0.5">
         {items.map((item) => (
@@ -159,9 +159,9 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#242424] bg-[#0a0a0a]/95 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-[1440px] flex-wrap lg:flex-nowrap items-center justify-between gap-x-3 gap-y-2 px-3 sm:px-6 lg:px-8 py-2 lg:py-0 lg:h-14">
         {/* Left: Brand */}
-        <div className="flex items-center gap-4 shrink-0">
+        <div className="order-1 flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={() => handleNavClick('hero-editorial')}
@@ -171,10 +171,10 @@ export function Header({
           </button>
         </div>
 
-        {/* Center: 3-Dropdown Master Topbar */}
+        {/* Center: 3-Dropdown Master Topbar (Always visible on desktop and mobile) */}
         <nav
           ref={navRef}
-          className="hidden lg:flex items-center gap-2.5"
+          className="order-3 lg:order-2 w-full lg:w-auto flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 border-t border-[#1b1d21] pt-2 lg:border-t-0 lg:pt-0"
           aria-label="Primary navigation"
         >
           {/* Dropdown 1: ATELIER WINGS */}
@@ -184,7 +184,7 @@ export function Header({
               aria-expanded={openMenu === 'wings'}
               aria-haspopup="true"
               onClick={() => handleToggleMenu('wings')}
-              className={`inline-flex h-8.5 items-center gap-2 border px-3 font-mono-hud text-[10px] font-bold tracking-[0.14em] uppercase whitespace-nowrap transition-colors cursor-pointer ${
+              className={`inline-flex h-8 lg:h-8.5 items-center gap-1.5 sm:gap-2 border px-2 sm:px-3 font-mono-hud text-[9.5px] sm:text-[10px] font-bold tracking-[0.1em] sm:tracking-[0.14em] uppercase whitespace-nowrap transition-colors cursor-pointer ${
                 openMenu === 'wings'
                   ? 'border-[#eab308] bg-[#1a1a22] text-white'
                   : 'border-[#242424] bg-[#111316] text-[#f4f4f5] hover:border-[#eab308]'
@@ -206,7 +206,7 @@ export function Header({
               aria-expanded={openMenu === 'apps'}
               aria-haspopup="true"
               onClick={() => handleToggleMenu('apps')}
-              className={`inline-flex h-8.5 items-center gap-2 border px-3 font-mono-hud text-[10px] font-bold tracking-[0.14em] uppercase whitespace-nowrap transition-colors cursor-pointer ${
+              className={`inline-flex h-8 lg:h-8.5 items-center gap-1.5 sm:gap-2 border px-2 sm:px-3 font-mono-hud text-[9.5px] sm:text-[10px] font-bold tracking-[0.1em] sm:tracking-[0.14em] uppercase whitespace-nowrap transition-colors cursor-pointer ${
                 openMenu === 'apps'
                   ? 'border-[#eab308] bg-[#1a1a22] text-white'
                   : 'border-[#242424] bg-[#111316] text-[#f4f4f5] hover:border-[#eab308]'
@@ -227,7 +227,7 @@ export function Header({
               aria-expanded={openMenu === 'architect'}
               aria-haspopup="true"
               onClick={() => handleToggleMenu('architect')}
-              className={`inline-flex h-8.5 items-center gap-2 border px-3 font-mono-hud text-[10px] font-bold tracking-[0.14em] uppercase whitespace-nowrap transition-colors cursor-pointer ${
+              className={`inline-flex h-8 lg:h-8.5 items-center gap-1.5 sm:gap-2 border px-2 sm:px-3 font-mono-hud text-[9.5px] sm:text-[10px] font-bold tracking-[0.1em] sm:tracking-[0.14em] uppercase whitespace-nowrap transition-colors cursor-pointer ${
                 openMenu === 'architect'
                   ? 'border-[#eab308] bg-[#1a1a22] text-white'
                   : 'border-[#242424] bg-[#111316] text-[#f4f4f5] hover:border-[#eab308]'
@@ -242,8 +242,8 @@ export function Header({
           </div>
         </nav>
 
-        {/* Right: Currency, Bag, 72H Prototype, Mobile Toggle */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        {/* Right: Currency, Bag, 72H Prototype, Mobile Sections Toggle */}
+        <div className="order-2 lg:order-3 flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onToggleCurrency}
@@ -256,7 +256,7 @@ export function Header({
           <button
             type="button"
             onClick={onOpenBag}
-            className="inline-flex items-center gap-1.5 border border-[#242424] bg-[#111316] px-2.5 py-1.5 font-mono-hud text-[10px] font-bold tracking-[0.12em] text-[#f4f4f4] hover:border-[#f4f4f4] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 border border-[#242424] bg-[#111316] px-2 sm:px-2.5 py-1.5 font-mono-hud text-[10px] font-bold tracking-[0.1em] sm:tracking-[0.12em] text-[#f4f4f4] hover:border-[#f4f4f4] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <ShoppingBag className="h-3.5 w-3.5 text-[#eab308]" />
             <span>BAG [{bagCount}]</span>
@@ -265,7 +265,7 @@ export function Header({
           <button
             type="button"
             onClick={handlePrototypeClick}
-            className="inline-flex items-center border border-[#e11d48] bg-[#e11d48]/15 px-3 py-1.5 font-mono-hud text-[10px] font-bold tracking-[0.14em] text-white hover:bg-[#e11d48] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center border border-[#e11d48] bg-[#e11d48]/15 px-2.5 sm:px-3 py-1.5 font-mono-hud text-[9.5px] sm:text-[10px] font-bold tracking-[0.11em] sm:tracking-[0.14em] text-white hover:bg-[#e11d48] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             72H PROTOTYPE
           </button>
@@ -273,7 +273,7 @@ export function Header({
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center border border-[#242424] bg-[#111316] p-2 text-[#f4f4f4] hover:border-[#f4f4f4] cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center border border-[#242424] bg-[#111316] p-1.5 sm:p-2 text-[#f4f4f4] hover:border-[#f4f4f4] cursor-pointer"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
           >

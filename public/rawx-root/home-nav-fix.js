@@ -91,7 +91,16 @@
       '}',
       '.rx-drop-item:hover { background: rgba(225, 29, 72, 0.18); color: #fff; }',
       '.rx-drop-item span.tag { font-size: 9px; color: #eab308; opacity: 0.85; }',
-      '@media (max-width: 960px) { .rx-sh-center { display: none !important; } #rx-smart-header { padding: 0 14px; } }'
+      '@media (max-width: 960px) {',
+      '  #rx-smart-header { height: auto; min-height: 56px; flex-wrap: wrap; padding: 8px 12px; gap: 8px; }',
+      '  .rx-sh-left { order: 1; }',
+      '  .rx-sh-right { order: 2; }',
+      '  .rx-sh-center { order: 3; width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding-top: 6px; border-top: 1px solid #242424; }',
+      '  .rx-sh-btn { height: 32px; padding: 0 9px; font-size: 9px; letter-spacing: 0.08em; gap: 5px; }',
+      '}',
+      '@media (max-width: 640px) {',
+      '  .rx-drop-panel { position: fixed; left: 12px; right: 12px; top: 106px; min-width: 0; max-height: 70vh; }',
+      '}'
     ].join('\n');
     document.head.appendChild(style);
   }

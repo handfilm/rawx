@@ -105,8 +105,14 @@ const B2B_IMGS = ["/hub-main/assets/images/activewear (1).png","/hub-main/assets
     .sb-cta:hover { background: #be123c; }
 
     @media (max-width: 960px) {
-      .sb-search, .sb-hide-mobile { display: none !important; }
-      #rx-sb-topbar { padding: 0 14px; }
+      body { padding-top: 108px !important; }
+      .sb-search { display: none !important; }
+      #rx-sb-topbar { height: auto; min-height: 56px; flex-wrap: wrap; padding: 8px 12px; gap: 8px; }
+      .sb-group { flex-wrap: wrap; gap: 6px; }
+      .sb-trigger { height: 32px; padding: 0 9px; font-size: 9px; letter-spacing: 0.08em; }
+    }
+    @media (max-width: 640px) {
+      .sb-menu { position: fixed; left: 12px; right: 12px; top: 106px; min-width: 0; max-height: 70vh; }
     }
 
     /* =========================================================================
