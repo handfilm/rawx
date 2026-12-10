@@ -3295,6 +3295,381 @@ video {
   font-weight: 600;
 }
 
+/* ---------- RAWx HARNESS // BOLD ORANGE PENDULUM HERO (#FF4D00) ---------- */
+.harness-pendulum-hero {
+  position: relative;
+  width: 100%;
+  min-height: clamp(560px, 78vh, 840px);
+  background-color: #ff4d00;
+  background-image:
+    linear-gradient(to right, rgba(10, 10, 10, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+  color: #0a0a0a;
+  border-top: 1px solid #0a0a0a;
+  border-bottom: 1px solid #0a0a0a;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(2.5rem, 5vw, 4.25rem) clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.harness-pendulum-hero--standalone {
+  min-height: calc(100vh - var(--header-h));
+  padding-top: calc(var(--header-h) + 3rem);
+}
+
+.pendulum-top-rail {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(10, 10, 10, 0.24);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.pendulum-stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
+  padding: clamp(2.25rem, 5vw, 4rem) 0;
+}
+
+.pendulum-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #0a0a0a;
+  margin-bottom: 1.1rem;
+}
+
+.pendulum-headline-stage {
+  position: relative;
+  min-height: clamp(140px, 22vw, 240px);
+  display: flex;
+  align-items: center;
+}
+
+.pendulum-phrase {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  margin: 0;
+  font-family: 'Syne', var(--font-display), sans-serif;
+  font-size: clamp(2.5rem, 6.4vw, 5.75rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #0a0a0a;
+  text-wrap: balance;
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  pointer-events: none;
+  transition: opacity 0.36s var(--ease-atelier), transform 0.36s var(--ease-atelier);
+}
+
+.pendulum-phrase.is-active {
+  position: relative;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.pendulum-phrase em {
+  font-style: italic;
+  font-weight: 600;
+  color: #fff6ef;
+  text-shadow: 0 2px 0 rgba(10, 10, 10, 0.18);
+}
+
+.pendulum-subcopy {
+  margin: 1.35rem 0 0;
+  max-width: 58ch;
+  font-size: clamp(0.95rem, 1.25vw, 1.12rem);
+  font-weight: 500;
+  line-height: 1.55;
+  color: #141414;
+}
+
+.pendulum-cta-row {
+  margin-top: 1.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.pendulum-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.95rem 1.55rem;
+  background: #0a0a0a;
+  color: #ff4d00;
+  border: 1px solid #0a0a0a;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.pendulum-btn-primary:hover {
+  background: #171717;
+  color: #f4f4f5;
+  transform: translate3d(0, -2px, 0);
+}
+
+.pendulum-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.4rem;
+  background: transparent;
+  color: #0a0a0a;
+  border: 1px solid #0a0a0a;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.pendulum-btn-secondary:hover {
+  background: #0a0a0a;
+  color: #f4f4f5;
+}
+
+/* Suspended Kinetic Pendulum Pivot + Floating Dark RAWx / DM Badge Card */
+.pendulum-rig-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 290px;
+}
+
+.pendulum-pivot-plate {
+  width: 100%;
+  max-width: 310px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.pendulum-pivot-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(10, 10, 10, 0.35);
+}
+
+.pendulum-pivot-pin {
+  position: relative;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #0a0a0a;
+  border: 3px solid #ff4d00;
+  box-shadow: 0 0 0 2px #0a0a0a;
+}
+
+@keyframes rawxPendulumSwing {
+  0% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+  100% {
+    transform: rotate(-4deg);
+  }
+}
+
+.pendulum-swing-arm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: rawxPendulumSwing 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.harness-pendulum-hero:hover .pendulum-swing-arm,
+.pendulum-swing-arm:focus-within {
+  animation-play-state: paused;
+}
+
+.pendulum-rod {
+  width: 2px;
+  height: 58px;
+  background: #0a0a0a;
+}
+
+.pendulum-float-card {
+  width: min(100%, 300px);
+  background: #0a0a0a;
+  color: #f4f4f5;
+  border: 1px solid #242424;
+  border-radius: 999px;
+  padding: 1.05rem 1.45rem;
+  box-shadow: 0 24px 48px rgba(10, 10, 10, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: transform 0.2s var(--ease-atelier), border-color 0.2s ease;
+}
+
+.pendulum-float-card:hover {
+  border-color: #ff4d00;
+  transform: translate3d(0, -2px, 0);
+}
+
+.pendulum-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pendulum-card-mark {
+  font-family: 'Syne', var(--font-display), sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #f4f4f5;
+  white-space: nowrap;
+}
+
+.pendulum-card-mark span {
+  color: #ff4d00;
+}
+
+.pendulum-card-action {
+  background: #ff4d00;
+  color: #0a0a0a;
+  border: none;
+  border-radius: 999px;
+  padding: 0.42rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.pendulum-card-action:hover {
+  background: #f4f4f5;
+  color: #0a0a0a;
+}
+
+.pendulum-card-meta {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: #a1a7b3;
+  text-transform: uppercase;
+}
+
+.pendulum-bottom-bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(10, 10, 10, 0.24);
+}
+
+.pendulum-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pendulum-step-btn {
+  padding: 0.45rem 0.8rem;
+  background: rgba(10, 10, 10, 0.08);
+  border: 1px solid rgba(10, 10, 10, 0.35);
+  color: #0a0a0a;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.pendulum-step-btn:hover,
+.pendulum-step-btn.is-active {
+  background: #0a0a0a;
+  border-color: #0a0a0a;
+  color: #ff4d00;
+}
+
+.pendulum-spec-strip {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0a0a0a;
+}
+
+@media (max-width: 960px) {
+  .harness-pendulum-hero--standalone {
+    padding-top: 132px;
+  }
+  .pendulum-stage {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 1.5rem 0;
+  }
+  .pendulum-rig-col {
+    min-height: 210px;
+  }
+  .pendulum-rod {
+    height: 36px;
+  }
+  .pendulum-headline-stage {
+    min-height: 120px;
+  }
+}
+
 /* ---------- REDUCED MOTION ACCESSIBILITY ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -3308,8 +3683,10 @@ video {
 
   .ken-burns-slow,
   .ken-burns-card,
-  .ken-burns-active {
+  .ken-burns-active,
+  .pendulum-swing-arm {
     animation: none !important;
+    transform: none !important;
   }
 
   #rawx-preloader {
@@ -3334,6 +3711,7 @@ video {
 .journey-section,
 .architect-section,
 .wings-detail-section,
+.harness-pendulum-hero,
 .specimen-section,
 .rawx-footer {
   content-visibility: auto;

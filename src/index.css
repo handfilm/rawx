@@ -76,10 +76,29 @@
   animation: radar-sweep 4s linear infinite;
 }
 
+@keyframes rawx-pendulum-swing {
+  0% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+  100% {
+    transform: rotate(-4deg);
+  }
+}
+
+.animate-pendulum-swing {
+  transform-origin: top center;
+  animation: rawx-pendulum-swing 5.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-rawx-marquee,
-  .animate-radar-sweep {
+  .animate-radar-sweep,
+  .animate-pendulum-swing {
     animation: none;
+    transform: none;
   }
 }
 

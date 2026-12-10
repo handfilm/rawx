@@ -19,6 +19,7 @@ import {
 } from './types/rawx';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { HarnessPendulumHero } from './components/HarnessPendulumHero';
 import { CategoryStrip } from './components/CategoryStrip';
 import { CapsuleSplit } from './components/CapsuleSplit';
 import { DualModeEngine } from './components/DualModeEngine';
@@ -264,6 +265,14 @@ export function App() {
           currency={currency}
           onOpenProduct={setActiveProduct}
           onQuickAdd={handleQuickAdd}
+        />
+
+        <HarnessPendulumHero
+          onExploreHarness={() => {
+            setSelectedVertical('harness');
+            scrollToSection('d2c-storefront');
+          }}
+          onOpenPrototype={() => scrollToSection('wholesale-terminal')}
         />
 
         <CapsuleSplit

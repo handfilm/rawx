@@ -1,4 +1,4 @@
-﻿node_modules/
+node_modules/
 .wrangler/
 public/*
 !public/index.html
@@ -51,6 +51,11 @@ images/
 public/rawx-lingerie-main/*
 !public/rawx-lingerie-main/index.html
 
-!public/rawx-root/lingerie-manifest.json
+!public/harness-main/
+!public/harness-main/index.html
+
+!public/rawx-harness/
+!public/rawx-harness/index.html
 
 !public/rawx-root/lingerie-manifest.json
+

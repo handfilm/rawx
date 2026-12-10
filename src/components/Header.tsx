@@ -22,6 +22,7 @@ export interface HeaderProps {
 
 export const NAV_ITEMS = [
   { label: 'D2C STOREFRONT', target: 'd2c-storefront' },
+  { label: 'RAWx HARNESS', target: 'rawx-harness' },
   { label: 'DUAL MODE', target: 'dual-mode' },
   { label: 'GALLERY & VIDEO', target: 'gallery-video' },
   { label: 'WHOLESALE TERMINAL', target: 'wholesale-terminal' },
