@@ -344,12 +344,13 @@
           recoverImage(el);
         }
       } else if (el.tagName === 'VIDEO') {
-        if (!el.getAttribute('src')) {
+        if (!el.getAttribute('src') && !el.getAttribute('data-pooled-src')) {
           el.setAttribute('src', safeUrl(state.videos[0]));
         }
         var stallTimer = null;
 
         el.addEventListener('error', function () {
+          if (el.getAttribute('data-pooled-src') && !el.getAttribute('src')) return;
           if (stallTimer) clearTimeout(stallTimer);
           recoverVideo(el, 'error');
         });
@@ -448,13 +449,53 @@
       bootSanitizer();
     }
 
+    function registerEdgeServiceWorker() {
+      try {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+        }
+      } catch (_swErr) {}
+    }
+
+    function ensureSpeculationRules() {
+      try {
+        if (!document.head || document.querySelector('script[type="speculationrules"]')) return;
+        var spec = document.createElement('script');
+        spec.type = 'speculationrules';
+        spec.textContent = JSON.stringify({
+          prerender: [
+            {
+              source: 'list',
+              urls: [
+                '/rawx-lingerie-main/',
+                '/hub-main/',
+                '/jacket-main/',
+                '/leather-main/',
+                '/harness-main/',
+                '/bracelets-main/',
+                '/rmg-main/',
+                '/rawx-motion-lab/',
+                '/me-main/',
+                '/articles-main/'
+              ],
+              eagerness: 'moderate'
+            }
+          ]
+        });
+        document.head.appendChild(spec);
+      } catch (_specErr) {}
+    }
+
     state.syncManifest = syncManifestNetwork;
     state.recoverImage = recoverImage;
     state.recoverVideo = recoverVideo;
     state.sanitize = sanitizeDomScope;
     state.ensureObsidian = ensureObsidianRoot;
+    state.registerServiceWorker = registerEdgeServiceWorker;
 
     window.RAWxLocalBrain = state;
+    ensureSpeculationRules();
+    registerEdgeServiceWorker();
     syncManifestNetwork();
     return state;
   }

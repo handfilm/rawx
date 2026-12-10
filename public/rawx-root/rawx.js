@@ -446,7 +446,7 @@
   var activeCommissionSku = '';
   var activeCommissionTrack = 'physical';
   var activeInspectData = null;
-  var videoIntersectionObserver = null;
+  var videoDecoderPool = null;
 
   /* ---------- HELPERS ---------- */
   function escapeHtml(str) {
@@ -775,7 +775,7 @@
     videos.forEach(function (video, idx) {
       if (video.getAttribute('data-safe-bound') === 'true') return;
       video.setAttribute('data-safe-bound', 'true');
-      var initialSrc = video.getAttribute('src') || '';
+      var initialSrc = video.getAttribute('src') || video.getAttribute('data-pooled-src') || '';
       if (!initialSrc) {
         initialSrc = safeMediaUrl(manifestVideos[idx % manifestVideos.length]);
         video.setAttribute('src', initialSrc);
@@ -790,6 +790,7 @@
       });
 
       video.addEventListener('stalled', function () {
+        if (video.hasAttribute('data-pooled-src') && !video.getAttribute('src')) return;
         if (stallTimer) clearTimeout(stallTimer);
         var snap = video.currentTime;
         stallTimer = setTimeout(function () {
@@ -808,64 +809,167 @@
       });
 
       video.addEventListener('error', function () {
+        if (video.hasAttribute('data-pooled-src') && !video.getAttribute('src')) return;
         if (stallTimer) clearTimeout(stallTimer);
         handleVideoError(video, 'error');
       });
     });
   }
 
-  /* ---------- 60FPS 200PX VIEWPORT-GATED VIDEO ENGINE ---------- */
-  function initSmartAutoplayVideos(rootEl) {
-    if (prefersReducedMotion) return;
-    var scope = rootEl || document;
-    var observedVideos = scope.querySelectorAll('video.card-autoplay-video, #hero-backdrop-video');
-    if (!observedVideos.length) return;
+  /* ---------- HARDWARE VIDEO DECODER POOL (MAX 4 CONCURRENT, ZERO STUTTER) ---------- */
+  function VideoDecoderPool(maxConcurrent) {
+    this.maxConcurrent = maxConcurrent || 4;
+    this.ratios = new Map();
+    this.hovered = new Set();
+    this.active = new Set();
+    this.reconcileScheduled = false;
+    var self = this;
 
-    function playVideoSafe(video) {
-      if (!video || video.classList.contains('is-collapsed-empty')) return;
-      video.muted = true;
-      video.playsInline = true;
+    this.observer =
+      'IntersectionObserver' in window
+        ? new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                var ratio = entry.isIntersecting ? Math.max(0.01, entry.intersectionRatio) : 0;
+                self.ratios.set(entry.target, ratio);
+              });
+              self.scheduleReconcile();
+            },
+            {
+              rootMargin: '120px 0px',
+              threshold: [0, 0.15, 0.35, 0.55, 0.75, 1.0]
+            }
+          )
+        : null;
+  }
+
+  VideoDecoderPool.prototype.register = function (video) {
+    if (!video || this.ratios.has(video)) return;
+    if (!video.getAttribute('data-orig-src') && video.getAttribute('src')) {
+      video.setAttribute('data-orig-src', video.getAttribute('src'));
+    }
+    this.ratios.set(video, 0);
+
+    if (this.observer) {
+      this.observer.observe(video);
+    }
+
+    var self = this;
+    var card = video.closest('article, a, .architect-media-pane');
+    if (card && card.getAttribute('data-vid-hover') !== 'true') {
+      card.setAttribute('data-vid-hover', 'true');
+      card.addEventListener('mouseenter', function () {
+        self.hovered.add(video);
+        self.scheduleReconcile();
+      });
+      card.addEventListener('mouseleave', function () {
+        self.hovered.delete(video);
+        self.scheduleReconcile();
+      });
+    }
+  };
+
+  VideoDecoderPool.prototype.scheduleReconcile = function () {
+    if (this.reconcileScheduled) return;
+    this.reconcileScheduled = true;
+    var self = this;
+    window.requestAnimationFrame(function () {
+      self.reconcileScheduled = false;
+      self.reconcile();
+    });
+  };
+
+  VideoDecoderPool.prototype.activateVideo = function (video) {
+    if (!video || video.classList.contains('is-collapsed-empty')) return;
+    this.active.add(video);
+
+    var pooledSrc = video.getAttribute('data-pooled-src');
+    var targetSrc = pooledSrc || video.getAttribute('src') || video.getAttribute('data-orig-src');
+    if (targetSrc && video.getAttribute('src') !== targetSrc) {
+      video.removeAttribute('data-pooled-src');
+      video.setAttribute('src', targetSrc);
+      video.load();
+    }
+
+    video.muted = true;
+    video.playsInline = true;
+    if (video.paused) {
       var p = video.play();
       if (p && typeof p.then === 'function') {
         p.then(function () {
           video.classList.add('is-playing');
         }).catch(function () {});
       }
-    }
-
-    if ('IntersectionObserver' in window) {
-      if (!videoIntersectionObserver) {
-        videoIntersectionObserver = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              var vid = entry.target;
-              if (entry.isIntersecting) {
-                playVideoSafe(vid);
-              } else if (!vid.paused) {
-                vid.pause();
-              }
-            });
-          },
-          { rootMargin: '200px 0px', threshold: 0.01 }
-        );
-      }
-
-      observedVideos.forEach(function (vid) {
-        if (vid.getAttribute('data-io-bound') !== 'true') {
-          vid.setAttribute('data-io-bound', 'true');
-          videoIntersectionObserver.observe(vid);
-        }
-        var card = vid.closest('article, a, .architect-media-pane');
-        if (card && card.getAttribute('data-vid-hover') !== 'true') {
-          card.setAttribute('data-vid-hover', 'true');
-          card.addEventListener('mouseenter', function () {
-            playVideoSafe(vid);
-          });
-        }
-      });
     } else {
-      observedVideos.forEach(playVideoSafe);
+      video.classList.add('is-playing');
     }
+  };
+
+  VideoDecoderPool.prototype.unloadVideo = function (video) {
+    if (!video) return;
+    this.active.delete(video);
+    video.classList.remove('is-playing');
+    if (!video.paused) {
+      try {
+        video.pause();
+      } catch (_e) {}
+    }
+    var currentSrc = video.getAttribute('src');
+    if (currentSrc) {
+      video.setAttribute('data-pooled-src', currentSrc);
+      video.removeAttribute('src');
+      try {
+        video.load();
+      } catch (_loadErr) {}
+    }
+  };
+
+  VideoDecoderPool.prototype.reconcile = function () {
+    if (prefersReducedMotion) return;
+    var self = this;
+    var candidates = [];
+
+    this.ratios.forEach(function (ratio, video) {
+      if (!video || !video.isConnected || video.classList.contains('is-collapsed-empty')) return;
+      if (ratio <= 0 && !self.hovered.has(video)) return;
+
+      var score = ratio;
+      if (video.id === 'hero-backdrop-video' && ratio > 0) score += 0.35;
+      if (self.hovered.has(video)) score += 0.5;
+      candidates.push({ video: video, score: score });
+    });
+
+    candidates.sort(function (a, b) {
+      return b.score - a.score;
+    });
+
+    var allowed = new Set();
+    for (var i = 0; i < candidates.length && i < this.maxConcurrent; i++) {
+      allowed.add(candidates[i].video);
+    }
+
+    this.ratios.forEach(function (_r, video) {
+      if (allowed.has(video)) {
+        self.activateVideo(video);
+      } else {
+        self.unloadVideo(video);
+      }
+    });
+  };
+
+  function initSmartAutoplayVideos(rootEl) {
+    if (prefersReducedMotion) return;
+    if (!videoDecoderPool) {
+      videoDecoderPool = new VideoDecoderPool(4);
+    }
+    var scope = rootEl || document;
+    var observedVideos = scope.querySelectorAll('video.card-autoplay-video, #hero-backdrop-video');
+    if (!observedVideos.length) return;
+
+    observedVideos.forEach(function (vid) {
+      videoDecoderPool.register(vid);
+    });
+    videoDecoderPool.scheduleReconcile();
   }
 
   function auditAndHealEmptyNodes() {
@@ -894,7 +998,7 @@
         img.setAttribute('src', safeMediaUrl(pickVerifiedMedia(grp, idx)));
       }
       var vid = card.querySelector('video');
-      if (vid && !vid.getAttribute('src')) {
+      if (vid && !vid.getAttribute('src') && !vid.getAttribute('data-pooled-src')) {
         vid.setAttribute('src', safeMediaUrl(manifestVideos[idx % manifestVideos.length]));
       }
     });
@@ -990,8 +1094,8 @@
         }
 
         if (rawVideo) {
-          heroBackdropVideo.classList.remove('is-collapsed-empty');
-          heroBackdropVideo.classList.remove('is-playing');
+          heroBackdropVideo.classList.remove('is-collapsed-empty', 'is-playing');
+          heroBackdropVideo.removeAttribute('data-pooled-src');
           heroBackdropVideo.setAttribute('data-vfb-step', '0');
           heroBackdropVideo.setAttribute('data-orig-src', rawVideo);
           if (rawPoster) heroBackdropVideo.setAttribute('poster', safeMediaUrl(rawPoster));
@@ -1003,6 +1107,9 @@
             heroBackdropVideo.play().then(function () {
               heroBackdropVideo.classList.add('is-playing');
             }).catch(function () {});
+          }
+          if (videoDecoderPool) {
+            videoDecoderPool.scheduleReconcile();
           }
         }
 
@@ -1285,14 +1392,122 @@
     });
   }
 
-  /* ---------- 4. PINNED QA PROTOCOL RADAR ---------- */
+  /* ---------- 4. OFFSCREENCANVAS WEB WORKER TELEMETRY & PINNED QA RADAR ---------- */
+  function createQaRadarWorker() {
+    var workerCode = [
+      'self.onmessage = function(e) {',
+      '  var d = e.data || {};',
+      '  if (d.type === "init") {',
+      '    self._canvas = d.canvas;',
+      '    self._ctx = self._canvas ? self._canvas.getContext("2d") : null;',
+      '    self._w = d.width || 360;',
+      '    self._h = d.height || 360;',
+      '    self._dpr = d.dpr || 1;',
+      '    self._reduced = !!d.reducedMotion;',
+      '    self._scrollAngle = 0;',
+      '    self._autoAngle = 0;',
+      '    self._pulse = 0;',
+      '    self._nodes = [',
+      '      { label: "NODE 01 · CAD CUT (99.2%)", rRatio: 0.34, angle: -0.95, color: "#eab308" },',
+      '      { label: "NODE 02 · ±1.2mm STITCH", rRatio: 0.60, angle: 1.15, color: "#e11d48" },',
+      '      { label: "NODE 03 · <0.8% QA SEAL", rRatio: 0.84, angle: 2.75, color: "#f4f4f5" }',
+      '    ];',
+      '    self._applySize();',
+      '    self._draw();',
+      '    if (!self._reduced) self._loop();',
+      '  } else if (d.type === "resize") {',
+      '    self._w = d.width || self._w;',
+      '    self._h = d.height || self._h;',
+      '    self._dpr = d.dpr || self._dpr;',
+      '    self._applySize();',
+      '    if (self._reduced) self._draw();',
+      '  } else if (d.type === "scroll") {',
+      '    self._scrollAngle = d.scrollAngle || 0;',
+      '    if (self._reduced) self._draw();',
+      '  }',
+      '};',
+      'self._applySize = function() {',
+      '  if (!self._canvas || !self._ctx) return;',
+      '  self._canvas.width = Math.max(1, Math.round(self._w * self._dpr));',
+      '  self._canvas.height = Math.max(1, Math.round(self._h * self._dpr));',
+      '  self._ctx.setTransform(self._dpr, 0, 0, self._dpr, 0, 0);',
+      '};',
+      'self._draw = function() {',
+      '  var ctx = self._ctx; var w = self._w; var h = self._h;',
+      '  if (!ctx || !w || !h) return;',
+      '  var cx = w / 2; var cy = h / 2;',
+      '  var radius = Math.max(24, Math.min(cx, cy) - 18);',
+      '  var sweepAngle = self._scrollAngle + self._autoAngle;',
+      '  ctx.clearRect(0, 0, w, h);',
+      '  ctx.strokeStyle = "rgba(255, 255, 255, 0.035)";',
+      '  ctx.lineWidth = 1;',
+      '  ctx.beginPath();',
+      '  var step = 28;',
+      '  for (var gx = step; gx < w; gx += step) { ctx.moveTo(gx, 0); ctx.lineTo(gx, h); }',
+      '  for (var gy = step; gy < h; gy += step) { ctx.moveTo(0, gy); ctx.lineTo(w, gy); }',
+      '  ctx.stroke();',
+      '  ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";',
+      '  ctx.beginPath();',
+      '  ctx.moveTo(cx - radius, cy); ctx.lineTo(cx + radius, cy);',
+      '  ctx.moveTo(cx, cy - radius); ctx.lineTo(cx, cy + radius);',
+      '  ctx.stroke();',
+      '  [0.25, 0.5, 0.75, 1].forEach(function(ratio, idx) {',
+      '    ctx.beginPath(); ctx.arc(cx, cy, radius * ratio, 0, Math.PI * 2);',
+      '    ctx.strokeStyle = idx === 3 ? "rgba(234, 179, 8, 0.35)" : "rgba(255, 255, 255, 0.1)";',
+      '    ctx.stroke();',
+      '  });',
+      '  for (var i = 0; i < 72; i++) {',
+      '    var ta = (i / 72) * Math.PI * 2;',
+      '    var maj = i % 6 === 0;',
+      '    var ir = radius - (maj ? 10 : 4);',
+      '    ctx.beginPath();',
+      '    ctx.moveTo(cx + Math.cos(ta) * ir, cy + Math.sin(ta) * ir);',
+      '    ctx.lineTo(cx + Math.cos(ta) * radius, cy + Math.sin(ta) * radius);',
+      '    ctx.strokeStyle = maj ? "rgba(234, 179, 8, 0.6)" : "rgba(255, 255, 255, 0.16)";',
+      '    ctx.stroke();',
+      '  }',
+      '  var wg = ctx.createRadialGradient(cx, cy, 8, cx, cy, radius);',
+      '  wg.addColorStop(0, "rgba(225, 29, 72, 0.04)");',
+      '  wg.addColorStop(1, "rgba(225, 29, 72, 0.28)");',
+      '  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, radius, sweepAngle - 0.55, sweepAngle); ctx.closePath();',
+      '  ctx.fillStyle = wg; ctx.fill();',
+      '  ctx.beginPath(); ctx.moveTo(cx, cy);',
+      '  ctx.lineTo(cx + Math.cos(sweepAngle) * radius, cy + Math.sin(sweepAngle) * radius);',
+      '  ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 1.5; ctx.stroke();',
+      '  self._nodes.forEach(function(node) {',
+      '    var nr = radius * node.rRatio;',
+      '    var nx = cx + Math.cos(node.angle) * nr;',
+      '    var ny = cy + Math.sin(node.angle) * nr;',
+      '    ctx.beginPath(); ctx.arc(nx, ny, 4.5, 0, Math.PI * 2);',
+      '    ctx.fillStyle = node.color; ctx.fill();',
+      '    ctx.beginPath(); ctx.arc(nx, ny, 9 + Math.sin(self._pulse) * 2.5, 0, Math.PI * 2);',
+      '    ctx.strokeStyle = "rgba(234, 179, 8, 0.35)"; ctx.lineWidth = 1; ctx.stroke();',
+      '    ctx.font = "500 10px ui-monospace, monospace"; ctx.fillStyle = "#a1a09a";',
+      '    ctx.textAlign = nx > cx ? "left" : "right";',
+      '    ctx.fillText(node.label, nx + (nx > cx ? 13 : -13), ny + 3);',
+      '  });',
+      '  ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2);',
+      '  ctx.fillStyle = "#f4f4f5"; ctx.fill();',
+      '};',
+      'self._loop = function() {',
+      '  self._autoAngle += 0.009;',
+      '  self._pulse += 0.06;',
+      '  self._draw();',
+      '  var sched = self.requestAnimationFrame || function(fn) { return setTimeout(fn, 16); };',
+      '  sched(self._loop);',
+      '};'
+    ].join('\n');
+
+    var blob = new Blob([workerCode], { type: 'application/javascript' });
+    var blobUrl = URL.createObjectURL(blob);
+    var worker = new Worker(blobUrl);
+    return { worker: worker, url: blobUrl };
+  }
+
   function initQaRadarAndPin() {
     var canvas = document.getElementById('rawx-qa-radar');
     var qaSection = document.getElementById('qa-protocol');
     if (!canvas) return;
-
-    var ctx = canvas.getContext('2d');
-    if (!ctx) return;
 
     var radarState = {
       scrollAngle: 0,
@@ -1300,127 +1515,184 @@
       pulse: 0
     };
 
-    var nodes = [
-      { label: 'NODE 01 · CAD CUT (99.2%)', rRatio: 0.34, angle: -0.95, color: '#eab308' },
-      { label: 'NODE 02 · ±1.2mm STITCH', rRatio: 0.60, angle: 1.15, color: '#e11d48' },
-      { label: 'NODE 03 · <0.8% QA SEAL', rRatio: 0.84, angle: 2.75, color: '#f4f4f5' }
-    ];
+    var offscreenWorker = null;
 
-    function resizeCanvas() {
-      var rect = canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(rect.width * dpr);
-      canvas.height = Math.round(rect.height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (
+      typeof Worker !== 'undefined' &&
+      typeof Blob !== 'undefined' &&
+      typeof canvas.transferControlToOffscreen === 'function'
+    ) {
+      try {
+        var rectInit = canvas.getBoundingClientRect();
+        var offscreen = canvas.transferControlToOffscreen();
+        var bundle = createQaRadarWorker();
+        offscreenWorker = bundle.worker;
+        offscreenWorker.postMessage(
+          {
+            type: 'init',
+            canvas: offscreen,
+            width: Math.max(260, rectInit.width || 380),
+            height: Math.max(260, rectInit.height || 380),
+            dpr: Math.min(window.devicePixelRatio || 1, 2),
+            reducedMotion: prefersReducedMotion
+          },
+          [offscreen]
+        );
+
+        window.addEventListener('resize', function () {
+          var rect = canvas.getBoundingClientRect();
+          if (rect.width && rect.height && offscreenWorker) {
+            offscreenWorker.postMessage({
+              type: 'resize',
+              width: rect.width,
+              height: rect.height,
+              dpr: Math.min(window.devicePixelRatio || 1, 2)
+            });
+          }
+        });
+      } catch (_workerErr) {
+        offscreenWorker = null;
+      }
     }
 
-    function drawRadar() {
-      var rect = canvas.getBoundingClientRect();
-      var w = rect.width;
-      var h = rect.height;
-      if (!w || !h) return;
+    if (!offscreenWorker) {
+      var ctx = canvas.getContext('2d');
+      if (!ctx) return;
 
-      var cx = w / 2;
-      var cy = h / 2;
-      var radius = Math.min(cx, cy) - 18;
-      var sweepAngle = radarState.scrollAngle + radarState.autoAngle;
+      var nodes = [
+        { label: 'NODE 01 · CAD CUT (99.2%)', rRatio: 0.34, angle: -0.95, color: '#eab308' },
+        { label: 'NODE 02 · ±1.2mm STITCH', rRatio: 0.6, angle: 1.15, color: '#e11d48' },
+        { label: 'NODE 03 · <0.8% QA SEAL', rRatio: 0.84, angle: 2.75, color: '#f4f4f5' }
+      ];
 
-      ctx.clearRect(0, 0, w, h);
-
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(cx - radius, cy);
-      ctx.lineTo(cx + radius, cy);
-      ctx.moveTo(cx, cy - radius);
-      ctx.lineTo(cx, cy + radius);
-      ctx.stroke();
-
-      [0.25, 0.5, 0.75, 1].forEach(function (ratio, idx) {
-        ctx.beginPath();
-        ctx.arc(cx, cy, radius * ratio, 0, Math.PI * 2);
-        ctx.strokeStyle =
-          idx === 3 ? 'rgba(234, 179, 8, 0.35)' : 'rgba(255, 255, 255, 0.1)';
-        ctx.stroke();
-      });
-
-      for (var i = 0; i < 72; i++) {
-        var tickAngle = (i / 72) * Math.PI * 2;
-        var isMajor = i % 6 === 0;
-        var innerR = radius - (isMajor ? 10 : 4);
-        ctx.beginPath();
-        ctx.moveTo(cx + Math.cos(tickAngle) * innerR, cy + Math.sin(tickAngle) * innerR);
-        ctx.lineTo(cx + Math.cos(tickAngle) * radius, cy + Math.sin(tickAngle) * radius);
-        ctx.strokeStyle = isMajor ? 'rgba(234, 179, 8, 0.6)' : 'rgba(255, 255, 255, 0.16)';
-        ctx.stroke();
+      function resizeCanvas() {
+        var rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      var wedgeGrad = ctx.createRadialGradient(cx, cy, 8, cx, cy, radius);
-      wedgeGrad.addColorStop(0, 'rgba(225, 29, 72, 0.04)');
-      wedgeGrad.addColorStop(1, 'rgba(225, 29, 72, 0.28)');
+      function drawRadar() {
+        var rect = canvas.getBoundingClientRect();
+        var w = rect.width;
+        var h = rect.height;
+        if (!w || !h) return;
 
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.arc(cx, cy, radius, sweepAngle - 0.55, sweepAngle);
-      ctx.closePath();
-      ctx.fillStyle = wedgeGrad;
-      ctx.fill();
+        var cx = w / 2;
+        var cy = h / 2;
+        var radius = Math.min(cx, cy) - 18;
+        var sweepAngle = radarState.scrollAngle + radarState.autoAngle;
 
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.lineTo(cx + Math.cos(sweepAngle) * radius, cy + Math.sin(sweepAngle) * radius);
-      ctx.strokeStyle = '#e11d48';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
+        ctx.clearRect(0, 0, w, h);
 
-      nodes.forEach(function (node) {
-        var nr = radius * node.rRatio;
-        var nx = cx + Math.cos(node.angle) * nr;
-        var ny = cy + Math.sin(node.angle) * nr;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.035)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (var gx = 28; gx < w; gx += 28) {
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, h);
+        }
+        for (var gy = 28; gy < h; gy += 28) {
+          ctx.moveTo(0, gy);
+          ctx.lineTo(w, gy);
+        }
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.beginPath();
+        ctx.moveTo(cx - radius, cy);
+        ctx.lineTo(cx + radius, cy);
+        ctx.moveTo(cx, cy - radius);
+        ctx.lineTo(cx, cy + radius);
+        ctx.stroke();
+
+        [0.25, 0.5, 0.75, 1].forEach(function (ratio, idx) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius * ratio, 0, Math.PI * 2);
+          ctx.strokeStyle =
+            idx === 3 ? 'rgba(234, 179, 8, 0.35)' : 'rgba(255, 255, 255, 0.1)';
+          ctx.stroke();
+        });
+
+        for (var i = 0; i < 72; i++) {
+          var tickAngle = (i / 72) * Math.PI * 2;
+          var isMajor = i % 6 === 0;
+          var innerR = radius - (isMajor ? 10 : 4);
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(tickAngle) * innerR, cy + Math.sin(tickAngle) * innerR);
+          ctx.lineTo(cx + Math.cos(tickAngle) * radius, cy + Math.sin(tickAngle) * radius);
+          ctx.strokeStyle = isMajor ? 'rgba(234, 179, 8, 0.6)' : 'rgba(255, 255, 255, 0.16)';
+          ctx.stroke();
+        }
+
+        var wedgeGrad = ctx.createRadialGradient(cx, cy, 8, cx, cy, radius);
+        wedgeGrad.addColorStop(0, 'rgba(225, 29, 72, 0.04)');
+        wedgeGrad.addColorStop(1, 'rgba(225, 29, 72, 0.28)');
 
         ctx.beginPath();
-        ctx.arc(nx, ny, 4.5, 0, Math.PI * 2);
-        ctx.fillStyle = node.color;
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, sweepAngle - 0.55, sweepAngle);
+        ctx.closePath();
+        ctx.fillStyle = wedgeGrad;
         ctx.fill();
 
         ctx.beginPath();
-        ctx.arc(nx, ny, 9 + Math.sin(radarState.pulse) * 2.5, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(234, 179, 8, 0.35)';
-        ctx.lineWidth = 1;
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(sweepAngle) * radius, cy + Math.sin(sweepAngle) * radius);
+        ctx.strokeStyle = '#e11d48';
+        ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        ctx.font = '500 10px "JetBrains Mono", monospace';
-        ctx.fillStyle = '#a1a09a';
-        ctx.textAlign = nx > cx ? 'left' : 'right';
-        ctx.fillText(node.label, nx + (nx > cx ? 13 : -13), ny + 3);
-      });
+        nodes.forEach(function (node) {
+          var nr = radius * node.rRatio;
+          var nx = cx + Math.cos(node.angle) * nr;
+          var ny = cy + Math.sin(node.angle) * nr;
 
-      ctx.beginPath();
-      ctx.arc(cx, cy, 4, 0, Math.PI * 2);
-      ctx.fillStyle = '#f4f4f5';
-      ctx.fill();
-    }
+          ctx.beginPath();
+          ctx.arc(nx, ny, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = node.color;
+          ctx.fill();
 
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-    drawRadar();
+          ctx.beginPath();
+          ctx.arc(nx, ny, 9 + Math.sin(radarState.pulse) * 2.5, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(234, 179, 8, 0.35)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
 
-    if (!prefersReducedMotion) {
-      if (hasGsap()) {
-        window.gsap.ticker.add(function () {
-          radarState.autoAngle += 0.009;
-          radarState.pulse += 0.06;
-          drawRadar();
+          ctx.font = '500 10px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#a1a09a';
+          ctx.textAlign = nx > cx ? 'left' : 'right';
+          ctx.fillText(node.label, nx + (nx > cx ? 13 : -13), ny + 3);
         });
-      } else {
-        function animateRadarLoop() {
-          radarState.autoAngle += 0.009;
-          radarState.pulse += 0.06;
-          drawRadar();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#f4f4f5';
+        ctx.fill();
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      drawRadar();
+
+      if (!prefersReducedMotion) {
+        if (hasGsap()) {
+          window.gsap.ticker.add(function () {
+            radarState.autoAngle += 0.009;
+            radarState.pulse += 0.06;
+            drawRadar();
+          });
+        } else {
+          function animateRadarLoop() {
+            radarState.autoAngle += 0.009;
+            radarState.pulse += 0.06;
+            drawRadar();
+            window.requestAnimationFrame(animateRadarLoop);
+          }
           window.requestAnimationFrame(animateRadarLoop);
         }
-        window.requestAnimationFrame(animateRadarLoop);
       }
     }
 
@@ -1436,6 +1708,12 @@
           invalidateOnRefresh: true,
           onUpdate: function (self) {
             radarState.scrollAngle = self.progress * Math.PI * 2;
+            if (offscreenWorker) {
+              offscreenWorker.postMessage({
+                type: 'scroll',
+                scrollAngle: radarState.scrollAngle
+              });
+            }
           }
         });
         return function () {
@@ -2207,8 +2485,19 @@
     }
   }
 
+  /* ---------- SERVICE WORKER REGISTRATION ---------- */
+  function registerServiceWorker() {
+    try {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+      }
+    } catch (_swErr) {}
+  }
+
   /* ---------- BOOTSTRAP ---------- */
   function bootstrap() {
+    registerServiceWorker();
+
     if (hasGsap() && typeof window.ScrollTrigger !== 'undefined') {
       window.gsap.registerPlugin(window.ScrollTrigger);
     }
