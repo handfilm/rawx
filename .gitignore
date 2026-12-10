@@ -46,3 +46,7 @@ images/
 !public/rawx-root/media-manifest.json
 
 !public/rawx-root/media-manifest.json
+
+!public/rawx-lingerie-main/
+public/rawx-lingerie-main/*
+!public/rawx-lingerie-main/index.html
