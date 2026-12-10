@@ -1,8 +1,9 @@
 /* ==========================================================================
-   RAWx // EXTREME UI MOTION, MANIFEST MEDIA ENGINE & LIVE D1 COMMERCE
+   RAWx // EXTREME UI MOTION, RAWxLocalBrain & STORY-DRIVEN VIDEO ENGINE
    GSAP 3 + ScrollTrigger + Lenis Smooth Scroll
-   Fast Native OS Cursor · Zero Blank Blocks Self-Healing UI
-   Verified Cloudflare Media Manifest + Autoplay & Hover Video Previews
+   Fast Native OS Cursor · Zero White/Unstyled Screen Guarantee
+   Facial & Hip Story-Driven Short Video Loops · 60fps 200px Viewport Gating
+   LocalStorage + IndexedDB Manifest Cache · Dual-Track & Quick-Inspect Drawers
    ========================================================================== */
 
 (function () {
@@ -11,6 +12,9 @@
   var INGEST_URL = 'https://admin.handsandhead.com/api/ingest/event';
   var PROD_ORIGIN = 'https://rawx.handsandhead.com';
   var MANIFEST_URL = '/rawx-root/media-manifest.json';
+  var LS_CACHE_KEY = 'rawx_manifest_cache_v1';
+  var IDB_NAME = 'rawx_media_db';
+  var IDB_STORE = 'manifests';
   var WHATSAPP_NUMBER = '8801700000000';
 
   var prefersReducedMotion =
@@ -102,10 +106,18 @@
     '/rawx-lingerie-main/assets/videos/rawx-bolly-new (6).mp4',
     '/rawx-lingerie-main/assets/videos/rawx-bolly-new (7).mp4',
     '/rawx-lingerie-main/assets/videos/rawx-bolly-new (8).mp4',
+    '/rawx-lingerie-main/assets/videos/rawx-bolly-new (9).mp4',
+    '/rawx-lingerie-main/assets/videos/rawx-bolly-new (10).mp4',
+    '/rawx-lingerie-main/assets/videos/rawx-bolly-new (11).mp4',
+    '/rawx-lingerie-main/assets/videos/rawx-bolly-new (12).mp4',
+    '/rawx-lingerie-main/assets/videos/rawx-bolly-new (13).mp4',
+    '/rawx-lingerie-main/assets/videos/rawx-bolly-new (14).mp4',
     '/rawx-lingerie-main/assets/videos/generated_video (28).mp4',
     '/rawx-lingerie-main/assets/videos/ash (1).mp4',
+    '/rawx-lingerie-main/assets/videos/ileana (1).mp4',
     '/rawx-lingerie-main/assets/videos/kareena-k (1).mp4',
-    '/rawx-lingerie-main/assets/videos/nayanthara (1).mp4'
+    '/rawx-lingerie-main/assets/videos/nayanthara (1).mp4',
+    '/rawx-lingerie-main/assets/videos/parineeti-c (1).mp4'
   ];
 
   var LOCAL_SAFETY_FALLBACKS = [
@@ -149,21 +161,24 @@
         fallback: '/rawx-root/media/product-leather.jpg',
         video: '/rawx-lingerie-main/assets/videos/generated_video (28).mp4',
         wing: '/leather-main/',
-        flashGroup: 'leather'
+        flashGroup: 'leather',
+        frameClass: 'frame-hip'
       },
       {
         src: '/rawx-leather-main/assets/categories/bag.jpg',
         fallback: '/rawx-root/media/product-leather.jpg',
         video: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (2).mp4',
         wing: '/rawx-leather-main/',
-        flashGroup: 'leather'
+        flashGroup: 'leather',
+        frameClass: 'frame-facial'
       },
       {
         src: '/bracelets-main/assets/embossed-collection.jpg',
         fallback: '/rawx-root/media/product-leather.jpg',
         video: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (3).mp4',
         wing: '/bracelets-main/',
-        flashGroup: 'bracelets'
+        flashGroup: 'bracelets',
+        frameClass: 'frame-hip'
       }
     ],
     harness: [
@@ -172,21 +187,24 @@
         fallback: '/rawx-root/media/hero-harness.jpg',
         video: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (5).mp4',
         wing: '/harness-main/',
-        flashGroup: 'harness'
+        flashGroup: 'harness',
+        frameClass: 'frame-hip'
       },
       {
         src: '/harness-main/assets/images/rawx-harness (1).webp',
         fallback: '/rawx-root/media/hero-harness.jpg',
         video: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (6).mp4',
         wing: '/harness-main/',
-        flashGroup: 'harness'
+        flashGroup: 'harness',
+        frameClass: 'frame-hip'
       },
       {
         src: '/bracelets-main/assets/edge-hero.png',
         fallback: '/rawx-root/media/hero-harness.jpg',
         video: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (7).mp4',
         wing: '/bracelets-main/',
-        flashGroup: 'bracelets'
+        flashGroup: 'bracelets',
+        frameClass: 'frame-facial'
       }
     ],
     outerwear: [
@@ -195,21 +213,24 @@
         fallback: '/rawx-root/media/capsule-tension.jpg',
         video: '/rawx-lingerie-main/assets/videos/ash (1).mp4',
         wing: '/jacket-main/',
-        flashGroup: 'jacket'
+        flashGroup: 'jacket',
+        frameClass: 'frame-facial'
       },
       {
         src: '/rmg-main/IMG_COM_202606271706444130.webp',
         fallback: '/rawx-root/media/capsule-tension.jpg',
         video: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (8).mp4',
         wing: '/rmg-main/',
-        flashGroup: 'rmg'
+        flashGroup: 'rmg',
+        frameClass: 'frame-hip'
       },
       {
         src: '/hub-main/assets/rawx-denim.jpg',
         fallback: '/rawx-root/media/hero-origin.jpg',
         video: '/rawx-lingerie-main/assets/videos/rawx-intro.mp4',
         wing: '/hub-main/',
-        flashGroup: 'hub'
+        flashGroup: 'hub',
+        frameClass: 'frame-facial'
       }
     ],
     performance: [
@@ -218,26 +239,29 @@
         fallback: '/rawx-root/media/product-cage.jpg',
         video: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (1).mp4',
         wing: '/rawx-lingerie-main/',
-        flashGroup: 'lingerie'
+        flashGroup: 'lingerie',
+        frameClass: 'frame-facial'
       },
       {
         src: '/rawx-lingerie-main/assets/images/2set (1).webp',
         fallback: '/rawx-root/media/product-bodysuit.jpg',
         video: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (4).mp4',
         wing: '/rawx-lingerie-main/',
-        flashGroup: 'lingerie'
+        flashGroup: 'lingerie',
+        frameClass: 'frame-hip'
       },
       {
         src: '/hub-main/assets/rooftop-campaign.png',
         fallback: '/rawx-root/media/hero-origin.jpg',
         video: '/rawx-lingerie-main/assets/videos/kareena-k (1).mp4',
         wing: '/rawx-motion-lab/',
-        flashGroup: 'hub'
+        flashGroup: 'hub',
+        frameClass: 'frame-facial'
       }
     ]
   };
 
-  /* ---------- INITIAL VERIFIED MANIFEST CATALOG (8 BALANCED ROWS) ---------- */
+  /* ---------- INITIAL VERIFIED MANIFEST CATALOG (FACIAL & HIP STORY SEQUENCE) ---------- */
   var FALLBACK_SPECIMENS = [
     {
       id: 1,
@@ -250,7 +274,8 @@
       fallback_url: '/rawx-root/media/product-leather.jpg',
       video_url: '/rawx-lingerie-main/assets/videos/generated_video (28).mp4',
       wing: '/leather-main/',
-      flashGroup: 'leather'
+      flashGroup: 'leather',
+      frameClass: 'frame-hip'
     },
     {
       id: 2,
@@ -263,7 +288,8 @@
       fallback_url: '/rawx-root/media/hero-harness.jpg',
       video_url: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (5).mp4',
       wing: '/harness-main/',
-      flashGroup: 'harness'
+      flashGroup: 'harness',
+      frameClass: 'frame-hip'
     },
     {
       id: 3,
@@ -276,7 +302,8 @@
       fallback_url: '/rawx-root/media/capsule-tension.jpg',
       video_url: '/rawx-lingerie-main/assets/videos/ash (1).mp4',
       wing: '/jacket-main/',
-      flashGroup: 'jacket'
+      flashGroup: 'jacket',
+      frameClass: 'frame-facial'
     },
     {
       id: 4,
@@ -289,7 +316,8 @@
       fallback_url: '/rawx-root/media/product-cage.jpg',
       video_url: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (1).mp4',
       wing: '/rawx-lingerie-main/',
-      flashGroup: 'lingerie'
+      flashGroup: 'lingerie',
+      frameClass: 'frame-facial'
     },
     {
       id: 5,
@@ -302,7 +330,8 @@
       fallback_url: '/rawx-root/media/hero-harness.jpg',
       video_url: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (7).mp4',
       wing: '/bracelets-main/',
-      flashGroup: 'bracelets'
+      flashGroup: 'bracelets',
+      frameClass: 'frame-facial'
     },
     {
       id: 6,
@@ -315,7 +344,8 @@
       fallback_url: '/rawx-root/media/capsule-tension.jpg',
       video_url: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (8).mp4',
       wing: '/rmg-main/',
-      flashGroup: 'rmg'
+      flashGroup: 'rmg',
+      frameClass: 'frame-hip'
     },
     {
       id: 7,
@@ -328,7 +358,8 @@
       fallback_url: '/rawx-root/media/hero-origin.jpg',
       video_url: '/rawx-lingerie-main/assets/videos/rawx-intro.mp4',
       wing: '/hub-main/',
-      flashGroup: 'hub'
+      flashGroup: 'hub',
+      frameClass: 'frame-facial'
     },
     {
       id: 8,
@@ -341,7 +372,8 @@
       fallback_url: '/rawx-root/media/product-leather.jpg',
       video_url: '/rawx-lingerie-main/assets/videos/rawx-bolly-new (2).mp4',
       wing: '/rawx-leather-main/',
-      flashGroup: 'leather'
+      flashGroup: 'leather',
+      frameClass: 'frame-hip'
     }
   ];
 
@@ -363,21 +395,48 @@
   var previewTitle = document.getElementById('curtain-preview-title');
   var previewDesc = document.getElementById('curtain-preview-desc');
 
+  var heroBackdropVideo = document.getElementById('hero-backdrop-video');
+  var heroBackdropImg = document.getElementById('hero-backdrop-flash-img');
+  var heroReelButtons = document.querySelectorAll('.hero-reel-btn');
+
   var d1Pill = document.getElementById('d1-status-pill');
   var d1Label = document.getElementById('d1-status-label');
   var specimenGrid = document.getElementById('specimen-grid');
   var filterButtons = document.querySelectorAll('.spec-filter-btn');
 
+  /* Quick-Inspect Drawer DOM */
+  var inspectBackdrop = document.getElementById('rawx-inspect-backdrop');
+  var inspectDrawer = document.getElementById('rawx-inspect-drawer');
+  var inspectCloseBtn = document.getElementById('inspect-close-btn');
+  var inspectSkuEl = document.getElementById('inspect-sku');
+  var inspectTitleEl = document.getElementById('inspect-title');
+  var inspectFallbackImg = document.getElementById('inspect-fallback-img');
+  var inspectVideo = document.getElementById('inspect-video');
+  var inspectCategoryEl = document.getElementById('inspect-category');
+  var inspectSpecsEl = document.getElementById('inspect-specs');
+  var inspectCommissionBtn = document.getElementById('inspect-commission-btn');
+  var inspectWingLink = document.getElementById('inspect-wing-link');
+
+  /* Dual-Track Commission Drawer DOM */
   var drawerBackdrop = document.getElementById('rawx-drawer-backdrop');
   var commissionDrawer = document.getElementById('rawx-commission-drawer');
   var drawerCloseBtn = document.getElementById('drawer-close-btn');
+  var drawerEyebrow = document.getElementById('drawer-eyebrow');
+  var drawerHeading = document.getElementById('drawer-heading');
+  var trackButtons = document.querySelectorAll('.drawer-track-btn');
+  var slaPhysical = document.getElementById('drawer-sla-physical');
+  var slaDigital = document.getElementById('drawer-sla-digital');
+  var physicalWingField = document.getElementById('physical-wing-field');
+  var digitalServiceField = document.getElementById('digital-service-field');
   var commissionForm = document.getElementById('commission-form');
   var selectedSkuBox = document.getElementById('drawer-selected-sku');
   var selectedSkuText = document.getElementById('drawer-selected-sku-text');
   var clearSkuBtn = document.getElementById('drawer-clear-sku');
   var wingSelect = document.getElementById('commission-wing');
+  var serviceSelect = document.getElementById('commission-service');
   var nameInput = document.getElementById('commission-name');
   var contactInput = document.getElementById('commission-contact');
+  var inquiryLabel = document.getElementById('commission-inquiry-label');
   var inquiryInput = document.getElementById('commission-inquiry');
   var submitBtn = document.getElementById('commission-submit-btn');
   var whatsappBtn = document.getElementById('drawer-whatsapp-btn');
@@ -385,6 +444,9 @@
 
   var lenisInstance = null;
   var activeCommissionSku = '';
+  var activeCommissionTrack = 'physical';
+  var activeInspectData = null;
+  var videoIntersectionObserver = null;
 
   /* ---------- HELPERS ---------- */
   function escapeHtml(str) {
@@ -416,12 +478,8 @@
         body: body,
         keepalive: true,
         mode: 'cors'
-      }).catch(function () {
-        /* non-blocking telemetry ingest */
-      });
-    } catch (_err) {
-      /* ignore network unavailability */
-    }
+      }).catch(function () {});
+    } catch (_err) {}
   }
 
   function getPoolForGroup(groupName) {
@@ -437,85 +495,159 @@
     return pool[(offset || 0) % pool.length];
   }
 
-  /* ---------- LIVE MANIFEST LOADER (/rawx-root/media-manifest.json) ---------- */
+  function pickNextVerifiedVideo(currentSrc) {
+    if (!manifestVideos.length) return '';
+    for (var i = 0; i < manifestVideos.length; i++) {
+      if (safeMediaUrl(manifestVideos[i]) !== currentSrc && manifestVideos[i] !== currentSrc) {
+        return manifestVideos[i];
+      }
+    }
+    return manifestVideos[0];
+  }
+
+  /* ---------- RAWxLocalBrain: OBSIDIAN GUARD, SANITIZER & MANIFEST CACHE ---------- */
+  function absorbManifestPayload(manifest) {
+    if (!manifest || typeof manifest !== 'object') return;
+
+    if (Array.isArray(manifest.images) && manifest.images.length > 0) {
+      var buckets = {
+        hub: [],
+        lingerie: [],
+        jacket: [],
+        leather: [],
+        harness: [],
+        bracelets: [],
+        rmg: []
+      };
+
+      manifest.images.forEach(function (path) {
+        if (typeof path !== 'string' || !path) return;
+        if (path.indexOf('/hub-main/') === 0 && path.indexOf('/logo-') === -1) {
+          buckets.hub.push(path);
+        } else if (path.indexOf('/jacket-main/') === 0) {
+          buckets.jacket.push(path);
+        } else if (path.indexOf('/rawx-leather-main/') === 0) {
+          buckets.leather.push(path);
+        } else if (path.indexOf('/harness-main/') === 0) {
+          buckets.harness.push(path);
+        } else if (path.indexOf('/bracelets-main/') === 0) {
+          buckets.bracelets.push(path);
+        } else if (path.indexOf('/rmg-main/') === 0) {
+          buckets.rmg.push(path);
+        } else if (path.indexOf('/rawx-lingerie-main/') === 0) {
+          if (
+            path.indexOf('bodysuit') !== -1 ||
+            path.indexOf('2set') !== -1 ||
+            path.indexOf('essential') !== -1 ||
+            path.indexOf('activewear') !== -1 ||
+            path.indexOf('Lingerie') !== -1 ||
+            buckets.lingerie.length < 48
+          ) {
+            buckets.lingerie.push(path);
+          }
+        }
+      });
+
+      Object.keys(buckets).forEach(function (key) {
+        if (buckets[key].length > 0) {
+          var merged = VERIFIED_MANIFEST_SEED[key].slice();
+          buckets[key].slice(0, 40).forEach(function (p) {
+            if (merged.indexOf(p) === -1) merged.push(p);
+          });
+          manifestPools[key] = merged;
+        }
+      });
+      rebuildAllPool();
+    }
+
+    if (Array.isArray(manifest.videos) && manifest.videos.length > 0) {
+      var vMerged = VERIFIED_VIDEOS_SEED.slice();
+      manifest.videos.forEach(function (vp) {
+        if (typeof vp === 'string' && vp && vMerged.indexOf(vp) === -1) {
+          vMerged.push(vp);
+        }
+      });
+      manifestVideos = vMerged;
+    }
+  }
+
+  function hydrateManifestFromCache() {
+    try {
+      var cachedRaw = window.localStorage.getItem(LS_CACHE_KEY);
+      if (cachedRaw) {
+        var parsed = JSON.parse(cachedRaw);
+        absorbManifestPayload(parsed);
+      }
+    } catch (_e) {}
+
+    if (window.RAWxLocalBrain && window.RAWxLocalBrain.videos && window.RAWxLocalBrain.videos.length) {
+      absorbManifestPayload({
+        images: window.RAWxLocalBrain.images,
+        videos: window.RAWxLocalBrain.videos
+      });
+    }
+  }
+
+  function persistManifestCaches(manifest) {
+    try {
+      window.localStorage.setItem(
+        LS_CACHE_KEY,
+        JSON.stringify({
+          ts: Date.now(),
+          images: Array.isArray(manifest.images) ? manifest.images.slice(0, 320) : [],
+          videos: Array.isArray(manifest.videos) ? manifest.videos : []
+        })
+      );
+    } catch (_e) {}
+
+    try {
+      if (window.indexedDB) {
+        var req = window.indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = function (evt) {
+          var db = evt.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = function (evt) {
+          try {
+            var db = evt.target.result;
+            var tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put({
+              id: 'primary',
+              ts: Date.now(),
+              images: manifest.images || [],
+              videos: manifest.videos || []
+            });
+          } catch (_txErr) {}
+        };
+      }
+    } catch (_idbErr) {}
+  }
+
   function loadMediaManifest() {
+    hydrateManifestFromCache();
+
     return fetch(MANIFEST_URL, { headers: { Accept: 'application/json' } })
       .then(function (res) {
         if (!res.ok) throw new Error('MANIFEST_UNAVAILABLE');
-        return res.json();
+        return res.text();
+      })
+      .then(function (rawText) {
+        var cleaned = (rawText || '').replace(/^\uFEFF/, '');
+        return JSON.parse(cleaned);
       })
       .then(function (manifest) {
         if (!manifest) return;
-
-        if (Array.isArray(manifest.images) && manifest.images.length > 0) {
-          var buckets = {
-            hub: [],
-            lingerie: [],
-            jacket: [],
-            leather: [],
-            harness: [],
-            bracelets: [],
-            rmg: []
-          };
-
-          manifest.images.forEach(function (path) {
-            if (typeof path !== 'string' || !path) return;
-            if (path.indexOf('/hub-main/') === 0 && path.indexOf('/logo-') === -1) {
-              buckets.hub.push(path);
-            } else if (path.indexOf('/jacket-main/') === 0) {
-              buckets.jacket.push(path);
-            } else if (path.indexOf('/rawx-leather-main/') === 0) {
-              buckets.leather.push(path);
-            } else if (path.indexOf('/harness-main/') === 0) {
-              buckets.harness.push(path);
-            } else if (path.indexOf('/bracelets-main/') === 0) {
-              buckets.bracelets.push(path);
-            } else if (path.indexOf('/rmg-main/') === 0) {
-              buckets.rmg.push(path);
-            } else if (path.indexOf('/rawx-lingerie-main/') === 0) {
-              // Prioritize studio & editorial frames in lingerie pool
-              if (
-                path.indexOf('bodysuit') !== -1 ||
-                path.indexOf('2set') !== -1 ||
-                path.indexOf('essential') !== -1 ||
-                path.indexOf('activewear') !== -1 ||
-                path.indexOf('Lingerie') !== -1 ||
-                buckets.lingerie.length < 48
-              ) {
-                buckets.lingerie.push(path);
-              }
-            }
-          });
-
-          Object.keys(buckets).forEach(function (key) {
-            if (buckets[key].length > 0) {
-              // Keep curated seed first, then merge additional manifest items (capped for snappy cycling)
-              var merged = VERIFIED_MANIFEST_SEED[key].slice();
-              buckets[key].slice(0, 40).forEach(function (p) {
-                if (merged.indexOf(p) === -1) merged.push(p);
-              });
-              manifestPools[key] = merged;
-            }
-          });
-          rebuildAllPool();
-        }
-
-        if (Array.isArray(manifest.videos) && manifest.videos.length > 0) {
-          var vMerged = VERIFIED_VIDEOS_SEED.slice();
-          manifest.videos.forEach(function (vp) {
-            if (typeof vp === 'string' && vp && vMerged.indexOf(vp) === -1) {
-              vMerged.push(vp);
-            }
-          });
-          manifestVideos = vMerged;
-        }
+        absorbManifestPayload(manifest);
+        persistManifestCaches(manifest);
       })
       .catch(function () {
-        /* Hardcoded verified subset remains active seamlessly */
+        /* Cached LocalStorage / IndexedDB / Hardcoded seed remain active at 0ms */
       });
   }
 
-  /* ---------- GLOBAL SELF-HEALING IMAGE & VIDEO HANDLERS ---------- */
+  /* ---------- GLOBAL SELF-HEALING IMAGE & VIDEO HANDLERS (ERROR + STALLED) ---------- */
   function handleImageError(img) {
     if (!img || img.tagName !== 'IMG') return;
     var step = parseInt(img.getAttribute('data-fb-step') || '0', 10);
@@ -530,14 +662,12 @@
       origSrc.indexOf('/rawx-root/') !== 0 &&
       origSrc.indexOf('/assets/legacy/') !== 0;
 
-    // Stage 0 -> try live Cloudflare Pages origin if previewed from local dev sandbox
     if (step === 0 && !isProdHost && isSubdir) {
       img.setAttribute('data-fb-step', '1');
       img.src = PROD_ORIGIN + safeMediaUrl(origSrc);
       return;
     }
 
-    // Stage 1 -> swap in a verified manifest brand photo from the card's group or pool
     if (step <= 1) {
       img.setAttribute('data-fb-step', '2');
       var flashHost = img.closest('[data-flash-group], [data-wing-dir]');
@@ -552,7 +682,6 @@
       }
     }
 
-    // Stage 2 -> explicit local verified fallback
     var explicitFallback = img.getAttribute('data-fallback-src') || LOCAL_SAFETY_FALLBACKS[0];
     if (step <= 2 && img.getAttribute('src') !== explicitFallback) {
       img.setAttribute('data-fb-step', '3');
@@ -560,14 +689,12 @@
       return;
     }
 
-    // Stage 3 -> guaranteed local atelier image
     if (step === 3 && img.getAttribute('src') !== LOCAL_SAFETY_FALLBACKS[0]) {
       img.setAttribute('data-fb-step', '4');
       img.src = LOCAL_SAFETY_FALLBACKS[0];
       return;
     }
 
-    // Final self-healing guarantee: collapse empty node so ZERO broken/blank boxes ever show
     if (step >= 4) {
       img.classList.add('is-collapsed-empty');
       var parentTile = img.closest('.wing-tile-media');
@@ -577,7 +704,7 @@
     }
   }
 
-  function handleVideoError(video) {
+  function handleVideoError(video, reason) {
     if (!video || video.tagName !== 'VIDEO') return;
     var step = parseInt(video.getAttribute('data-vfb-step') || '0', 10);
     var origSrc = video.getAttribute('data-orig-src') || video.getAttribute('src') || '';
@@ -587,29 +714,34 @@
 
     var isProdHost = window.location.origin === PROD_ORIGIN;
 
-    // Stage 0 -> try live Cloudflare Pages origin if in local preview
     if (step === 0 && !isProdHost && origSrc.charAt(0) === '/') {
       video.setAttribute('data-vfb-step', '1');
       video.src = PROD_ORIGIN + safeMediaUrl(origSrc);
       video.load();
+      if (video.hasAttribute('autoplay') && !prefersReducedMotion) {
+        video.play().catch(function () {});
+      }
       return;
     }
 
-    // Stage 1 -> swap to another verified .mp4 from manifestVideos
-    if (step <= 1 && manifestVideos.length > 1) {
-      video.setAttribute('data-vfb-step', '2');
-      var altVideo = manifestVideos[1] || manifestVideos[0];
+    if (step <= 2 && manifestVideos.length > 0) {
+      video.setAttribute('data-vfb-step', String(step + 1));
+      var altVideo = pickNextVerifiedVideo(origSrc);
       var nextUrl = isProdHost ? safeMediaUrl(altVideo) : PROD_ORIGIN + safeMediaUrl(altVideo);
       if (video.getAttribute('src') !== nextUrl) {
         video.src = nextUrl;
         video.load();
+        if (video.hasAttribute('autoplay') && !prefersReducedMotion) {
+          video.play().catch(function () {});
+        }
         return;
       }
     }
 
-    // Stage 2 -> gracefully hide video layer so underlying Ken Burns photo shines cleanly
-    video.classList.remove('is-playing');
-    video.classList.add('is-collapsed-empty');
+    if (reason !== 'stalled' || step >= 3) {
+      video.classList.remove('is-playing');
+      video.classList.add('is-collapsed-empty');
+    }
   }
 
   function attachSafeMediaHandlers(rootEl) {
@@ -640,42 +772,112 @@
     });
 
     var videos = scope.querySelectorAll('video');
-    videos.forEach(function (video) {
+    videos.forEach(function (video, idx) {
       if (video.getAttribute('data-safe-bound') === 'true') return;
       video.setAttribute('data-safe-bound', 'true');
       var initialSrc = video.getAttribute('src') || '';
       if (!initialSrc) {
-        initialSrc = safeMediaUrl(manifestVideos[0]);
+        initialSrc = safeMediaUrl(manifestVideos[idx % manifestVideos.length]);
         video.setAttribute('src', initialSrc);
       }
       video.setAttribute('data-orig-src', initialSrc);
 
+      var stallTimer = null;
+
       video.addEventListener('playing', function () {
+        if (stallTimer) clearTimeout(stallTimer);
         video.classList.add('is-playing');
       });
 
+      video.addEventListener('stalled', function () {
+        if (stallTimer) clearTimeout(stallTimer);
+        var snap = video.currentTime;
+        stallTimer = setTimeout(function () {
+          if (!video.paused && video.readyState < 3 && Math.abs(video.currentTime - snap) < 0.01) {
+            handleVideoError(video, 'stalled');
+          }
+        }, 2800);
+      });
+
       video.addEventListener('canplay', function () {
-        if (video.hasAttribute('autoplay') && !prefersReducedMotion) {
+        if (video.id === 'inspect-video' && !prefersReducedMotion) {
+          video.muted = true;
+          video.playsInline = true;
           video.play().catch(function () {});
         }
       });
 
       video.addEventListener('error', function () {
-        handleVideoError(video);
+        if (stallTimer) clearTimeout(stallTimer);
+        handleVideoError(video, 'error');
       });
-
-      if (video.hasAttribute('autoplay') && !prefersReducedMotion) {
-        video.muted = true;
-        video.playsInline = true;
-        video.play().catch(function () {});
-      }
     });
   }
 
+  /* ---------- 60FPS 200PX VIEWPORT-GATED VIDEO ENGINE ---------- */
+  function initSmartAutoplayVideos(rootEl) {
+    if (prefersReducedMotion) return;
+    var scope = rootEl || document;
+    var observedVideos = scope.querySelectorAll('video.card-autoplay-video, #hero-backdrop-video');
+    if (!observedVideos.length) return;
+
+    function playVideoSafe(video) {
+      if (!video || video.classList.contains('is-collapsed-empty')) return;
+      video.muted = true;
+      video.playsInline = true;
+      var p = video.play();
+      if (p && typeof p.then === 'function') {
+        p.then(function () {
+          video.classList.add('is-playing');
+        }).catch(function () {});
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      if (!videoIntersectionObserver) {
+        videoIntersectionObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              var vid = entry.target;
+              if (entry.isIntersecting) {
+                playVideoSafe(vid);
+              } else if (!vid.paused) {
+                vid.pause();
+              }
+            });
+          },
+          { rootMargin: '200px 0px', threshold: 0.01 }
+        );
+      }
+
+      observedVideos.forEach(function (vid) {
+        if (vid.getAttribute('data-io-bound') !== 'true') {
+          vid.setAttribute('data-io-bound', 'true');
+          videoIntersectionObserver.observe(vid);
+        }
+        var card = vid.closest('article, a, .architect-media-pane');
+        if (card && card.getAttribute('data-vid-hover') !== 'true') {
+          card.setAttribute('data-vid-hover', 'true');
+          card.addEventListener('mouseenter', function () {
+            playVideoSafe(vid);
+          });
+        }
+      });
+    } else {
+      observedVideos.forEach(playVideoSafe);
+    }
+  }
+
   function auditAndHealEmptyNodes() {
-    // Collapse any button/link with empty visible text & no media
+    if (window.RAWxLocalBrain && typeof window.RAWxLocalBrain.ensureObsidian === 'function') {
+      window.RAWxLocalBrain.ensureObsidian();
+    }
+    if (window.RAWxLocalBrain && typeof window.RAWxLocalBrain.sanitize === 'function') {
+      window.RAWxLocalBrain.sanitize(document);
+    }
+
     var actionEls = document.querySelectorAll(
-      '.wing-route-link, .journey-wing-chip, .specimen-action-btn, .hero-wing-card'
+      '.wing-route-link, .journey-wing-chip, .specimen-action-btn, .hero-wing-card, .wing-detail-card'
     );
     actionEls.forEach(function (el) {
       var text = (el.textContent || '').trim();
@@ -684,59 +886,21 @@
       }
     });
 
-    // Ensure every card with an img has a valid non-empty src
-    var cards = document.querySelectorAll('.hero-wing-card, .journey-card, .specimen-card');
+    var cards = document.querySelectorAll('.hero-wing-card, .storyboard-card, .journey-card, .wing-detail-card, .specimen-card');
     cards.forEach(function (card, idx) {
       var img = card.querySelector('img');
       if (img && !img.getAttribute('src')) {
         var grp = card.getAttribute('data-flash-group') || 'hub';
         img.setAttribute('src', safeMediaUrl(pickVerifiedMedia(grp, idx)));
       }
+      var vid = card.querySelector('video');
+      if (vid && !vid.getAttribute('src')) {
+        vid.setAttribute('src', safeMediaUrl(manifestVideos[idx % manifestVideos.length]));
+      }
     });
   }
 
-  /* ---------- HOVER-TRIGGERED VIDEO PREVIEWS & BRAND SHOW FLASH ---------- */
-  function bindHoverVideoCards(rootEl) {
-    var scope = rootEl || document;
-    var cards = scope.querySelectorAll('[data-hover-video]');
-
-    cards.forEach(function (card) {
-      if (card.getAttribute('data-hover-bound') === 'true') return;
-      card.setAttribute('data-hover-bound', 'true');
-
-      var video = card.querySelector('video.hover-preview-video');
-      if (!video) return;
-
-      function startPreview() {
-        if (prefersReducedMotion || video.classList.contains('is-collapsed-empty')) return;
-        card.classList.add('is-video-hovering');
-        video.muted = true;
-        video.playsInline = true;
-        if (video.readyState === 0) {
-          video.load();
-        }
-        var p = video.play();
-        if (p && typeof p.catch === 'function') {
-          p.catch(function () {
-            card.classList.remove('is-video-hovering');
-          });
-        }
-      }
-
-      function stopPreview() {
-        card.classList.remove('is-video-hovering');
-        if (!video.paused) {
-          video.pause();
-        }
-      }
-
-      card.addEventListener('mouseenter', startPreview);
-      card.addEventListener('focusin', startPreview);
-      card.addEventListener('mouseleave', stopPreview);
-      card.addEventListener('focusout', stopPreview);
-    });
-  }
-
+  /* ---------- EDITORIAL BRAND SHOW PHOTO FLASH ENGINE ---------- */
   function swapImageWithEditorialFlash(img, nextPath, fallbackSrc) {
     if (!img || !nextPath) return;
     var nextUrl = safeMediaUrl(nextPath);
@@ -754,7 +918,6 @@
       }, 110);
     };
     probe.onerror = function () {
-      // Try PROD_ORIGIN if local sandbox lacks sub-directories
       if (window.location.origin !== PROD_ORIGIN && nextPath.charAt(0) === '/') {
         var prodProbe = new Image();
         prodProbe.onload = function () {
@@ -779,11 +942,10 @@
     setInterval(function () {
       if (document.hidden) return;
       var targets = document.querySelectorAll(
-        '#hero-backdrop-flash-img, [data-flash-group]:not(:hover):not(.is-video-hovering) > img, [data-flash-group]:not(:hover):not(.is-video-hovering) .journey-card-media > img, [data-flash-group]:not(:hover):not(.is-video-hovering) .specimen-visual > img'
+        '#hero-backdrop-flash-img, [data-flash-group]:not(:hover) > img, [data-flash-group]:not(:hover) .journey-card-media > img, [data-flash-group]:not(:hover) .wing-detail-media > img, [data-flash-group]:not(:hover) .specimen-visual > img'
       );
       if (!targets.length) return;
 
-      // Advance one editorial slot per tick for dynamic runway flash rhythm
       var img = targets[slotIndex % targets.length];
       slotIndex += 1;
       if (!img || img.classList.contains('is-collapsed-empty')) return;
@@ -797,7 +959,56 @@
       flashCursorMap[key] = ((flashCursorMap[key] || 0) + 1) % pool.length;
       var nextPhoto = pool[flashCursorMap[key]];
       swapImageWithEditorialFlash(img, nextPhoto, img.getAttribute('data-fallback-src'));
-    }, 3400);
+    }, 3600);
+  }
+
+  /* ---------- HERO LIVE REEL SWITCHER PILL (FACIAL / HIP NARRATIVE ARC) ---------- */
+  function initHeroReelSwitcher() {
+    if (!heroReelButtons.length || !heroBackdropVideo) return;
+
+    heroReelButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var rawVideo = btn.getAttribute('data-reel-video');
+        var rawPoster = btn.getAttribute('data-reel-poster');
+        var reelIdx = parseInt(btn.getAttribute('data-reel-index') || '0', 10);
+        var frameClass = reelIdx === 2 ? 'frame-hip' : 'frame-facial';
+        var reelLabel = (btn.textContent || '').trim();
+
+        heroReelButtons.forEach(function (b) {
+          b.classList.toggle('is-active', b === btn);
+        });
+
+        heroBackdropVideo.classList.remove('frame-facial', 'frame-hip');
+        heroBackdropVideo.classList.add(frameClass);
+        if (heroBackdropImg) {
+          heroBackdropImg.classList.remove('frame-facial', 'frame-hip');
+          heroBackdropImg.classList.add(frameClass);
+        }
+
+        if (rawPoster && heroBackdropImg) {
+          swapImageWithEditorialFlash(heroBackdropImg, rawPoster, '/rawx-root/media/hero-origin.jpg');
+        }
+
+        if (rawVideo) {
+          heroBackdropVideo.classList.remove('is-collapsed-empty');
+          heroBackdropVideo.classList.remove('is-playing');
+          heroBackdropVideo.setAttribute('data-vfb-step', '0');
+          heroBackdropVideo.setAttribute('data-orig-src', rawVideo);
+          if (rawPoster) heroBackdropVideo.setAttribute('poster', safeMediaUrl(rawPoster));
+          heroBackdropVideo.setAttribute('src', safeMediaUrl(rawVideo));
+          heroBackdropVideo.muted = true;
+          heroBackdropVideo.playsInline = true;
+          heroBackdropVideo.load();
+          if (!prefersReducedMotion) {
+            heroBackdropVideo.play().then(function () {
+              heroBackdropVideo.classList.add('is-playing');
+            }).catch(function () {});
+          }
+        }
+
+        emitTelemetry('HERO_REEL_SWITCH', { reel: reelLabel, src: rawVideo });
+      });
+    });
   }
 
   /* ---------- 1. LENIS SMOOTH SCROLL + GSAP TICKER SYNC ---------- */
@@ -910,7 +1121,7 @@
       var counterState = { val: 0 };
       window.gsap.to(counterState, {
         val: 100,
-        duration: 1.15,
+        duration: 1.1,
         ease: 'power2.inOut',
         onUpdate: function () {
           var rounded = Math.round(counterState.val);
@@ -921,28 +1132,28 @@
           }
           if (preloaderStatus) {
             if (rounded < 35) {
-              preloaderStatus.textContent = 'DHAKA ATELIER · NODE 01 CAD';
+              preloaderStatus.textContent = 'ARCHITECTED BY RAKIB HIMON // NODE 01 CAD';
             } else if (rounded < 75) {
-              preloaderStatus.textContent = 'DHAKA ATELIER · NODE 02 STITCH';
+              preloaderStatus.textContent = 'HANDS & HEAD · STORYBOARD.HANDSANDHEAD.COM';
             } else {
               preloaderStatus.textContent = 'DHAKA ATELIER · NODE 1-2-3 LOCKED';
             }
           }
         },
         onComplete: function () {
-          setTimeout(finishShutter, 120);
+          setTimeout(finishShutter, 110);
         }
       });
     } else {
       if (preloaderCounter) preloaderCounter.textContent = '100';
       if (preloaderFill) preloaderFill.style.transform = 'scaleX(1)';
-      setTimeout(finishShutter, 320);
+      setTimeout(finishShutter, 300);
     }
 
-    setTimeout(finishShutter, 2200);
+    setTimeout(finishShutter, 2100);
   }
 
-  /* ---------- 3. STAGGERED 4-PILLAR CURTAIN MENU (WITH LIVE VIDEO PREVIEW) ---------- */
+  /* ---------- 3. STAGGERED 4-PILLAR CURTAIN MENU (WITH AUTOPLAY VIDEO PREVIEW) ---------- */
   function setCurtainState(isOpen) {
     if (!menuCurtain || !menuTrigger) return;
     menuTrigger.setAttribute('aria-expanded', String(isOpen));
@@ -957,6 +1168,14 @@
       menuCurtain.setAttribute('aria-hidden', 'false');
       document.body.classList.add('no-scroll');
       if (lenisInstance) lenisInstance.stop();
+
+      if (previewFrame && previewVideo && !prefersReducedMotion && !previewVideo.classList.contains('is-collapsed-empty')) {
+        previewFrame.classList.add('is-video-active');
+        previewVideo.classList.add('frame-facial');
+        previewVideo.muted = true;
+        previewVideo.playsInline = true;
+        previewVideo.play().catch(function () {});
+      }
 
       if (hasGsap() && !prefersReducedMotion) {
         window.gsap.killTweensOf([menuCurtain, pillars]);
@@ -1007,22 +1226,6 @@
       setCurtainState(!open);
     });
 
-    if (previewFrame && previewVideo) {
-      previewFrame.addEventListener('mouseenter', function () {
-        if (prefersReducedMotion || previewVideo.classList.contains('is-collapsed-empty')) return;
-        previewFrame.classList.add('is-video-active');
-        previewVideo.muted = true;
-        previewVideo.playsInline = true;
-        previewVideo.play().catch(function () {
-          previewFrame.classList.remove('is-video-active');
-        });
-      });
-      previewFrame.addEventListener('mouseleave', function () {
-        previewFrame.classList.remove('is-video-active');
-        previewVideo.pause();
-      });
-    }
-
     var previewTriggers = menuCurtain.querySelectorAll('[data-preview-img]');
     previewTriggers.forEach(function (node) {
       function updatePreview() {
@@ -1032,13 +1235,16 @@
         var tag = node.getAttribute('data-preview-tag');
         var title = node.getAttribute('data-preview-title');
         var desc = node.getAttribute('data-preview-desc');
+        var wingDir = node.getAttribute('data-wing-dir') || '';
+        var frameClass = (wingDir === 'harness' || wingDir === 'leather') ? 'frame-hip' : 'frame-facial';
 
         if (previewImg && img) {
-          previewImg.classList.remove('is-collapsed-empty');
+          previewImg.classList.remove('is-collapsed-empty', 'frame-facial', 'frame-hip');
+          previewImg.classList.add(frameClass);
           previewImg.setAttribute('data-fb-step', '0');
           previewImg.setAttribute('data-orig-src', img);
           previewImg.setAttribute('data-fallback-src', fallback);
-          if (previewImg.getAttribute('src') !== img) {
+          if (previewImg.getAttribute('src') !== safeMediaUrl(img)) {
             previewImg.classList.add('is-flash-transition');
             previewImg.setAttribute('src', safeMediaUrl(img));
             setTimeout(function () {
@@ -1048,6 +1254,8 @@
         }
 
         if (previewVideo && videoSrc && !prefersReducedMotion) {
+          previewVideo.classList.remove('frame-facial', 'frame-hip');
+          previewVideo.classList.add(frameClass);
           var normalizedVid = safeMediaUrl(videoSrc);
           if (previewVideo.getAttribute('data-orig-src') !== videoSrc) {
             previewVideo.classList.remove('is-collapsed-empty');
@@ -1060,6 +1268,7 @@
           if (previewFrame && !previewVideo.classList.contains('is-collapsed-empty')) {
             previewFrame.classList.add('is-video-active');
             previewVideo.muted = true;
+            previewVideo.playsInline = true;
             previewVideo.play().catch(function () {
               previewFrame.classList.remove('is-video-active');
             });
@@ -1094,7 +1303,7 @@
     var nodes = [
       { label: 'NODE 01 · CAD CUT (99.2%)', rRatio: 0.34, angle: -0.95, color: '#eab308' },
       { label: 'NODE 02 · ±1.2mm STITCH', rRatio: 0.60, angle: 1.15, color: '#e11d48' },
-      { label: 'NODE 03 · <0.8% QA SEAL', rRatio: 0.84, angle: 2.75, color: '#f4f3ef' }
+      { label: 'NODE 03 · <0.8% QA SEAL', rRatio: 0.84, angle: 2.75, color: '#f4f4f5' }
     ];
 
     function resizeCanvas() {
@@ -1189,7 +1398,7 @@
 
       ctx.beginPath();
       ctx.arc(cx, cy, 4, 0, Math.PI * 2);
-      ctx.fillStyle = '#f4f3ef';
+      ctx.fillStyle = '#f4f4f5';
       ctx.fill();
     }
 
@@ -1318,7 +1527,7 @@
     });
   }
 
-  /* ---------- 7. LIVE D1 SPECIMEN STRIP (/api/products + VERIFIED CLOUDFLARE MEDIA) ---------- */
+  /* ---------- 7. LIVE D1 SPECIMEN STRIP (/api/products + FACIAL & HIP STORY ARCS) ---------- */
   function deriveFilterKey(category, sku) {
     var upper = ((category || '') + ' ' + (sku || '')).toUpperCase();
     if (upper.indexOf('HARNESS') !== -1 || upper.indexOf('BRACELET') !== -1 || upper.indexOf('317') !== -1 || upper.indexOf('BRC') !== -1) {
@@ -1355,13 +1564,15 @@
     var preset = pool[index % pool.length];
     var flashGroup = item.flashGroup || preset.flashGroup || 'hub';
     var imgSrc = item.image_url || pickVerifiedMedia(flashGroup, index) || preset.src;
+    var frameClass = item.frameClass || preset.frameClass || (index % 2 === 0 ? 'frame-facial' : 'frame-hip');
 
     return {
       src: safeMediaUrl(imgSrc),
       fallback: safeMediaUrl(item.fallback_url || preset.fallback),
       video: safeMediaUrl(item.video_url || preset.video || manifestVideos[index % manifestVideos.length]),
       wing: item.wing || preset.wing,
-      flashGroup: flashGroup
+      flashGroup: flashGroup,
+      frameClass: frameClass
     };
   }
 
@@ -1388,10 +1599,24 @@
         var wingLabel = resolved.wing.replace(/\//g, '').toUpperCase() || 'HUB-MAIN';
 
         return (
-          '<article class="specimen-card" data-flash-group="' +
+          '<article class="specimen-card" data-inspect-trigger="true" data-frame="' +
+          escapeHtml(resolved.frameClass) +
+          '" data-flash-group="' +
           escapeHtml(resolved.flashGroup) +
-          '" data-hover-video="' +
+          '" data-sku="' +
+          escapeHtml(sku) +
+          '" data-title="' +
+          escapeHtml(title) +
+          '" data-category="' +
+          escapeHtml(cat) +
+          '" data-specs="' +
+          escapeHtml(specs) +
+          '" data-video="' +
           escapeHtml(resolved.video) +
+          '" data-image="' +
+          escapeHtml(resolved.src) +
+          '" data-wing="' +
+          escapeHtml(resolved.wing) +
           '">' +
           '<div class="specimen-visual">' +
           '<span class="specimen-cat-corner">' +
@@ -1408,10 +1633,14 @@
           escapeHtml(resolved.src) +
           '" alt="' +
           escapeHtml(title) +
-          '" loading="lazy" class="ken-burns-card" data-fallback-src="' +
+          '" loading="lazy" class="ken-burns-card ' +
+          escapeHtml(resolved.frameClass) +
+          '" data-fallback-src="' +
           escapeHtml(resolved.fallback) +
           '">' +
-          '<video class="hover-preview-video" muted loop playsinline preload="none" poster="' +
+          '<video class="card-autoplay-video ' +
+          escapeHtml(resolved.frameClass) +
+          '" autoplay muted loop playsinline preload="metadata" poster="' +
           escapeHtml(resolved.src) +
           '" src="' +
           escapeHtml(resolved.video) +
@@ -1434,7 +1663,7 @@
           '<p class="specimen-specs">' +
           escapeHtml(specs) +
           '</p>' +
-          '<button type="button" class="specimen-action-btn" data-commission-trigger="true" data-sku="' +
+          '<button type="button" class="specimen-action-btn" data-commission-trigger="true" data-track="physical" data-sku="' +
           escapeHtml(sku) +
           '" data-title="' +
           escapeHtml(title) +
@@ -1452,7 +1681,7 @@
 
     specimenGrid.innerHTML = html;
     attachSafeMediaHandlers(specimenGrid);
-    bindHoverVideoCards(specimenGrid);
+    initSmartAutoplayVideos(specimenGrid);
     auditAndHealEmptyNodes();
 
     if (hasGsap() && typeof window.ScrollTrigger !== 'undefined') {
@@ -1485,7 +1714,8 @@
               fallback_url: preset.fallback,
               video_url: preset.video || manifestVideos[idx % manifestVideos.length],
               wing: preset.wing,
-              flashGroup: preset.flashGroup
+              flashGroup: preset.flashGroup,
+              frameClass: preset.frameClass
             };
           });
           if (d1Pill) d1Pill.setAttribute('data-state', 'live');
@@ -1514,22 +1744,199 @@
     });
   }
 
-  /* ---------- 8. 72H PROTOTYPE COMMISSION SLIDE-OVER DRAWER ---------- */
+  /* ---------- 8. QUICK-INSPECT SPECIMEN & SPEC SHEET DRAWER ---------- */
+  function openInspectDrawer(data) {
+    if (!inspectDrawer || !inspectBackdrop) return;
+    activeInspectData = data;
+    var frameCls = data.frame === 'frame-hip' ? 'frame-hip' : 'frame-facial';
+
+    if (inspectSkuEl) inspectSkuEl.textContent = data.sku || 'RAWx SPEC SHEET';
+    if (inspectTitleEl) inspectTitleEl.textContent = data.title || 'RAWx Atelier Wing';
+    if (inspectCategoryEl) inspectCategoryEl.textContent = data.category || 'DHAKA ATELIER DIVISION';
+    if (inspectSpecsEl) {
+      inspectSpecsEl.textContent =
+        data.specs || 'MOQ 120 pcs · 7–12 days sampling · 72H prototype turnaround';
+    }
+    if (inspectWingLink) {
+      inspectWingLink.setAttribute('href', data.wing || '/hub-main/');
+    }
+
+    if (inspectFallbackImg) {
+      var imgUrl = safeMediaUrl(data.image || LOCAL_SAFETY_FALLBACKS[0]);
+      inspectFallbackImg.classList.remove('is-collapsed-empty', 'frame-facial', 'frame-hip');
+      inspectFallbackImg.classList.add(frameCls);
+      inspectFallbackImg.setAttribute('data-fb-step', '0');
+      inspectFallbackImg.setAttribute('data-orig-src', data.image || LOCAL_SAFETY_FALLBACKS[0]);
+      inspectFallbackImg.setAttribute('src', imgUrl);
+    }
+
+    if (inspectVideo) {
+      var videoPath = data.video || manifestVideos[0];
+      inspectVideo.classList.remove('is-collapsed-empty', 'is-playing', 'frame-facial', 'frame-hip');
+      inspectVideo.classList.add(frameCls);
+      inspectVideo.setAttribute('data-vfb-step', '0');
+      inspectVideo.setAttribute('data-orig-src', videoPath);
+      if (data.image) inspectVideo.setAttribute('poster', safeMediaUrl(data.image));
+      inspectVideo.setAttribute('src', safeMediaUrl(videoPath));
+      inspectVideo.muted = true;
+      inspectVideo.playsInline = true;
+      inspectVideo.load();
+      if (!prefersReducedMotion) {
+        inspectVideo.play().then(function () {
+          inspectVideo.classList.add('is-playing');
+        }).catch(function () {});
+      }
+    }
+
+    inspectBackdrop.classList.add('is-open');
+    inspectDrawer.classList.add('is-open');
+    inspectDrawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('no-scroll');
+    if (lenisInstance) lenisInstance.stop();
+
+    emitTelemetry('QUICK_INSPECT_OPEN', {
+      sku: data.sku || null,
+      wing: data.wing || null
+    });
+  }
+
+  function closeInspectDrawer() {
+    if (!inspectDrawer || !inspectBackdrop) return;
+    inspectBackdrop.classList.remove('is-open');
+    inspectDrawer.classList.remove('is-open');
+    inspectDrawer.setAttribute('aria-hidden', 'true');
+    if (inspectVideo && !inspectVideo.paused) {
+      inspectVideo.pause();
+    }
+    if (!commissionDrawer || !commissionDrawer.classList.contains('is-open')) {
+      document.body.classList.remove('no-scroll');
+      if (lenisInstance) lenisInstance.start();
+    }
+  }
+
+  function initInspectDrawer() {
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('a, button')) return;
+      var card = e.target.closest('[data-inspect-trigger="true"]');
+      if (!card) return;
+
+      openInspectDrawer({
+        sku: card.getAttribute('data-sku') || '',
+        title: card.getAttribute('data-title') || '',
+        category: card.getAttribute('data-category') || '',
+        specs: card.getAttribute('data-specs') || '',
+        video: card.getAttribute('data-video') || '',
+        image: card.getAttribute('data-image') || '',
+        wing: card.getAttribute('data-wing') || '/hub-main/',
+        frame: card.getAttribute('data-frame') || 'frame-facial'
+      });
+    });
+
+    if (inspectCloseBtn) {
+      inspectCloseBtn.addEventListener('click', closeInspectDrawer);
+    }
+
+    if (inspectBackdrop) {
+      inspectBackdrop.addEventListener('click', closeInspectDrawer);
+    }
+
+    if (inspectCommissionBtn) {
+      inspectCommissionBtn.addEventListener('click', function () {
+        var payload = activeInspectData || {};
+        closeInspectDrawer();
+        openCommissionDrawer({
+          track: 'physical',
+          sku: payload.sku || '',
+          title: payload.title || '',
+          wing: payload.wing || '/hub-main/'
+        });
+      });
+    }
+  }
+
+  /* ---------- 9. DUAL-TRACK COMMISSION DRAWER (RAWx 72H + STORYBOARD / TECH LICENSE) ---------- */
+  function setCommissionTrack(track) {
+    activeCommissionTrack = track === 'digital' ? 'digital' : 'physical';
+
+    trackButtons.forEach(function (btn) {
+      var btnTrack = btn.getAttribute('data-track-tab');
+      var isMatch = btnTrack === activeCommissionTrack;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', String(isMatch));
+    });
+
+    if (activeCommissionTrack === 'digital') {
+      if (slaPhysical) slaPhysical.classList.add('is-hidden');
+      if (slaDigital) slaDigital.classList.remove('is-hidden');
+      if (physicalWingField) physicalWingField.classList.add('is-hidden');
+      if (digitalServiceField) digitalServiceField.classList.remove('is-hidden');
+      if (drawerEyebrow) drawerEyebrow.textContent = '// STORYBOARD & SYSTEMS ENGINE //';
+      if (drawerHeading) drawerHeading.textContent = 'STACK LICENSE & ARCHITECTURE BRIEF';
+      if (inquiryLabel) inquiryLabel.textContent = 'SYSTEMS BRIEF, TIMELINE & LICENSING SCOPE';
+      if (inquiryInput) {
+        inquiryInput.setAttribute(
+          'placeholder',
+          'Specify Storyboard.handsandhead.com white-label license, gapcut/gapshot stack, AI cinema campaign, or architecture requirements...'
+        );
+      }
+      if (submitBtn) submitBtn.textContent = 'TRANSMIT ARCHITECTURE BRIEF';
+      if (whatsappBtn && whatsappBtn.firstElementChild) {
+        whatsappBtn.firstElementChild.textContent = '1-CLICK WHATSAPP ARCHITECT DESK';
+      }
+    } else {
+      if (slaPhysical) slaPhysical.classList.remove('is-hidden');
+      if (slaDigital) slaDigital.classList.add('is-hidden');
+      if (physicalWingField) physicalWingField.classList.remove('is-hidden');
+      if (digitalServiceField) digitalServiceField.classList.add('is-hidden');
+      if (drawerEyebrow) drawerEyebrow.textContent = '// DUAL-TRACK DIRECT COMMISSION //';
+      if (drawerHeading) drawerHeading.textContent = '72H PROTOTYPE COMMISSION';
+      if (inquiryLabel) inquiryLabel.textContent = 'PROTOTYPE BRIEF, FABRICATION SPEC & TARGET QTY';
+      if (inquiryInput) {
+        inquiryInput.setAttribute(
+          'placeholder',
+          'Specify silhouette, GSM or leather gauge, colorway, and target delivery window...'
+        );
+      }
+      if (submitBtn) submitBtn.textContent = 'TRANSMIT 72H COMMISSION';
+      if (whatsappBtn && whatsappBtn.firstElementChild) {
+        whatsappBtn.firstElementChild.textContent = '1-CLICK WHATSAPP ATELIER';
+      }
+    }
+
+    updateWhatsappHref();
+  }
+
   function updateWhatsappHref() {
     if (!whatsappBtn) return;
     var name = (nameInput && nameInput.value.trim()) || 'Atelier Partner';
-    var wing = (wingSelect && wingSelect.value) || 'Bespoke Atelier (/hub-main/)';
-    var details = (inquiryInput && inquiryInput.value.trim()) || 'Requesting 72H Prototype Commission';
-    var skuPart = activeCommissionSku ? ' [SKU: ' + activeCommissionSku + ']' : '';
-    var text =
-      'RAWx 72H PROTOTYPE COMMISSION' +
-      skuPart +
-      '\nWing: ' +
-      wing +
-      '\nClient: ' +
-      name +
-      '\nBrief: ' +
-      details;
+    var details = (inquiryInput && inquiryInput.value.trim()) || 'Requesting Direct Engagement';
+    var skuPart = activeCommissionSku ? ' [REF: ' + activeCommissionSku + ']' : '';
+
+    var text;
+    if (activeCommissionTrack === 'digital') {
+      var svc = (serviceSelect && serviceSelect.value) || 'Storyboard Codebase / Enterprise Service';
+      text =
+        'HANDS & HEAD // STORYBOARD ENGINE BRIEF' +
+        skuPart +
+        '\nService: ' +
+        svc +
+        '\nClient: ' +
+        name +
+        '\nScope: ' +
+        details;
+    } else {
+      var wing = (wingSelect && wingSelect.value) || 'Bespoke Atelier (/hub-main/)';
+      text =
+        'RAWx 72H PROTOTYPE COMMISSION' +
+        skuPart +
+        '\nWing: ' +
+        wing +
+        '\nClient: ' +
+        name +
+        '\nBrief: ' +
+        details;
+    }
+
     whatsappBtn.setAttribute(
       'href',
       'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text)
@@ -1540,10 +1947,15 @@
     if (!commissionDrawer || !drawerBackdrop) return;
     var options = opts || {};
 
+    setCommissionTrack(options.track || 'physical');
+
     if (options.sku && selectedSkuBox && selectedSkuText) {
       activeCommissionSku = options.sku;
       selectedSkuText.textContent = options.sku + (options.title ? ' — ' + options.title : '');
       selectedSkuBox.classList.add('is-active');
+    } else if (!options.sku && selectedSkuBox) {
+      activeCommissionSku = '';
+      selectedSkuBox.classList.remove('is-active');
     }
 
     if (options.wing && wingSelect) {
@@ -1555,12 +1967,32 @@
       }
     }
 
-    if (options.sku && inquiryInput && !inquiryInput.value.trim()) {
-      inquiryInput.value =
-        'Commissioning 72H prototype & spec sheet for ' +
-        options.sku +
-        (options.title ? ' (' + options.title + ')' : '') +
-        '.';
+    if (options.service && serviceSelect) {
+      for (var j = 0; j < serviceSelect.options.length; j++) {
+        if (
+          serviceSelect.options[j].value === options.service ||
+          serviceSelect.options[j].value.indexOf(options.service) !== -1
+        ) {
+          serviceSelect.selectedIndex = j;
+          break;
+        }
+      }
+    }
+
+    if ((options.sku || options.service) && inquiryInput && !inquiryInput.value.trim()) {
+      if (activeCommissionTrack === 'digital') {
+        inquiryInput.value =
+          'Requesting license & architecture call for ' +
+          (options.service || 'Storyboard Codebase / Enterprise Service') +
+          (options.sku ? ' (' + options.sku + ')' : '') +
+          '.';
+      } else {
+        inquiryInput.value =
+          'Commissioning 72H prototype & spec sheet for ' +
+          options.sku +
+          (options.title ? ' (' + options.title + ')' : '') +
+          '.';
+      }
     }
 
     if (drawerFeedback) {
@@ -1577,8 +2009,10 @@
     if (lenisInstance) lenisInstance.stop();
 
     emitTelemetry('DRAWER_OPEN', {
+      track: activeCommissionTrack,
       sku: activeCommissionSku || null,
-      wing: wingSelect ? wingSelect.value : null
+      wing: wingSelect ? wingSelect.value : null,
+      service: serviceSelect ? serviceSelect.value : null
     });
 
     setTimeout(function () {
@@ -1596,6 +2030,13 @@
   }
 
   function initCommissionDrawer() {
+    trackButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var nextTrack = btn.getAttribute('data-track-tab') || 'physical';
+        setCommissionTrack(nextTrack);
+      });
+    });
+
     document.addEventListener('click', function (e) {
       var trigger = e.target.closest('[data-commission-trigger="true"]');
       if (!trigger) return;
@@ -1605,7 +2046,13 @@
         setCurtainState(false);
       }
 
+      if (inspectDrawer && inspectDrawer.classList.contains('is-open')) {
+        closeInspectDrawer();
+      }
+
       openCommissionDrawer({
+        track: trigger.getAttribute('data-track') || 'physical',
+        service: trigger.getAttribute('data-service') || '',
         sku: trigger.getAttribute('data-sku') || '',
         title: trigger.getAttribute('data-title') || '',
         wing: trigger.getAttribute('data-wing') || ''
@@ -1628,7 +2075,7 @@
       });
     }
 
-    [nameInput, contactInput, wingSelect, inquiryInput].forEach(function (field) {
+    [nameInput, contactInput, wingSelect, serviceSelect, inquiryInput].forEach(function (field) {
       if (field) {
         field.addEventListener('input', updateWhatsappHref);
         field.addEventListener('change', updateWhatsappHref);
@@ -1637,7 +2084,9 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
-        if (commissionDrawer && commissionDrawer.classList.contains('is-open')) {
+        if (inspectDrawer && inspectDrawer.classList.contains('is-open')) {
+          closeInspectDrawer();
+        } else if (commissionDrawer && commissionDrawer.classList.contains('is-open')) {
           closeCommissionDrawer();
         } else if (menuCurtain && menuCurtain.classList.contains('is-open')) {
           setCurtainState(false);
@@ -1652,37 +2101,49 @@
         var name = nameInput ? nameInput.value.trim() : '';
         var contact = contactInput ? contactInput.value.trim() : '';
         var wing = wingSelect ? wingSelect.value : 'Bespoke Atelier (/hub-main/)';
+        var service = serviceSelect ? serviceSelect.value : 'Storyboard Codebase / Enterprise Service';
         var rawInquiry = inquiryInput ? inquiryInput.value.trim() : '';
 
         if (!name || !contact || !rawInquiry) {
           if (drawerFeedback) {
             drawerFeedback.textContent =
-              'VALIDATION ERROR · Name, direct contact, and prototype brief are required.';
+              'VALIDATION ERROR · Name, direct contact, and project brief are required.';
             drawerFeedback.className = 'drawer-feedback is-visible is-error';
           }
           return;
         }
 
+        var scopeTag =
+          activeCommissionTrack === 'digital'
+            ? '[TRACK: DIGITAL · ' + service + ']'
+            : '[TRACK: PHYSICAL · ' + wing + ']';
+
         var compiledInquiry =
-          '[WING: ' +
-          wing +
-          ']' +
-          (activeCommissionSku ? ' [SKU: ' + activeCommissionSku + ']' : '') +
+          scopeTag +
+          (activeCommissionSku ? ' [REF: ' + activeCommissionSku + ']' : '') +
           ' ' +
           rawInquiry;
 
         if (submitBtn) {
           submitBtn.disabled = true;
-          submitBtn.textContent = 'TRANSMITTING TO DHAKA ATELIER...';
+          submitBtn.textContent =
+            activeCommissionTrack === 'digital'
+              ? 'TRANSMITTING TO HANDS & HEAD...'
+              : 'TRANSMITTING TO DHAKA ATELIER...';
         }
 
-        emitTelemetry('PROTOTYPE_COMMISSION', {
-          name: name,
-          contact: contact,
-          wing: wing,
-          sku: activeCommissionSku || null,
-          inquiry: rawInquiry
-        });
+        emitTelemetry(
+          activeCommissionTrack === 'digital' ? 'DIGITAL_STACK_INQUIRY' : 'PROTOTYPE_COMMISSION',
+          {
+            track: activeCommissionTrack,
+            name: name,
+            contact: contact,
+            wing: wing,
+            service: service,
+            sku: activeCommissionSku || null,
+            inquiry: rawInquiry
+          }
+        );
 
         fetch('/api/leads', {
           method: 'POST',
@@ -1713,7 +2174,7 @@
               drawerFeedback.innerHTML =
                 '<strong>COMMISSION LOGGED · REF #' +
                 escapeHtml(refId) +
-                '</strong><br>Our Dhaka Node 1-2-3 engineering desk has received your 72H prototype brief. You may also escalate immediately via 1-Click WhatsApp Atelier below.';
+                '</strong><br>HANDS &amp; HEAD Dhaka engineering desk has logged your brief. Escalate immediately via 1-Click WhatsApp below if urgent.';
               drawerFeedback.className = 'drawer-feedback is-visible is-success';
             }
 
@@ -1729,14 +2190,17 @@
               drawerFeedback.innerHTML =
                 '<strong>DISPATCHED · REF #' +
                 escapeHtml(localRef) +
-                '</strong><br>Commission brief queued with HANDS &amp; HEAD event stream. Use 1-Click WhatsApp Atelier below for instant floor routing.';
+                '</strong><br>Brief queued with HANDS &amp; HEAD event stream. Use 1-Click WhatsApp below for direct routing.';
               drawerFeedback.className = 'drawer-feedback is-visible is-success';
             }
           })
           .finally(function () {
             if (submitBtn) {
               submitBtn.disabled = false;
-              submitBtn.textContent = 'TRANSMIT 72H COMMISSION';
+              submitBtn.textContent =
+                activeCommissionTrack === 'digital'
+                  ? 'TRANSMIT ARCHITECTURE BRIEF'
+                  : 'TRANSMIT 72H COMMISSION';
             }
           });
       });
@@ -1749,9 +2213,11 @@
       window.gsap.registerPlugin(window.ScrollTrigger);
     }
 
+    hydrateManifestFromCache();
     attachSafeMediaHandlers(document);
-    bindHoverVideoCards(document);
+    initSmartAutoplayVideos(document);
     auditAndHealEmptyNodes();
+    initHeroReelSwitcher();
     initSmoothScroll();
     initPreloader();
     initCurtainMenu();
@@ -1760,6 +2226,7 @@
     initJourneyShowcase();
     initCatalogFilters();
     loadLiveD1Catalog();
+    initInspectDrawer();
     initCommissionDrawer();
     loadMediaManifest().then(function () {
       initBrandShowFlash();
