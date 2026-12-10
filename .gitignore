@@ -54,8 +54,3 @@ public/rawx-lingerie-main/*
 !public/rawx-root/lingerie-manifest.json
 
 !public/rawx-root/lingerie-manifest.json
-
-*.mp4
-*.mov
-dist/
-node_modules/
