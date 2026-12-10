@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RAWx // Second-Skin Intimate Architecture — Full Archive Catalogue</title>
+  <title>RAWx // Second-Skin Intimate Architecture — Luxury Flagship</title>
   <style>
     :root {
-      --bg: #070708;
-      --surface: #0f0f12;
-      --surface-2: #16161b;
+      --bg: #060607;
+      --surface: #0e0e11;
+      --surface-2: #15151a;
       --border: rgba(255,255,255,0.09);
       --text: #f4f4f5;
       --muted: #9ca3af;
       --crimson: #e11d48;
       --champagne: #e6c79c;
-      --gold: #d4af37;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; cursor: auto !important; }
     html, body {
@@ -28,62 +27,62 @@
     a, button { cursor: pointer !important; color: inherit; text-decoration: none; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; letter-spacing: 0.14em; text-transform: uppercase; }
 
-    /* Sticky Luxury Header */
+    /* Sticky Glass Header */
     header {
       position: fixed; top: 0; left: 0; right: 0; z-index: 60;
       display: flex; align-items: center; justify-content: space-between;
       padding: 14px 32px;
-      background: rgba(7,7,8,0.88);
-      backdrop-filter: blur(18px);
+      background: rgba(6,6,7,0.86);
+      backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
     }
     .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; letter-spacing: 0.18em; }
     .brand span { color: var(--crimson); }
-    .live-counter {
+    .live-pill {
       font-size: 10px; color: var(--champagne); background: rgba(230,199,156,0.08);
-      border: 1px solid rgba(230,199,156,0.25); padding: 5px 10px;
+      border: 1px solid rgba(230,199,156,0.28); padding: 5px 10px;
     }
     .nav-tabs { display: flex; gap: 22px; font-size: 11px; }
     .nav-tabs a { color: var(--muted); transition: color 0.2s; }
     .nav-tabs a:hover { color: var(--champagne); }
     .bag-btn {
-      background: var(--crimson); border: none; color: #fff; font-weight: 700;
+      background: var(--crimson); border: none; color: #fff; font-weight: 800;
       padding: 9px 18px; font-size: 11px; transition: transform 0.2s, background 0.2s;
     }
     .bag-btn:hover { background: #be123c; transform: translateY(-1px); }
 
     /* Full-Bleed Cinema Hero */
     .hero {
-      position: relative; height: 94vh; min-height: 640px; width: 100%;
+      position: relative; height: 95vh; min-height: 650px; width: 100%;
       display: flex; align-items: flex-end; padding: 64px 32px;
       border-bottom: 1px solid var(--border); overflow: hidden;
     }
     .hero video, .hero img.hero-bg {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; object-position: 50% 25%;
-      filter: brightness(0.65) contrast(1.1);
+      filter: brightness(0.68) contrast(1.1);
       transform: scale(1.03);
     }
     .hero-gradient {
       position: absolute; inset: 0;
-      background: linear-gradient(to top, #070708 6%, rgba(7,7,8,0.25) 55%, rgba(7,7,8,0.65) 100%);
+      background: linear-gradient(to top, #060607 6%, rgba(6,6,7,0.2) 55%, rgba(6,6,7,0.65) 100%);
     }
-    .hero-content { position: relative; z-index: 2; max-width: 820px; }
+    .hero-content { position: relative; z-index: 2; max-width: 840px; }
     .eyebrow { color: var(--champagne); font-size: 11px; margin-bottom: 12px; display: block; }
     .hero h1 {
-      font-size: clamp(40px, 6.5vw, 84px); font-weight: 800; line-height: 0.94;
+      font-size: clamp(42px, 6.8vw, 88px); font-weight: 800; line-height: 0.93;
       letter-spacing: -0.025em; margin-bottom: 18px;
     }
     .hero h1 em { font-style: italic; font-weight: 300; color: var(--champagne); }
     .hero p { color: #e5e7eb; font-size: 15px; line-height: 1.6; max-width: 580px; margin-bottom: 28px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
     .btn-primary {
-      background: var(--champagne); color: #070708; font-weight: 800;
+      background: var(--champagne); color: #060607; font-weight: 800;
       padding: 15px 28px; font-size: 11px; border: none; transition: all 0.2s;
     }
     .btn-primary:hover { background: #fff; transform: translateY(-2px); }
     .btn-outline {
-      background: rgba(7,7,8,0.7); color: var(--text);
+      background: rgba(6,6,7,0.72); color: var(--text);
       border: 1px solid rgba(255,255,255,0.28); padding: 15px 24px; font-size: 11px; transition: all 0.2s;
     }
     .btn-outline:hover { border-color: var(--crimson); transform: translateY(-2px); }
@@ -91,17 +90,17 @@
     /* Horizontal Kinetic Sliders */
     .slider-section {
       padding: 56px 0; border-bottom: 1px solid var(--border);
-      content-visibility: auto; contain-intrinsic-size: auto 620px;
+      content-visibility: auto; contain-intrinsic-size: auto 640px;
     }
     .slider-head {
       padding: 0 32px 24px; display: flex; flex-wrap: wrap;
       justify-content: space-between; align-items: flex-end; gap: 16px;
     }
-    .slider-head h2 { font-size: clamp(24px, 3.5vw, 42px); font-weight: 800; letter-spacing: -0.02em; }
+    .slider-head h2 { font-size: clamp(24px, 3.6vw, 44px); font-weight: 800; letter-spacing: -0.02em; }
     .slider-controls { display: flex; gap: 8px; }
     .slide-arrow {
       background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-      width: 40px; height: 40px; font-size: 14px; transition: border-color 0.2s;
+      width: 42px; height: 42px; font-size: 15px; transition: all 0.2s;
     }
     .slide-arrow:hover { border-color: var(--champagne); color: var(--champagne); }
     .rail {
@@ -111,13 +110,13 @@
     .rail::-webkit-scrollbar { height: 5px; }
     .rail::-webkit-scrollbar-track { background: var(--surface); }
     .rail::-webkit-scrollbar-thumb { background: var(--crimson); }
-    .rail .card { flex: 0 0 310px; scroll-snap-align: start; }
+    .rail .card { flex: 0 0 315px; scroll-snap-align: start; }
 
-    /* Filter Bar for Massive Infinite Catalogue */
+    /* Sticky Filter Bar */
     .catalogue-section { padding: 64px 32px; }
     .filter-bar {
-      position: sticky; top: 61px; z-index: 40;
-      background: rgba(7,7,8,0.92); backdrop-filter: blur(14px);
+      position: sticky; top: 60px; z-index: 40;
+      background: rgba(6,6,7,0.92); backdrop-filter: blur(16px);
       padding: 16px 0; margin-bottom: 32px; border-bottom: 1px solid var(--border);
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
     }
@@ -130,7 +129,7 @@
       background: var(--crimson); border-color: var(--crimson); color: #fff;
     }
 
-    /* Infinite Masonry / Editorial Grid */
+    /* Infinite Editorial Grid */
     .grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
       gap: 24px;
@@ -140,29 +139,43 @@
       display: flex; flex-direction: column; overflow: hidden;
       transition: border-color 0.25s, transform 0.25s;
     }
-    .card:hover { border-color: var(--champagne); transform: translateY(-3px); }
+    .card:hover { border-color: var(--champagne); transform: translateY(-4px); }
+
+    /* Video-First Self-Healing Media Box (NEVER BLANK) */
     .media-box {
-      position: relative; aspect-ratio: 3 / 4; background: #101014; overflow: hidden;
+      position: relative; aspect-ratio: 3 / 4;
+      background: radial-gradient(circle at 50% 30%, #241419 0%, #0c0c10 100%);
+      overflow: hidden;
     }
-    .media-box img, .media-box video {
+    .media-box video {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; transition: opacity 0.35s ease, transform 0.6s ease;
+      object-fit: cover; z-index: 1;
+      transition: transform 0.6s ease;
+    }
+    .media-box img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 2;
+      transition: opacity 0.35s ease, transform 0.6s ease;
     }
     .frame-facial { object-position: 50% 20%; }
     .frame-hip { object-position: 50% 62%; }
     .card:hover .media-box img { transform: scale(1.06); }
-    .media-box video { opacity: 0; pointer-events: none; }
-    .card:hover .media-box video.ready { opacity: 1; }
+    .card:hover .media-box img.hide-on-play { opacity: 0; }
+    .card:hover .media-box video { transform: scale(1.04); }
+
     .badge {
-      position: absolute; top: 12px; left: 12px; z-index: 3;
-      background: rgba(7,7,8,0.82); border: 1px solid rgba(255,255,255,0.16);
+      position: absolute; top: 12px; left: 12px; z-index: 4;
+      background: rgba(6,6,7,0.84); border: 1px solid rgba(255,255,255,0.18);
       color: var(--champagne); font-size: 9px; font-weight: 700; padding: 4px 8px;
     }
     .badge.hot { background: var(--crimson); border-color: var(--crimson); color: #fff; }
-    .vid-tag {
-      position: absolute; top: 12px; right: 12px; z-index: 3;
-      background: var(--crimson); color: #fff; font-size: 9px; font-weight: 700; padding: 3px 7px;
+    .inspect-trigger {
+      position: absolute; bottom: 12px; right: 12px; z-index: 4;
+      background: rgba(6,6,7,0.82); border: 1px solid rgba(255,255,255,0.24);
+      color: #fff; font-size: 9px; padding: 5px 9px; opacity: 0; transition: opacity 0.2s;
     }
+    .card:hover .inspect-trigger { opacity: 1; }
+
     .card-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
     .card-title { font-size: 15px; font-weight: 700; }
@@ -176,7 +189,7 @@
     .size-pill.active, .size-pill:hover { border-color: var(--champagne); color: #fff; }
     .card-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
     .add-btn {
-      background: var(--text); color: #070708; border: none; font-weight: 800;
+      background: var(--text); color: #060607; border: none; font-weight: 800;
       padding: 10px; font-size: 10px; transition: background 0.2s;
     }
     .add-btn:hover { background: var(--champagne); }
@@ -186,12 +199,26 @@
     }
     .b2b-btn:hover { border-color: var(--crimson); color: #fff; }
 
-    /* Infinite Sentinel */
-    .sentinel {
-      padding: 48px 0; text-align: center; color: var(--champagne); font-size: 11px;
-    }
+    .sentinel { padding: 48px 0; text-align: center; color: var(--champagne); font-size: 11px; }
 
-    /* Drawer & Modal */
+    /* Full-Screen Cinema Reel Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.88); backdrop-filter: blur(12px);
+      z-index: 95; display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 920px; background: #0d0d11; border: 1px solid var(--border);
+      display: grid; grid-template-columns: 1.1fr 1fr; overflow: hidden; max-height: 90vh;
+    }
+    @media (max-width: 768px) { .modal-box { grid-template-columns: 1fr; } }
+    .modal-media { position: relative; background: #060607; min-height: 440px; }
+    .modal-media video, .modal-media img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    .modal-info { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; overflow-y: auto; }
+
+    /* Slide-over Bag */
     .drawer-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 90;
       display: none; justify-content: flex-end;
@@ -212,7 +239,7 @@
 <header>
   <div style="display:flex;align-items:center;gap:16px;">
     <a href="/" class="brand mono">RAW<span>x</span> <small style="font-size:10px;color:#9ca3af;font-weight:400;">// INTIMATE ATELIER</small></a>
-    <span id="archive-counter" class="live-counter mono">LOADING ARCHIVE...</span>
+    <span id="archive-counter" class="live-pill mono">LOADING ARCHIVE...</span>
   </div>
   <nav class="nav-tabs mono">
     <a href="#motion-slider">MOTION REELS</a>
@@ -223,7 +250,6 @@
   <button class="bag-btn mono" onclick="toggleBag()">BAG [ <span id="bag-count">0</span> ]</button>
 </header>
 
-<!-- FULL-BLEED CINEMA HERO -->
 <section class="hero">
   <img id="hero-fallback" class="hero-bg" alt="RAWx Second-Skin Architecture" />
   <video id="hero-video" autoplay muted loop playsinline></video>
@@ -231,7 +257,7 @@
   <div class="hero-content">
     <span class="eyebrow mono">SECOND-SKIN ARCHITECTURE // 3,200+ LIVE ATELIER FRAMES</span>
     <h1>SCULPTED IN <em>Shadow &amp; Tension.</em></h1>
-    <p>Micro-modal compression, 316L surgical-steel hardware, and zero-seam edge bonding. Browse the complete Dhaka intimate &amp; bodywear archive—engineered directly inside HANDS &amp; HEAD.</p>
+    <p>Micro-modal compression, 316L surgical-steel hardware, and zero-seam edge bonding. Engineered directly inside HANDS &amp; HEAD in Dhaka—no showroom markup, no middlemen.</p>
     <div class="hero-actions">
       <a href="#infinite-catalogue" class="btn-primary mono">EXPLORE UNLIMITED CATALOGUE ↓</a>
       <button type="button" onclick="cycleHeroReel()" class="btn-outline mono">NEXT HERO REEL ↻</button>
@@ -240,7 +266,6 @@
   </div>
 </section>
 
-<!-- SLIDER 1: LIVE MOTION & RUNWAY REELS -->
 <section id="motion-slider" class="slider-section">
   <div class="slider-head">
     <div>
@@ -255,7 +280,6 @@
   <div id="rail-motion" class="rail"></div>
 </section>
 
-<!-- SLIDER 2: HUB & STEEL CAPSULE -->
 <section id="hub-slider" class="slider-section">
   <div class="slider-head">
     <div>
@@ -270,7 +294,6 @@
   <div id="rail-hub" class="rail"></div>
 </section>
 
-<!-- INFINITE SCROLL FULL CATALOGUE (ALL 3,200+ LINGERIE & HUB ITEMS) -->
 <section id="infinite-catalogue" class="catalogue-section">
   <div class="section-head" style="margin-bottom:16px;">
     <div>
@@ -299,6 +322,36 @@
   <span class="mono">READY TO PRODUCE 1,000 METERS OF ANY FABRIC IN 3 DAYS // MOQ 120 PCS</span>
 </footer>
 
+<!-- FULL-SCREEN CINEMA REEL LIGHTBOX -->
+<div id="reel-modal" class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-media">
+      <img id="modal-img" alt="RAWx Specimen" />
+      <video id="modal-vid" autoplay muted loop playsinline></video>
+    </div>
+    <div class="modal-info">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <span id="modal-cat" class="eyebrow mono" style="margin:0;">SPECIMEN REEL</span>
+          <button onclick="closeModal()" class="mono" style="background:none;border:none;font-size:12px;">CLOSE ✕</button>
+        </div>
+        <h3 id="modal-title" style="font-size:24px;font-weight:800;margin-bottom:8px;"></h3>
+        <div id="modal-price" style="font-size:20px;color:var(--champagne);font-weight:800;margin-bottom:14px;"></div>
+        <p id="modal-spec" style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:18px;"></p>
+        <div style="display:flex;gap:8px;margin-bottom:16px;">
+          <button type="button" onclick="setModalFrame('frame-facial')" class="filter-pill mono">FACIAL FOCUS</button>
+          <button type="button" onclick="setModalFrame('frame-hip')" class="filter-pill mono">HIP / SILHOUETTE</button>
+          <button type="button" onclick="toggleSlowMo()" id="slowmo-btn" class="filter-pill mono">0.5X SLOW-MO</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button id="modal-add-btn" class="btn-primary mono" style="width:100%;">ADD TO BAG</button>
+        <a id="modal-b2b-btn" target="_blank" class="btn-outline mono" style="text-align:center;">COMMISSION 72H PROTOTYPE ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- SLIDE-OVER BAG -->
 <div id="bag-drawer" class="drawer-backdrop" onclick="if(event.target===this)toggleBag()">
   <div class="drawer">
@@ -320,8 +373,8 @@
 </div>
 
 <script>
-  let ALL_VIDEOS = ["/rawx-lingerie-main/assets/videos/ash (1).mp4","/rawx-lingerie-main/assets/videos/ash (10).mp4","/rawx-lingerie-main/assets/videos/ash (11).mp4","/rawx-lingerie-main/assets/videos/ash (12).mp4","/rawx-lingerie-main/assets/videos/ash (2).mp4","/rawx-lingerie-main/assets/videos/ash (3).mp4","/rawx-lingerie-main/assets/videos/ash (4).mp4","/rawx-lingerie-main/assets/videos/ash (5).mp4","/rawx-lingerie-main/assets/videos/ash (6).mp4","/rawx-lingerie-main/assets/videos/ash (7).mp4","/rawx-lingerie-main/assets/videos/ash (8).mp4","/rawx-lingerie-main/assets/videos/ash (9).mp4","/rawx-lingerie-main/assets/videos/generated_video (28).mp4","/rawx-lingerie-main/assets/videos/ileana (1).mp4","/rawx-lingerie-main/assets/videos/ileana (2).mp4","/rawx-lingerie-main/assets/videos/ileana (3).mp4","/rawx-lingerie-main/assets/videos/ileana (4).mp4","/rawx-lingerie-main/assets/videos/kareena-k (1).mp4","/rawx-lingerie-main/assets/videos/kareena-k (10).mp4","/rawx-lingerie-main/assets/videos/kareena-k (11).mp4","/rawx-lingerie-main/assets/videos/kareena-k (12).mp4","/rawx-lingerie-main/assets/videos/kareena-k (13).mp4","/rawx-lingerie-main/assets/videos/kareena-k (14).mp4","/rawx-lingerie-main/assets/videos/kareena-k (15).mp4"];
-  let ALL_IMAGES = ["/rawx-lingerie-main/assets/images/2set (1).jpg","/rawx-lingerie-main/assets/images/2set (1).webp","/rawx-lingerie-main/assets/images/2set (10).webp","/rawx-lingerie-main/assets/images/2set (11).webp","/rawx-lingerie-main/assets/images/2set (12).webp","/rawx-lingerie-main/assets/images/2set (13).webp","/rawx-lingerie-main/assets/images/2set (14).webp","/rawx-lingerie-main/assets/images/2set (15).webp","/rawx-lingerie-main/assets/images/2set (16).webp","/rawx-lingerie-main/assets/images/2set (17).webp","/rawx-lingerie-main/assets/images/2set (18).webp","/rawx-lingerie-main/assets/images/2set (19).webp","/rawx-lingerie-main/assets/images/2set (2).jpg","/rawx-lingerie-main/assets/images/2set (2).webp","/rawx-lingerie-main/assets/images/2set (20).webp","/rawx-lingerie-main/assets/images/2set (21).webp","/rawx-lingerie-main/assets/images/2set (22).webp","/rawx-lingerie-main/assets/images/2set (23).webp","/rawx-lingerie-main/assets/images/2set (24).webp","/rawx-lingerie-main/assets/images/2set (25).webp","/rawx-lingerie-main/assets/images/2set (26).webp","/rawx-lingerie-main/assets/images/2set (27).webp","/rawx-lingerie-main/assets/images/2set (28).webp","/rawx-lingerie-main/assets/images/2set (29).webp","/rawx-lingerie-main/assets/images/2set (3).jpg","/rawx-lingerie-main/assets/images/2set (3).webp","/rawx-lingerie-main/assets/images/2set (30).webp","/rawx-lingerie-main/assets/images/2set (31).webp","/rawx-lingerie-main/assets/images/2set (32).webp","/rawx-lingerie-main/assets/images/2set (33).webp","/rawx-lingerie-main/assets/images/2set (4).jpg","/rawx-lingerie-main/assets/images/2set (4).webp"];
+  let ALL_VIDEOS = ["/rawx-lingerie-main/assets/videos/ash (1).mp4","/rawx-lingerie-main/assets/videos/ash (10).mp4","/rawx-lingerie-main/assets/videos/ash (11).mp4","/rawx-lingerie-main/assets/videos/ash (12).mp4","/rawx-lingerie-main/assets/videos/ash (2).mp4","/rawx-lingerie-main/assets/videos/ash (3).mp4","/rawx-lingerie-main/assets/videos/ash (4).mp4","/rawx-lingerie-main/assets/videos/ash (5).mp4","/rawx-lingerie-main/assets/videos/ash (6).mp4","/rawx-lingerie-main/assets/videos/ash (7).mp4","/rawx-lingerie-main/assets/videos/ash (8).mp4","/rawx-lingerie-main/assets/videos/ash (9).mp4","/rawx-lingerie-main/assets/videos/generated_video (28).mp4","/rawx-lingerie-main/assets/videos/ileana (1).mp4","/rawx-lingerie-main/assets/videos/ileana (2).mp4","/rawx-lingerie-main/assets/videos/ileana (3).mp4","/rawx-lingerie-main/assets/videos/ileana (4).mp4","/rawx-lingerie-main/assets/videos/kareena-k (1).mp4","/rawx-lingerie-main/assets/videos/kareena-k (10).mp4","/rawx-lingerie-main/assets/videos/kareena-k (11).mp4","/rawx-lingerie-main/assets/videos/kareena-k (12).mp4","/rawx-lingerie-main/assets/videos/kareena-k (13).mp4","/rawx-lingerie-main/assets/videos/kareena-k (14).mp4","/rawx-lingerie-main/assets/videos/kareena-k (15).mp4","/rawx-lingerie-main/assets/videos/kareena-k (16).mp4","/rawx-lingerie-main/assets/videos/kareena-k (17).mp4","/rawx-lingerie-main/assets/videos/kareena-k (18).mp4","/rawx-lingerie-main/assets/videos/kareena-k (19).mp4","/rawx-lingerie-main/assets/videos/kareena-k (2).mp4","/rawx-lingerie-main/assets/videos/kareena-k (20).mp4","/rawx-lingerie-main/assets/videos/kareena-k (21).mp4","/rawx-lingerie-main/assets/videos/kareena-k (22).mp4","/rawx-lingerie-main/assets/videos/kareena-k (23).mp4","/rawx-lingerie-main/assets/videos/kareena-k (24).mp4","/rawx-lingerie-main/assets/videos/kareena-k (25).mp4","/rawx-lingerie-main/assets/videos/kareena-k (26).mp4"];
+  let ALL_IMAGES = ["/hub-main/assets/images/activewear (1).png","/hub-main/assets/images/activewear (10).png","/hub-main/assets/images/activewear (11).png","/hub-main/assets/images/activewear (12).png","/hub-main/assets/images/activewear (13).png","/hub-main/assets/images/activewear (14).png","/hub-main/assets/images/activewear (15).png","/hub-main/assets/images/activewear (16).png","/hub-main/assets/images/activewear (17).png","/hub-main/assets/images/activewear (18).png","/hub-main/assets/images/activewear (19).png","/hub-main/assets/images/activewear (2).png","/hub-main/assets/images/activewear (20).png","/hub-main/assets/images/activewear (21).png","/hub-main/assets/images/activewear (22).png","/hub-main/assets/images/activewear (23).png","/hub-main/assets/images/activewear (24).png","/hub-main/assets/images/activewear (25).png","/hub-main/assets/images/activewear (26).png","/hub-main/assets/images/activewear (27).png","/hub-main/assets/images/activewear (3).png","/hub-main/assets/images/activewear (4).png","/hub-main/assets/images/activewear (5).png","/hub-main/assets/images/activewear (6).png","/hub-main/assets/images/activewear (7).png","/hub-main/assets/images/activewear (8).png","/hub-main/assets/images/activewear (9).png","/hub-main/assets/jute/jute-doormat-geometric.jpeg","/hub-main/assets/jute/jute-fiber-tensile-test.jpeg","/hub-main/assets/jute/jute-home-bundle-family.jpeg","/hub-main/assets/jute/jute-matting-rolls-factory.jpeg","/hub-main/assets/jute/jute-rug-rollout-warehouse.jpeg","/hub-main/assets/jute/jute-rug-shoulder-carry.jpeg","/hub-main/assets/jute/jute-rug-studio-standing.jpeg","/hub-main/assets/jute/jute-table-runner-dining.jpeg","/hub-main/assets/jute/jute-team-sustainable-sack.jpeg"];
   let FULL_CATALOGUE = [];
   let FILTERED_LIST = [];
   let renderedCount = 0;
@@ -347,13 +400,12 @@
   const PRICES = [42, 48, 56, 68, 74, 78, 88, 94, 112, 128];
 
   function buildCatalogueItems(images, videos) {
-    // Interleave images and videos across lingerie, hub, and harness
     const items = [];
     const maxLen = Math.max(images.length, videos.length);
     for (let i = 0; i < maxLen; i++) {
       const img = images.length ? images[i % images.length] : '';
       const vid = videos.length ? videos[i % videos.length] : '';
-      const primaryPath = (i % 3 === 0 && vid) ? vid : (img || vid);
+      const primaryPath = img || vid;
       let cat = 'LINGERIE';
       if (primaryPath.includes('hub-main')) cat = 'HUB';
       else if (primaryPath.includes('harness-main')) cat = 'HARNESS';
@@ -376,14 +428,14 @@
   }
 
   function createCardHTML(item) {
-    const fallbackImg = ALL_IMAGES.length ? ALL_IMAGES[(item.index + 5) % ALL_IMAGES.length] : '';
     const isHot = item.badge === 'BESTSELLER' || item.badge === 'NEW DROP';
-    return '<article class="card" onmouseenter="playCardVid(this)" onmouseleave="pauseCardVid(this)">' +
-      '<div class="media-box">' +
+    // Video sits underneath as living poster (preload="metadata"), image sits on top; if image ever fails, it self-removes so video cover shows immediately!
+    return '<article class="card" data-idx="' + item.index + '" onmouseenter="playCardVid(this)" onmouseleave="pauseCardVid(this)">' +
+      '<div class="media-box" onclick="openModal(' + item.index + ')">' +
         '<span class="badge mono ' + (isHot ? 'hot' : '') + '">' + item.badge + '</span>' +
-        (item.hasVideo ? '<span class="vid-tag mono">▶ REEL</span>' : '') +
-        (item.img ? '<img class="' + item.frame + '" src="' + item.img + '" alt="' + item.name + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + fallbackImg + '\'" />' : '') +
-        (item.vid ? '<video class="' + item.frame + '" data-src="' + item.vid + '" muted loop playsinline preload="none" onloadeddata="this.classList.add(\'ready\')" onerror="this.remove()"></video>' : '') +
+        '<span class="inspect-trigger mono">EXPAND REEL ↗</span>' +
+        (item.vid ? '<video class="' + item.frame + '" src="' + item.vid + '#t=0.1" muted loop playsinline preload="metadata" onerror="this.remove()"></video>' : '') +
+        (item.img ? '<img class="' + item.frame + '" src="' + item.img + '" alt="' + item.name + '" loading="lazy" onerror="this.remove()" />' : '') +
       '</div>' +
       '<div class="card-body">' +
         '<div class="card-top"><h3 class="card-title">' + item.name + '</h3><span class="card-price">$' + item.price + '</span></div>' +
@@ -399,7 +451,6 @@
     '</article>';
   }
 
-  // Hero setup
   function initHero() {
     const heroImg = document.getElementById('hero-fallback');
     const heroVid = document.getElementById('hero-video');
@@ -418,7 +469,6 @@
     heroVid.play().catch(() => {});
   }
 
-  // Render Sliders
   function populateSliders() {
     const motionItems = FULL_CATALOGUE.filter(x => x.hasVideo).slice(0, 18);
     const hubItems = FULL_CATALOGUE.filter(x => x.cat === 'HUB' || x.cat === 'HARNESS').slice(0, 18);
@@ -429,7 +479,6 @@
     document.getElementById(id).scrollBy({ left: delta, behavior: 'smooth' });
   }
 
-  // Infinite Catalogue Batch Loader
   function setFilter(cat, btn) {
     currentFilter = cat;
     document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
@@ -450,18 +499,17 @@
       return;
     }
     const slice = FILTERED_LIST.slice(renderedCount, renderedCount + BATCH_SIZE);
-    const html = slice.map(createCardHTML).join('');
-    document.getElementById('infinite-grid').insertAdjacentHTML('beforeend', html);
+    document.getElementById('infinite-grid').insertAdjacentHTML('beforeend', slice.map(createCardHTML).join(''));
     renderedCount += slice.length;
     document.getElementById('loaded-status').textContent = 'SHOWING ' + renderedCount + ' OF ' + FILTERED_LIST.length + ' ITEMS';
   }
 
-  // Hardware Video Pool (Max 4 active decoders for 60fps zero-lag playback)
+  // Hardware Video Pool (Max 4 concurrent decoders)
   const activeVideos = new Set();
   function playCardVid(card) {
     const v = card.querySelector('video');
+    const img = card.querySelector('img');
     if (!v) return;
-    if (!v.src && v.dataset.src) v.src = v.dataset.src;
     if (activeVideos.size >= 4) {
       const oldest = activeVideos.values().next().value;
       if (oldest && oldest !== v) {
@@ -470,16 +518,61 @@
       }
     }
     activeVideos.add(v);
-    v.play().catch(() => {});
+    v.play().then(() => { if (img) img.classList.add('hide-on-play'); }).catch(() => {});
   }
   function pauseCardVid(card) {
     const v = card.querySelector('video');
+    const img = card.querySelector('img');
+    if (img) img.classList.remove('hide-on-play');
     if (!v) return;
     v.pause();
     activeVideos.delete(v);
   }
 
-  // Bag & Size Controls
+  // Full-Screen Reel Lightbox
+  function openModal(idx) {
+    const item = FULL_CATALOGUE[idx];
+    if (!item) return;
+    document.getElementById('modal-cat').textContent = item.cat + ' // ARCHIVE SPECIMEN';
+    document.getElementById('modal-title').textContent = item.name;
+    document.getElementById('modal-price').textContent = '$' + item.price;
+    document.getElementById('modal-spec').textContent = item.spec;
+    const mImg = document.getElementById('modal-img');
+    const mVid = document.getElementById('modal-vid');
+    mImg.src = item.img || '';
+    mImg.style.display = item.img ? 'block' : 'none';
+    if (item.vid) {
+      mVid.src = item.vid;
+      mVid.style.display = 'block';
+      mVid.playbackRate = 1.0;
+      mVid.play().catch(() => {});
+    } else {
+      mVid.style.display = 'none';
+    }
+    document.getElementById('modal-add-btn').onclick = () => {
+      bag.push({ name: item.name, price: item.price, size: 'S' });
+      updateBagUI();
+      closeModal();
+      toggleBag(true);
+    };
+    document.getElementById('modal-b2b-btn').href = 'https://wa.me/8801711000000?text=72H%20Prototype:%20' + encodeURIComponent(item.name);
+    document.getElementById('reel-modal').classList.add('open');
+  }
+  function closeModal() {
+    document.getElementById('modal-vid').pause();
+    document.getElementById('reel-modal').classList.remove('open');
+  }
+  function setModalFrame(cls) {
+    const mVid = document.getElementById('modal-vid');
+    const mImg = document.getElementById('modal-img');
+    mVid.className = cls; mImg.className = cls;
+  }
+  function toggleSlowMo() {
+    const mVid = document.getElementById('modal-vid');
+    mVid.playbackRate = mVid.playbackRate === 1.0 ? 0.5 : 1.0;
+    document.getElementById('slowmo-btn').textContent = mVid.playbackRate === 0.5 ? '1.0X NORMAL' : '0.5X SLOW-MO';
+  }
+
   function selectSize(btn) {
     btn.parentElement.querySelectorAll('.size-pill').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
@@ -510,7 +603,6 @@
     window.open('https://wa.me/8801711000000?text=RAWx%20Direct%20Order:%0A' + summary, '_blank');
   }
 
-  // Boot immediately with inline seed, then hydrate all 3,200+ items from lingerie-manifest.json
   initHero();
   FULL_CATALOGUE = buildCatalogueItems(ALL_IMAGES, ALL_VIDEOS);
   populateSliders();
