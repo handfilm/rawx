@@ -50,3 +50,5 @@ images/
 !public/rawx-lingerie-main/
 public/rawx-lingerie-main/*
 !public/rawx-lingerie-main/index.html
+
+!public/rawx-root/lingerie-manifest.json
