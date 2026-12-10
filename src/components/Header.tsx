@@ -36,7 +36,7 @@ export const ATELIER_WINGS_ITEMS: DropdownMenuItem[] = [
   { label: '04 // DUAL MODE (SERIOUS/CANDY)', href: '/hub-main/rawx-catalogue-dual-mode.html', tag: 'DROP' },
   { label: '05 // RAWx MOTION LAB', href: '/rawx-motion-lab/', tag: 'VIDEO' },
   { label: '06 // FULL-GRAIN JACKETS', href: '/jacket-main/', tag: 'HIDE' },
-  { label: '07 // LEATHER & BRACELETS', href: '/leather-main/', tag: '316L' },
+  { label: '07 // LEATHER & CUFFS', href: '/leather-main/', tag: 'CRAFT' },
   { label: '08 // HARNESS SYSTEMS', href: '/harness-main/', tag: 'STEEL' },
 ];
 
@@ -110,7 +110,11 @@ export function Header({
     }
   };
 
-  const renderDropdownPanel = (items: DropdownMenuItem[], includeSections = false) => (
+  const renderDropdownPanel = (
+    items: DropdownMenuItem[],
+    sectionLabel?: string,
+    sectionTargets?: typeof NAV_ITEMS
+  ) => (
     <div
       role="menu"
       className="fixed inset-x-3 top-[108px] sm:inset-x-auto sm:absolute sm:left-0 sm:top-[calc(100%+10px)] z-50 sm:min-w-[295px] max-h-[72vh] overflow-y-auto border border-[#eab308]/35 bg-[#0a0a0e]/98 p-1.5 shadow-[0_24px_52px_rgba(0,0,0,0.92)] backdrop-blur-xl"
@@ -135,13 +139,13 @@ export function Header({
         ))}
       </div>
 
-      {includeSections && (
+      {sectionLabel && sectionTargets && sectionTargets.length > 0 && (
         <div className="mt-1.5 border-t border-[#242424] pt-1.5">
           <div className="px-3 py-1 font-mono-hud text-[9px] tracking-[0.18em] text-[#6b7280] uppercase">
-            PAGE SECTIONS
+            {sectionLabel}
           </div>
           <div className="flex flex-col gap-0.5">
-            {NAV_ITEMS.map((section) => (
+            {sectionTargets.map((section) => (
               <button
                 key={section.target}
                 type="button"
@@ -197,7 +201,8 @@ export function Header({
                 className={`h-3 w-3 transition-transform ${openMenu === 'wings' ? 'rotate-180' : ''}`}
               />
             </button>
-            {openMenu === 'wings' && renderDropdownPanel(ATELIER_WINGS_ITEMS, true)}
+            {openMenu === 'wings' &&
+              renderDropdownPanel(ATELIER_WINGS_ITEMS, 'PAGE SECTIONS', NAV_ITEMS)}
           </div>
 
           {/* Dropdown 2: ECOSYSTEM APPS */}
@@ -239,7 +244,12 @@ export function Header({
                 className={`h-3 w-3 transition-transform ${openMenu === 'architect' ? 'rotate-180' : ''}`}
               />
             </button>
-            {openMenu === 'architect' && renderDropdownPanel(ARCHITECT_ITEMS)}
+            {openMenu === 'architect' &&
+              renderDropdownPanel(ARCHITECT_ITEMS, 'MASTER ARCHIVE SECTIONS', [
+                NAV_ITEMS[1],
+                NAV_ITEMS[4],
+                NAV_ITEMS[5],
+              ])}
           </div>
         </nav>
 
