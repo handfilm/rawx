@@ -184,11 +184,81 @@ const MENU_IMGS = ["/hub-main/assets/images/activewear (1).png","/hub-main/asset
       border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 13px;
       margin-top: 6px; margin-bottom: 14px;
     }
-    .rx-submit {
-      width: 100%; padding: 14px; background: #e11d48; border: none;
-      color: #fff; font-weight: 800; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+        /* =========================================================================
+       FLUID 100DVH AUTO-FIT SCALING (WORKS AT 100% ZOOM ON ANY SCREEN SIZE)
+       ========================================================================= */
+    #rx-curtain-menu {
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      padding: clamp(12px, 1.8vh, 22px) clamp(16px, 2.2vw, 32px) !important;
+      justify-content: space-between !important;
+      overflow: hidden !important;
     }
-  `;
+    .rx-portal-split {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr) !important;
+      gap: clamp(12px, 1.6vw, 22px) !important;
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      height: 100% !important;
+      margin: clamp(10px, 1.4vh, 18px) 0 !important;
+    }
+    .rx-menu-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      grid-template-rows: repeat(3, minmax(0, 1fr)) !important;
+      gap: clamp(8px, 1.2vh, 14px) !important;
+      height: 100% !important;
+      min-height: 0 !important;
+    }
+    .rx-menu-card {
+      height: 100% !important;
+      min-height: 0 !important;
+      padding: clamp(10px, 1.4vh, 16px) clamp(12px, 1.2vw, 18px) !important;
+    }
+    .rx-menu-card strong {
+      font-size: clamp(13px, 1.15vw, 17px) !important;
+      line-height: 1.15 !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+    .rx-menu-card span:last-child {
+      font-size: clamp(10px, 0.85vw, 12px) !important;
+      display: -webkit-box !important;
+      -webkit-line-clamp: 2 !important;
+      -webkit-box-orient: vertical !important;
+      overflow: hidden !important;
+    }
+    .rx-stage-right {
+      position: relative !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      padding: clamp(16px, 2.2vh, 28px) !important;
+    }
+    #rx-stage-title {
+      font-size: clamp(22px, 2.4vw, 38px) !important;
+    }
+    #rx-stage-sub {
+      font-size: clamp(12px, 0.95vw, 14px) !important;
+    }
+    #rx-stage-spec {
+      font-size: clamp(9px, 0.78vw, 11px) !important;
+      padding: clamp(7px, 1vh, 10px) 12px !important;
+      margin-bottom: clamp(10px, 1.4vh, 16px) !important;
+    }
+
+    @media (max-width: 1024px) {
+      #rx-curtain-menu { overflow-y: auto !important; height: auto !important; min-height: 100dvh !important; }
+      .rx-portal-split { grid-template-columns: 1fr !important; height: auto !important; }
+      .rx-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: auto !important; height: auto !important; }
+      .rx-menu-card { height: 150px !important; }
+      .rx-stage-right { min-height: 360px !important; }
+    }
+    @media (max-width: 600px) {
+      .rx-menu-grid { grid-template-columns: 1fr !important; }
+    }
+  ;
   document.head.appendChild(css);
 
   const WINGS = [
@@ -456,3 +526,4 @@ const MENU_IMGS = ["/hub-main/assets/images/activewear (1).png","/hub-main/asset
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
