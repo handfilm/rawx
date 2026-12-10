@@ -1181,7 +1181,7 @@ video {
   height: 100%;
   object-fit: cover;
   filter: contrast(1.06) brightness(0.84);
-  transition: transform 1.2s var(--ease-atelier), filter 0.25s ease, opacity 0.45s ease;
+  transition: transform 0.9s var(--ease-atelier), filter 0.25s ease, opacity 0.3s ease;
 }
 
 .hover-preview-video,
@@ -1194,6 +1194,7 @@ video {
 .is-video-hovering .hover-preview-video,
 .card-autoplay-video.is-playing {
   opacity: 1;
+  will-change: transform, opacity;
 }
 
 .hero-wing-card:hover {
@@ -3147,3 +3148,45 @@ video {
     transform: none !important;
   }
 }
+
+/* ---------- ULTRA-PERFORMANCE PAINT & GPU COMPOSITING ---------- */
+.qa-protocol-section,
+.storyboard-section,
+.journey-section,
+.architect-section,
+.wings-detail-section,
+.specimen-section,
+.rawx-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
+}
+
+.hero-wing-card,
+.storyboard-card,
+.journey-card,
+.wing-detail-card,
+.specimen-card {
+  will-change: auto;
+}
+
+.hero-wing-card:hover,
+.hero-wing-card.is-video-hovering,
+.storyboard-card:hover,
+.storyboard-card:focus-within,
+.journey-card:hover,
+.wing-detail-card:hover,
+.wing-detail-card:focus-within,
+.specimen-card:hover,
+.specimen-card:focus-within {
+  transform: translate3d(0, -2px, 0);
+  will-change: transform, opacity;
+}
+
+.hero-wing-card:hover img,
+.hero-wing-card:hover .card-autoplay-video,
+.storyboard-card:hover .card-autoplay-video,
+.wing-detail-card:hover .card-autoplay-video,
+.specimen-card:hover .card-autoplay-video {
+  will-change: transform, opacity;
+}
+
