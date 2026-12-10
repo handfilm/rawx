@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+:root {
+  --obsidian: #0a0a0a;
+  --carbon: #111316;
+  --hairline: #242424;
+  --crimson: #e11d48;
+  --gold: #eab308;
+  --lime: #ccff00;
+  --pink: #ff2e93;
+  --ink: #f4f4f4;
+  --muted: #8a8f98;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--obsidian);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--obsidian);
+  }
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', 'Anton', sans-serif;
+}
+
+.font-anton {
+  font-family: 'Anton', 'Barlow Condensed', sans-serif;
+}
+
+.font-mono-hud {
+  font-family: 'Space Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes rawx-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-rawx-marquee {
+  display: flex;
+  width: max-content;
+  animation: rawx-marquee 30s linear infinite;
+}
+
+.animate-rawx-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar-sweep {
+  transform-origin: 120px 120px;
+  animation: radar-sweep 4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rawx-marquee,
+  .animate-radar-sweep {
+    animation: none;
+  }
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #242424;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e11d48;
+}

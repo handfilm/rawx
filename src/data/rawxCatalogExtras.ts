@@ -1,0 +1,132 @@
+import { Product } from '../types/rawx';
+import productCandyCage from '../assets/images/product_candy_cage_1796847826845.jpg';
+import productBodysuitOnyx from '../assets/images/product_bodysuit_onyx_1796847827184.jpg';
+import productLeatherHide from '../assets/images/product_leather_hide_1796847828870.jpg';
+import heroHarnessSteel from '../assets/images/hero_harness_steel_1796847827671.jpg';
+import heroOriginEditorial from '../assets/images/hero_origin_editorial_1796847827181.jpg';
+import capsuleTensionLine from '../assets/images/capsule_tension_line_1796847827854.jpg';
+
+const makeAngles = (primary: string, secondary: string, tertiary: string, fourth: string) => [
+  { label: 'ANGLE #1' as const, src: primary, position: 'object-center' },
+  { label: 'ANGLE #2' as const, src: secondary, position: 'object-top' },
+  { label: 'ANGLE #3' as const, src: tertiary, position: 'object-bottom' },
+  { label: 'ANGLE #4' as const, src: fourth, position: 'object-center' },
+];
+
+export const EXTRA_PRODUCTS: Product[] = [
+  {
+    id: 'steel-cage-chest-harness',
+    sku: 'RWX-HR-009',
+    name: 'Strapped Steel Chest Harness',
+    subtitle: '8mm hand-cut harness leather with solid brass center O-ring and triple-stitch anchors',
+    vertical: 'harness',
+    verticalLabel: '05 HARNESS',
+    priceBDT: 5900,
+    priceUSD: 54,
+    isCapsule004: true,
+    dualMode: 'SERIOUS',
+    seriousTag: 'HARNESS',
+    lookbookCollection: 'GK EDIT',
+    sizes: ['XS/S', 'M/L', 'XL/XXL', 'CUSTOM'],
+    swatches: [
+      { name: 'Pitch / Brass', hex: '#eab308' },
+      { name: 'Pitch / 316L', hex: '#9ca3af' },
+    ],
+    angles: makeAngles(heroHarnessSteel, heroOriginEditorial, productBodysuitOnyx, productLeatherHide),
+    specs: {
+      material: 'Full-Grain Harness Bridle Leather',
+      weightOrThickness: '8mm Hand-Cut Dual-Ply Strap',
+      hardware: 'Solid Cast Brass O-Ring + 316L Buckles',
+      stitching: 'Triple Box-X Reinforced Nylon Cord',
+      origin: 'HANDS & HEAD Hardware Lab, Dhaka',
+    },
+    moqWholesale: '80 PCS',
+    leadTime: '21 DAYS',
+  },
+  {
+    id: 'candy-metallic-cage-set',
+    sku: 'RWX-CN-010',
+    name: 'Sugar On Steel Cage Set',
+    subtitle: 'Hyper pink structural strap bralette with reflective silver piping and 316L clasp',
+    vertical: 'sets',
+    verticalLabel: '02 SETS',
+    priceBDT: 4600,
+    priceUSD: 42,
+    isCapsule004: true,
+    dualMode: 'CANDY',
+    candyTag: 'CAGE',
+    lookbookCollection: 'RAWX CORE II',
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    swatches: [
+      { name: 'Hyper Pink', hex: '#ff2e93' },
+      { name: 'Metallic Silver', hex: '#d1d5db' },
+    ],
+    angles: makeAngles(productCandyCage, capsuleTensionLine, heroOriginEditorial, productBodysuitOnyx),
+    specs: {
+      material: '76% Micro-Nylon / 24% Spandex + Reflective Trim',
+      weightOrThickness: '250 GSM Compression + 14mm Cage Strapping',
+      hardware: '316L Front-Lock Center Buckle',
+      stitching: 'Double-Row Bar-Tack Tension Anchor',
+      origin: 'HANDS & HEAD Floor 02, Dhaka',
+    },
+    moqWholesale: '150 SETS',
+    leadTime: '18 DAYS',
+  },
+  {
+    id: 'neon-lime-studio-tee',
+    sku: 'RWX-SW-011',
+    name: 'Neon Tee — Lime / Studio Edit',
+    subtitle: 'High-visibility acid lime heavy jersey cut with enzyme finish and zero torque twist',
+    vertical: 'streetwear',
+    verticalLabel: '06 STREETWEAR (450 GSM)',
+    priceBDT: 3150,
+    priceUSD: 29,
+    isCapsule004: true,
+    dualMode: 'SERIOUS',
+    seriousTag: 'ATHLETIC',
+    lookbookCollection: 'STREETWEAR 450 GSM',
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    swatches: [
+      { name: 'Acid Lime', hex: '#ccff00' },
+      { name: 'Rust Print', hex: '#b45309' },
+    ],
+    angles: makeAngles('/assets/legacy/rwx-06.jpg', '/assets/legacy/rwx-07.jpg', '/assets/legacy/rwx-05.jpg', '/assets/legacy/rwx-08.jpg'),
+    specs: {
+      material: '100% Compact Combed Cotton',
+      weightOrThickness: '450 GSM Pre-Shrunk Jersey',
+      hardware: 'Woven Tyvek Care Spec Label',
+      stitching: 'Reinforced Shoulder Tape + Coverstitch',
+      origin: 'HANDS & HEAD Heavy Knit Unit, Dhaka',
+    },
+    moqWholesale: '300 PCS',
+    leadTime: '15 DAYS',
+  },
+  {
+    id: 'monobody-teal-tactical',
+    sku: 'RWX-BS-012',
+    name: 'Monobody — Teal Allover Chassis',
+    subtitle: 'Full-length high-compression studio unitard with engineered articulation seams',
+    vertical: 'bodysuits',
+    verticalLabel: '01 BODYSUITS',
+    priceBDT: 5400,
+    priceUSD: 49,
+    dualMode: 'CANDY',
+    candyTag: 'METALLIC',
+    lookbookCollection: 'GK EDIT',
+    sizes: ['XS', 'S', 'M', 'L', 'CUSTOM'],
+    swatches: [
+      { name: 'Teal Matrix', hex: '#0d9488' },
+      { name: 'Obsidian', hex: '#0a0a0a' },
+    ],
+    angles: makeAngles('/assets/legacy/rwx-09.jpg', heroOriginEditorial, productBodysuitOnyx, capsuleTensionLine),
+    specs: {
+      material: '80% High-Tenacity Polyamide / 20% Xtra Life Lycra',
+      weightOrThickness: '275 GSM Sublimated Compression',
+      hardware: 'Concealed Back-Zip Pull Cord',
+      stitching: '6-Thread Active Flatlock',
+      origin: 'HANDS & HEAD Floor 03, Dhaka',
+    },
+    moqWholesale: '120 PCS',
+    leadTime: '22 DAYS',
+  },
+];
