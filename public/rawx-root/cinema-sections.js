@@ -1,6 +1,6 @@
 ﻿(function () {
-  if (window.__RAWX_CINEMA_HUB_V6__) return;
-  window.__RAWX_CINEMA_HUB_V6__ = true;
+  if (window.__RAWX_CINEMA_HUB_V7__) return;
+  window.__RAWX_CINEMA_HUB_V7__ = true;
 
   let audioCtx = null;
   let droneGain = null;
@@ -44,7 +44,6 @@
     } catch (e) {}
   }
 
-  // Ensure slide-over Spec Drawer exists once on page
   function ensureSpecDrawer() {
     let drawer = document.getElementById("rawx-cine-drawer");
     if (drawer) return drawer;
@@ -67,11 +66,20 @@
         <div class="rawx-cine-spec-row"><span style="color:#71717a;">TOLERANCE</span><strong>±1.2MM CALIBRATED</strong></div>
       </div>
       <div style="display:flex;flex-direction:column;gap:0.65rem;">
+        <button type="button" id="rawx-drawer-copy" class="rawx-cine-btn" style="text-align:center;padding:0.7rem;">COPY SPEC &amp; LINK</button>
         <a id="rawx-drawer-go" href="/hub-main/index-b2b.html" class="rawx-cine-btn rawx-cine-btn--accent" style="text-align:center;padding:0.8rem;">LAUNCH DOMAIN PORTAL →</a>
       </div>
     `;
     document.body.appendChild(drawer);
     drawer.querySelector("#rawx-cine-drawer-close").addEventListener("click", () => drawer.classList.remove("is-open"));
+    drawer.querySelector("#rawx-drawer-copy").addEventListener("click", (e) => {
+      const t = drawer.querySelector("#rawx-drawer-title").textContent.trim();
+      const u = window.location.origin + drawer.querySelector("#rawx-drawer-go").getAttribute("href");
+      const text = `${t} | MOQ 120 pcs | 72H Prototype | 1,000m/3d | ${u}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      e.target.textContent = "COPIED ✓";
+      setTimeout(() => { e.target.textContent = "COPY SPEC & LINK"; }, 1800);
+    });
     return drawer;
   }
 
@@ -132,10 +140,13 @@
   }
 
   const bandControllers = [];
+  const pinKey = "rawx_pinned_reel_" + window.location.pathname;
 
   function createCinemaBand(id, startIndex, compact) {
     const REELS = detectChannel();
-    let idx = startIndex % REELS.length;
+    const savedPin = parseInt(localStorage.getItem(pinKey) || "", 10);
+    let pinnedIdx = Number.isInteger(savedPin) && savedPin >= 0 && savedPin < REELS.length ? savedPin : -1;
+    let idx = pinnedIdx >= 0 ? pinnedIdx : (startIndex % REELS.length);
     let autoRotate = true;
     let currentRate = 1.0;
 
@@ -179,6 +190,10 @@
       </div>
 
       <div>
+        <div class="rawx-cine-scrubber" title="Click or drag to scrub video timeline" data-cine-scrubber>
+          <div class="rawx-cine-scrubber-fill" data-cine-scrub-fill></div>
+        </div>
+
         <div class="rawx-cine-deck">
           ${REELS.map((r, i) => `
             <button type="button" class="rawx-cine-tab ${i === idx ? "is-active" : ""}" data-cine-tab="${i}">
@@ -196,6 +211,7 @@
             <button type="button" class="rawx-cine-btn" data-cine-prev>← PREV</button>
             <button type="button" class="rawx-cine-btn" data-cine-next>NEXT →</button>
             <button type="button" class="rawx-cine-btn" data-cine-shuffle>SHUFFLE ↻</button>
+            <button type="button" class="rawx-cine-btn ${pinnedIdx === idx ? "is-on" : ""}" data-cine-pin>${pinnedIdx === idx ? "PINNED ★" : "PIN REEL ☆"}</button>
             <button type="button" class="rawx-cine-btn" data-cine-sync>SYNC ALL</button>
             <button type="button" class="rawx-cine-btn" data-cine-spec>SPEC SHEET</button>
             <a href="${REELS[idx].link}" class="rawx-cine-btn rawx-cine-btn--accent" data-cine-cta>${REELS[idx].cta}</a>
@@ -209,19 +225,39 @@
 
     const videoEl = section.querySelector(".rawx-cine-video");
     const timeEl = section.querySelector("[data-cine-time]");
+    const scrubBar = section.querySelector("[data-cine-scrubber]");
+    const scrubFill = section.querySelector("[data-cine-scrub-fill]");
     const tagEl = section.querySelector("[data-cine-tag]");
     const titleEl = section.querySelector("[data-cine-title]");
     const subEl = section.querySelector("[data-cine-sub]");
     const ctaEl = section.querySelector("[data-cine-cta]");
+    const pinBtn = section.querySelector("[data-cine-pin]");
     const dots = section.querySelectorAll("[data-cine-dot]");
     const tabs = section.querySelectorAll("[data-cine-tab]");
 
-    if (videoEl && timeEl) {
+    if (videoEl) {
       videoEl.addEventListener("timeupdate", () => {
-        const sec = Math.floor(videoEl.currentTime || 0);
-        const m = String(Math.floor(sec / 60)).padStart(2, "0");
-        const s = String(sec % 60).padStart(2, "0");
-        timeEl.textContent = `${m}:${s}`;
+        const cur = videoEl.currentTime || 0;
+        const dur = videoEl.duration || 1;
+        if (timeEl) {
+          const sec = Math.floor(cur);
+          const m = String(Math.floor(sec / 60)).padStart(2, "0");
+          const s = String(sec % 60).padStart(2, "0");
+          timeEl.textContent = `${m}:${s}`;
+        }
+        if (scrubFill && dur > 0) {
+          scrubFill.style.width = Math.min(100, Math.max(0, (cur / dur) * 100)).toFixed(1) + "%";
+        }
+      });
+    }
+
+    if (scrubBar && videoEl) {
+      scrubBar.addEventListener("click", (e) => {
+        const rect = scrubBar.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        if (videoEl.duration) {
+          videoEl.currentTime = ratio * videoEl.duration;
+        }
       });
     }
 
@@ -236,6 +272,15 @@
       section.style.setProperty("--mx", x.toFixed(1) + "%");
       section.style.setProperty("--my", y.toFixed(1) + "%");
     });
+
+    function syncPinState() {
+      const saved = parseInt(localStorage.getItem(pinKey) || "", 10);
+      const isPinned = saved === idx;
+      if (pinBtn) {
+        pinBtn.classList.toggle("is-on", isPinned);
+        pinBtn.textContent = isPinned ? "PINNED ★" : "PIN REEL ☆";
+      }
+    }
 
     function render(newIdx) {
       idx = (newIdx + REELS.length) % REELS.length;
@@ -259,6 +304,7 @@
       }
       dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
       tabs.forEach((t, i) => t.classList.toggle("is-active", i === idx));
+      syncPinState();
     }
 
     const ctrl = { render, getIndex: () => idx };
@@ -273,6 +319,18 @@
         render(pick);
       }
     });
+
+    if (pinBtn) {
+      pinBtn.addEventListener("click", () => {
+        const saved = parseInt(localStorage.getItem(pinKey) || "", 10);
+        if (saved === idx) {
+          localStorage.removeItem(pinKey);
+        } else {
+          localStorage.setItem(pinKey, String(idx));
+        }
+        bandControllers.forEach((c) => c.render(c.getIndex()));
+      });
+    }
 
     section.querySelector("[data-cine-sync]").addEventListener("click", () => {
       bandControllers.forEach((c) => c.render(idx));
