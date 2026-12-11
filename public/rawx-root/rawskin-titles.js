@@ -1,6 +1,6 @@
 ﻿(function () {
-  if (window.__RAWSKIN_DESIRE_REALITY_ENGINE__) return;
-  window.__RAWSKIN_DESIRE_REALITY_ENGINE__ = true;
+  if (window.__RAWSKIN_HOVER_HEAT_ENGINE__) return;
+  window.__RAWSKIN_HOVER_HEAT_ENGINE__ = true;
 
   if (!document.querySelector('link[href*="rawskin-titles.css"]')) {
     const link = document.createElement("link");
@@ -9,27 +9,26 @@
     document.head.appendChild(link);
   }
 
-  // Distinct sets by route/page so not everything is pushed into one page
   const PAGE_THEMES = {
     intimates: [
-      { tag: "RAWSKIN // DESIRE & BREATH", title: "TOUCH ME WHERE IT <em>ACHES</em>", specs: ["RAW DESIRE", "CURVY HEAT", "ALL AGES"] },
-      { tag: "RAWSKIN // AWKWARD GAZE", title: "STILLNESS IN AN <em>AWKWARD ROOM</em>", specs: ["UNSPOKEN LUST", "BROWN SKIN & EYES", "SEXY TENSION"] },
-      { tag: "RAWSKIN // THONG & GARTER", title: "PULL IT TIGHT, LET IT <em>SHOW</em>", specs: ["THONG & GARTER", "MIDNIGHT PULSE", "RAWSKIN"] }
+      { tag: "RAWSKIN // HUNGER & SILK", title: "DON'T LOOK AWAY, PULL ME <em>CLOSER</em>", specs: ["RAW CRAVING", "CURVY SILHOUETTE", "ALL AGES"] },
+      { tag: "RAWSKIN // QUIET AWKWARDNESS", title: "A CROWD AROUND US, HEAT <em>INSIDE</em>", specs: ["AWKWARD ROOM", "BROWN SKIN & KOHL", "SEXY EDGE"] },
+      { tag: "RAWSKIN // THONG & GARTER", title: "LOW CUT, HIGH <em>TEMPTATION</em>", specs: ["EXTREME LINGERIE", "THONG & GARTER", "RAWSKIN"] }
     ],
     harness: [
-      { tag: "RAWSKIN // LUST & CONTROL", title: "HOLD ME LIKE A <em>FANTASY</em>", specs: ["DARK FANTASY", "HARNESS & STRAP", "BLACK HAIR"] },
-      { tag: "RAWSKIN // AWKWARD EDGE", title: "WRONG PLACE, RIGHT <em>HEAT</em>", specs: ["AWKWARD REALITY", "BOLD CURVES", "RAWSKIN"] },
-      { tag: "RAWSKIN // RAW FRICTION", title: "SKIN AGAINST <em>TENSION</em>", specs: ["RAW SENSUALITY", "ZERO SHAME", "RAWx"] }
+      { tag: "RAWSKIN // DARK FANTASY", title: "STRAP ME INTO YOUR <em>FANTASY</em>", specs: ["DARK FANTASY", "HARNESS & STRAP", "BLACK HAIR"] },
+      { tag: "RAWSKIN // AWKWARD PRESSURE", title: "TOO BOLD FOR THIS <em>SETTING</em>", specs: ["AWKWARD REALITY", "UNAPOLOGETIC", "RAWSKIN"] },
+      { tag: "RAWSKIN // RAW FRICTION", title: "SKIN HELD UNDER <em>TENSION</em>", specs: ["RAW SENSUALITY", "CURVY POWER", "RAWx"] }
     ],
     active: [
-      { tag: "RAWSKIN // SWEAT & HUNGER", title: "HOT, BREATHLESS &amp; <em>WANTED</em>", specs: ["RAW HUNGER", "EXTREME ACTIVE", "CURVY POWER"] },
-      { tag: "RAWSKIN // AWKWARD STARE", title: "EYES ON ME IN THE <em>QUIET</em>", specs: ["AWKWARD MOMENT", "SEXY REALITY", "RAWSKIN"] },
-      { tag: "RAWSKIN // SECOND SKIN", title: "EVERY CURVE <em>AWAKE</em>", specs: ["ALL ADULT AGES", "DARK EYES & HAIR", "RAWx"] }
+      { tag: "RAWSKIN // SWEAT & DESIRE", title: "DAMP SKIN, WILD <em>HUNGER</em>", specs: ["RAW DESIRE", "EXTREME ACTIVE", "ALL AGES"] },
+      { tag: "RAWSKIN // AWKWARD MOMENT", title: "EVERY STARE TURNS <em>ELECTRIC</em>", specs: ["AWKWARD MOMENT", "SEXY REALITY", "RAWSKIN"] },
+      { tag: "RAWSKIN // CURVY PULSE", title: "MOVING LIKE I OWN THE <em>ROOM</em>", specs: ["SOUTH ASIAN CURVES", "EYES & BLACK HAIR", "RAWx"] }
     ],
     other: [
-      { tag: "RAWSKIN // SECRET FANTASY", title: "WHAT WE NEVER SAY <em>OUT LOUD</em>", specs: ["HIDDEN FANTASY", "SOUTH ASIAN CURVES", "RAWSKIN"] },
-      { tag: "RAWSKIN // AWKWARD TENSION", title: "TOO CLOSE FOR A <em>CROWD</em>", specs: ["AWKWARD ROOM", "RAW SEXY EDGE", "ARCH // RAKIB HIMON"] },
-      { tag: "RAWSKIN // RAW CRAVING", title: "WANTING WITHOUT <em>PERMISSION</em>", specs: ["PURE DESIRE", "UNAPOLOGETIC", "RAWx"] }
+      { tag: "RAWSKIN // UNSPOKEN LUST", title: "THE FANTASY BEHIND MY <em>EYES</em>", specs: ["HIDDEN LUST", "CURVY SOUTH ASIAN", "RAWSKIN"] },
+      { tag: "RAWSKIN // AWKWARD TENSION", title: "SILENCE BEFORE THE <em>TOUCH</em>", specs: ["AWKWARD TENSION", "RAW SEXY EDGE", "ARCH // RAKIB HIMON"] },
+      { tag: "RAWSKIN // RAW WILL", title: "WANTING WHAT I <em>CHOOSE</em>", specs: ["PURE DESIRE", "ALL ADULT AGES", "RAWx"] }
     ]
   };
 
@@ -66,7 +65,7 @@
 
   let scheduled = false;
 
-  function applyPageAndSection() {
+  function applyPhase() {
     scheduled = false;
     const key = detectPageKey();
     const items = PAGE_THEMES[key];
@@ -75,8 +74,8 @@
 
     bands.forEach((band, idx) => {
       const item = items[idx % items.length];
-      if (!band.dataset.rawskinDesireSeeded) {
-        band.dataset.rawskinDesireSeeded = "1";
+      if (band.dataset.rawskinPhase !== "v23") {
+        band.dataset.rawskinPhase = "v23";
         const titleEl = band.querySelector("[data-cine-title]");
         const tagEl = band.querySelector("[data-cine-tag]");
         const specsEl = band.querySelector("[data-cine-specs]");
@@ -93,7 +92,6 @@
       }
     });
 
-    // Separate section-level hover lines across non-theater sections/cards
     const extraSections = document.querySelectorAll("section:not(.rawx-cine-band), article, .card, .product-card, figure");
     let n = 0;
     for (let i = 0; i < extraSections.length && n < 100; i++) {
@@ -109,7 +107,7 @@
   function schedule() {
     if (!scheduled) {
       scheduled = true;
-      requestAnimationFrame(applyPageAndSection);
+      requestAnimationFrame(applyPhase);
     }
   }
 
@@ -123,5 +121,5 @@
     const mo = new MutationObserver(schedule);
     mo.observe(document.body, { childList: true, subtree: true });
   }
-  setTimeout(schedule, 300);
+  setTimeout(schedule, 250);
 })();
