@@ -1,10 +1,12 @@
-﻿/* RAWx Cinema Video-Hub & Volumetric Lighting Engine v3 (Non-Destructive) */
+﻿/* RAWx Cinema Video-Hub & Volumetric Lighting Engine v4 (Non-Destructive) */
 .rawx-cine-band {
+  --mx: 50%;
+  --my: 40%;
   position: relative;
   width: 100%;
-  min-height: 540px;
+  min-height: 580px;
   margin: 0;
-  padding: 4rem clamp(1.25rem, 4vw, 4rem);
+  padding: 3.75rem clamp(1.25rem, 4vw, 4rem);
   background: #060608;
   border-top: 1px solid rgba(255, 255, 255, 0.09);
   border-bottom: 1px solid rgba(255, 255, 255, 0.09);
@@ -18,11 +20,10 @@
 }
 
 .rawx-cine-band--compact {
-  min-height: 420px;
-  padding: 3rem clamp(1.25rem, 4vw, 4rem);
+  min-height: 460px;
+  padding: 2.85rem clamp(1.25rem, 4vw, 4rem);
 }
 
-/* Fullscreen Theater Mode */
 .rawx-cine-band.is-theater {
   position: fixed !important;
   inset: 0 !important;
@@ -35,13 +36,13 @@
 }
 
 .rawx-cine-band.is-theater .rawx-cine-video {
-  opacity: 0.78;
+  opacity: 0.82;
 }
 
 .rawx-cine-video-wrap {
   position: absolute;
   inset: 0;
-  z-index: -3;
+  z-index: -4;
   overflow: hidden;
   background: #050507;
 }
@@ -71,7 +72,25 @@
   filter: contrast(1.06) saturate(1.15);
 }
 
-/* Volumetric Lighting Modes */
+/* Interactive Cursor Spotlight */
+.rawx-cine-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(225, 29, 72, 0.22), rgba(234, 179, 8, 0.08) 38%, transparent 72%);
+  transition: opacity 0.4s ease;
+}
+
+.rawx-cine-band[data-light="gold"] .rawx-cine-spotlight {
+  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(234, 179, 8, 0.26), rgba(249, 115, 22, 0.10) 40%, transparent 72%);
+}
+
+.rawx-cine-band[data-light="cyber"] .rawx-cine-spotlight {
+  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.24), rgba(225, 29, 72, 0.10) 40%, transparent 72%);
+}
+
+/* Volumetric Ambient Orbs */
 .rawx-cine-lights {
   position: absolute;
   inset: -25%;
@@ -79,28 +98,29 @@
   pointer-events: none;
   transition: opacity 0.6s ease, background 0.6s ease;
   background:
-    radial-gradient(circle at 18% 28%, rgba(225, 29, 72, 0.28), transparent 44%),
-    radial-gradient(circle at 82% 72%, rgba(234, 179, 8, 0.20), transparent 48%),
+    radial-gradient(circle at 18% 28%, rgba(225, 29, 72, 0.26), transparent 44%),
+    radial-gradient(circle at 82% 72%, rgba(234, 179, 8, 0.18), transparent 48%),
     radial-gradient(circle at 50% 50%, rgba(8, 8, 10, 0.35), rgba(6, 6, 8, 0.90));
   animation: rawxLightDrift 13s ease-in-out infinite alternate;
 }
 
 .rawx-cine-band[data-light="gold"] .rawx-cine-lights {
   background:
-    radial-gradient(circle at 22% 30%, rgba(234, 179, 8, 0.34), transparent 46%),
-    radial-gradient(circle at 78% 68%, rgba(249, 115, 22, 0.24), transparent 48%),
+    radial-gradient(circle at 22% 30%, rgba(234, 179, 8, 0.32), transparent 46%),
+    radial-gradient(circle at 78% 68%, rgba(249, 115, 22, 0.22), transparent 48%),
     radial-gradient(circle at 50% 50%, rgba(8, 8, 10, 0.35), rgba(6, 6, 8, 0.90));
 }
 
 .rawx-cine-band[data-light="cyber"] .rawx-cine-lights {
   background:
-    radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.28), transparent 45%),
-    radial-gradient(circle at 80% 75%, rgba(225, 29, 72, 0.24), transparent 48%),
+    radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.26), transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(225, 29, 72, 0.22), transparent 48%),
     radial-gradient(circle at 50% 50%, rgba(8, 8, 10, 0.35), rgba(6, 6, 8, 0.90));
 }
 
-.rawx-cine-band.is-clear-mode .rawx-cine-lights {
-  opacity: 0.28;
+.rawx-cine-band.is-clear-mode .rawx-cine-lights,
+.rawx-cine-band.is-clear-mode .rawx-cine-spotlight {
+  opacity: 0.24;
 }
 
 .rawx-cine-beam {
@@ -156,7 +176,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.38rem 0.8rem;
-  background: rgba(12, 12, 16, 0.80);
+  background: rgba(12, 12, 16, 0.82);
   border: 1px solid rgba(225, 29, 72, 0.55);
   color: #f4f4f5;
   backdrop-filter: blur(10px);
@@ -206,14 +226,14 @@
 
 .rawx-cine-center {
   max-width: 980px;
-  margin: 2rem 0;
+  margin: 1.75rem 0;
 }
 
 .rawx-cine-title {
-  margin: 0 0 0.75rem 0;
+  margin: 0 0 0.7rem 0;
   font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
   font-weight: 800;
-  font-size: clamp(1.85rem, 4.2vw, 3.65rem);
+  font-size: clamp(1.85rem, 4.1vw, 3.55rem);
   line-height: 1.02;
   letter-spacing: -0.02em;
   color: #f4f4f5;
@@ -233,33 +253,40 @@
   margin: 0;
   max-width: 680px;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(0.92rem, 1.3vw, 1.06rem);
+  font-size: clamp(0.92rem, 1.25vw, 1.05rem);
   line-height: 1.55;
   color: #e4e4e7;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
 }
 
+/* 4-Channel Video Filmstrip Deck */
 .rawx-cine-deck {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 0.65rem;
-  margin-bottom: 1.35rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 1.25rem;
 }
 
 .rawx-cine-tab {
   cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   text-align: left;
-  padding: 0.72rem 0.92rem;
-  background: rgba(12, 12, 16, 0.75);
+  padding: 0.55rem 0.75rem;
+  background: rgba(12, 12, 16, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: #a1a1aa;
   backdrop-filter: blur(10px);
+  overflow: hidden;
   transition: all 0.25s ease;
 }
 
 .rawx-cine-tab:hover {
-  border-color: rgba(234, 179, 8, 0.55);
+  border-color: rgba(234, 179, 8, 0.6);
   color: #f4f4f5;
+  transform: translateY(-2px);
 }
 
 .rawx-cine-tab.is-active {
@@ -268,19 +295,39 @@
   color: #ffffff;
 }
 
+.rawx-cine-thumb {
+  width: 54px;
+  height: 38px;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.rawx-cine-tab.is-active .rawx-cine-thumb {
+  border-color: #eab308;
+  opacity: 1;
+}
+
+.rawx-cine-tab-meta {
+  min-width: 0;
+  flex: 1;
+}
+
 .rawx-cine-tab-num {
   display: block;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.64rem;
+  font-size: 0.62rem;
   letter-spacing: 0.14em;
   color: #eab308;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.15rem;
 }
 
 .rawx-cine-tab-name {
   display: block;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
@@ -293,7 +340,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-top: 1.15rem;
+  padding-top: 1.1rem;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
