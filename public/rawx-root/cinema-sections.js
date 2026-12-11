@@ -1,19 +1,20 @@
 ﻿(function () {
-  if (window.__RAWX_THEATER_ENGINE_V21__) return;
-  window.__RAWX_THEATER_ENGINE_V21__ = true;
+  if (window.__RAWX_THEATER_ENGINE_V22__) return;
+  window.__RAWX_THEATER_ENGINE_V22__ = true;
 
   let MEDIA_POOL = { images: [], videos: [] };
   let toastTimer = null;
 
+  // Safely hide only standalone fallback/loader overlays after 2.2s without touching main page sections
   function clearStuckLoaders() {
     const candidates = Array.from(document.querySelectorAll("div, section, aside"));
     candidates.forEach((el) => {
-      if (el.closest(".rawx-cine-band")) return;
+      if (el.closest(".rawx-cine-band, main, #rawx-wing-live-app")) return;
+      if (el.querySelector("video, img, canvas, form, table, nav")) return;
       const txt = (el.innerText || "").trim();
       if (
-        txt.includes("IF THIS TAKES MORE THAN A FEW SECONDS") ||
-        txt.includes("TAP TO RELOAD") ||
-        (txt.includes("ONE CORE. MANY WORLDS") && el.offsetHeight > 120)
+        txt.length < 280 &&
+        (txt.includes("IF THIS TAKES MORE THAN A FEW SECONDS") || txt.includes("TAP TO RELOAD"))
       ) {
         el.style.display = "none";
       }
@@ -49,7 +50,6 @@
     return pool[Math.floor(Math.random() * pool.length)];
   }
 
-  // Speed optimization: lazy-load offscreen media & heal broken ones cleanly
   function optimizeAndHealMedia() {
     const imgs = Array.from(document.querySelectorAll("img"));
     imgs.forEach((img) => {
@@ -139,7 +139,6 @@
     const peerVidSrc = getChannelVideo(idx + 1);
     const imgPool = getDomainPool(MEDIA_POOL.images);
 
-    // Keep photo strip minimal (2 compact frames) so videos lead each section
     const poolThumbs = [0, 1].map((k) => {
       const src = imgPool[(idx * 13 + k * 29) % Math.max(1, imgPool.length)] || "";
       const name = decodeURIComponent(src.split("/").pop() || `FRAME-0${k + 1}`);
@@ -411,7 +410,7 @@
         observer.observe(document.body, { childList: true, subtree: true });
       }
       setTimeout(mountAll, 200);
-      setTimeout(clearStuckLoaders, 1800);
+      setTimeout(clearStuckLoaders, 2200);
       setInterval(optimizeAndHealMedia, 4000);
     });
 })();

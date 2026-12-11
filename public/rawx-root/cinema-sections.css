@@ -1,4 +1,4 @@
-﻿/* RAWx Living Movie Theater Engine v21 — Fast Load, Video-Heavy & Minimal Photo Footprint */
+﻿/* RAWx Living Movie Theater Engine v22 — Clean, Fast, Video-First & Hover-Reactive */
 .rawx-cine-band {
   --mx: 50%;
   --my: 40%;
@@ -391,7 +391,6 @@
   background: linear-gradient(90deg, #e11d48, #eab308);
 }
 
-/* Video-first 2-card frame strip (More videos, less photos) */
 .rawx-cine-pool-strip {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
