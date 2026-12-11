@@ -1,4 +1,4 @@
-﻿/* RAWx Living Movie Theater Engine v16 — Low Text, More Graphics & Animations */
+﻿/* RAWx Living Movie Theater Engine v18  Low Text, More Graphics, Animations & Smart Media Healer */
 .rawx-cine-band {
   --mx: 50%;
   --my: 40%;
@@ -43,7 +43,7 @@
 .rawx-cine-video-wrap {
   position: absolute;
   inset: 0;
-  z-index: -5;
+  z-index: -6;
   overflow: hidden;
   background: #050507;
   display: grid;
@@ -64,10 +64,6 @@
   filter: contrast(1.18) saturate(1.14);
   transition: opacity 0.6s ease, transform 8s ease, filter 0.6s ease;
   transform: scale(1.03);
-}
-
-.rawx-cine-band[data-grade="vivid"] .rawx-cine-video {
-  filter: contrast(1.24) saturate(1.34) brightness(1.06);
 }
 
 .rawx-cine-video-dual {
@@ -95,7 +91,22 @@
   transform: scale(1.08);
 }
 
-/* Graphic Rings & Animated Reticle Layer */
+/* Animated Light-Sweep Bar & Reticle Ring */
+.rawx-cine-sweep {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: calc(var(--lux) * 0.55);
+  background: linear-gradient(115deg, transparent 35%, rgba(225, 29, 72, 0.09) 48%, rgba(234, 179, 8, 0.08) 52%, transparent 65%);
+  animation: rawxSweepPulse 8.5s ease-in-out infinite alternate;
+}
+
+@keyframes rawxSweepPulse {
+  0% { transform: translateX(-22%); }
+  100% { transform: translateX(22%); }
+}
+
 .rawx-cine-gfx-ring {
   position: absolute;
   right: clamp(1rem, 5vw, 5rem);
@@ -117,7 +128,7 @@
 .rawx-cine-spotlight {
   position: absolute;
   inset: 0;
-  z-index: -4;
+  z-index: -5;
   pointer-events: none;
   opacity: var(--lux);
   background: radial-gradient(560px circle at var(--mx) var(--my), rgba(225, 29, 72, 0.26), rgba(234, 179, 8, 0.10) 40%, transparent 72%);
@@ -134,7 +145,7 @@
 .rawx-cine-lights {
   position: absolute;
   inset: -25%;
-  z-index: -3;
+  z-index: -4;
   pointer-events: none;
   opacity: calc(var(--lux) * 0.68);
   background:
@@ -158,29 +169,10 @@
     radial-gradient(circle at 50% 50%, rgba(8, 8, 10, 0.18), rgba(5, 5, 7, 0.80));
 }
 
-.rawx-cine-beam {
-  position: absolute;
-  top: -50%;
-  left: -30%;
-  width: 55%;
-  height: 200%;
-  z-index: -1;
-  pointer-events: none;
-  opacity: var(--lux);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), rgba(225, 29, 72, 0.08), transparent);
-  transform: rotate(22deg);
-  animation: rawxBeamSweep 10s linear infinite;
-}
-
 @keyframes rawxLightDrift {
   0%   { transform: translate3d(-3%, -2%, 0) scale(1); }
   50%  { transform: translate3d(3%, 2%, 0) scale(1.07); }
   100% { transform: translate3d(-1%, 3%, 0) scale(1.02); }
-}
-
-@keyframes rawxBeamSweep {
-  0%   { transform: translateX(-80%) rotate(22deg); }
-  100% { transform: translateX(270%) rotate(22deg); }
 }
 
 .rawx-cine-top {
@@ -230,11 +222,6 @@
   border-radius: 50%;
   background: #e11d48;
   box-shadow: 0 0 10px #e11d48;
-}
-
-.rawx-cine-timecode {
-  color: #eab308;
-  font-weight: 600;
 }
 
 .rawx-cine-hud {

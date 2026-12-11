@@ -1,6 +1,6 @@
 ﻿(function () {
-  if (window.__RAWX_THEATER_ENGINE_V16__) return;
-  window.__RAWX_THEATER_ENGINE_V16__ = true;
+  if (window.__RAWX_THEATER_ENGINE_V18__) return;
+  window.__RAWX_THEATER_ENGINE_V18__ = true;
 
   let MEDIA_POOL = { images: [], videos: [] };
   let toastTimer = null;
@@ -33,9 +33,20 @@
     toastTimer = setTimeout(() => t.classList.remove("is-visible"), 1900);
   }
 
+  function getDomainPool(arr) {
+    if (!Array.isArray(arr) || arr.length === 0) return [];
+    const p = (window.location.pathname + " " + window.location.hostname).toLowerCase();
+    const keywords = ["lingerie", "harness", "jacket", "leather", "bracelet", "arutemika", "rmg", "tee", "b2b", "motion", "nexos"];
+    const matchedKey = keywords.find((k) => p.includes(k));
+    if (!matchedKey) return arr;
+    const filtered = arr.filter((item) => item.toLowerCase().includes(matchedKey));
+    return filtered.length >= 4 ? filtered : arr;
+  }
+
   function pickRandom(arr, fallback) {
-    if (!Array.isArray(arr) || arr.length === 0) return fallback;
-    return arr[Math.floor(Math.random() * arr.length)];
+    const pool = getDomainPool(arr);
+    if (!Array.isArray(pool) || pool.length === 0) return fallback;
+    return pool[Math.floor(Math.random() * pool.length)];
   }
 
   function healBrokenMedia() {
@@ -53,7 +64,7 @@
       if (host && !host.dataset.rawxHoverBound) {
         host.dataset.rawxHoverBound = "1";
         const label = img.alt || img.getAttribute("src")?.split("/").pop() || "RAWx SPECIMEN";
-        host.setAttribute("title", `RAWx // ${decodeURIComponent(label)} · MOQ 120 · 72H`);
+        host.setAttribute("title", `RAWx // ${decodeURIComponent(label)}  MOQ 120  72H`);
       }
     });
 
@@ -87,14 +98,13 @@
   const CHANNELS = [
     { tag: "RAWx // REEL 01", title: "SHADOW &amp; <em>TENSION</em>", specs: ["MOQ 120", "72H SAMPLE", "ULTRASONIC"], link: "/rawx-lingerie-main/" },
     { tag: "RAWx // REEL 02", title: "HIDE &amp; <em>316L STEEL</em>", specs: ["FULL-GRAIN", "316L STEEL", "ATELIER"], link: "/harness-main/" },
-    { tag: "RAWx // REEL 03", title: "MOTION <em>LAB</em>", specs: ["±1.2MM", "1,000M / 3D", "CINEMA"], link: "/rawx-motion-lab/" },
-    { tag: "RAWx // REEL 04", title: "DHAKA <em>DIRECT</em>", specs: ["2,400+ SKUS", "7–12D LAB", "ZERO MARKUP"], link: "/hub-main/index-b2b.html" }
+    { tag: "RAWx // REEL 03", title: "MOTION <em>LAB</em>", specs: ["1.2MM", "1,000M / 3D", "CINEMA"], link: "/rawx-motion-lab/" },
+    { tag: "RAWx // REEL 04", title: "DHAKA <em>DIRECT</em>", specs: ["2,400+ SKUS", "712D LAB", "ZERO MARKUP"], link: "/hub-main/index-b2b.html" }
   ];
 
   function getChannelVideo(index) {
-    if (MEDIA_POOL.videos && MEDIA_POOL.videos.length > 0) {
-      return MEDIA_POOL.videos[index % MEDIA_POOL.videos.length];
-    }
+    const pool = getDomainPool(MEDIA_POOL.videos);
+    if (pool.length > 0) return pool[index % pool.length];
     return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
   }
 
@@ -114,9 +124,10 @@
     const vidSrc = getChannelVideo(idx);
     const peerVidSrc = getChannelVideo(idx + 1);
     const posterSrc = pickRandom(MEDIA_POOL.images, "");
+    const imgPool = getDomainPool(MEDIA_POOL.images);
 
     const poolThumbs = [0, 1, 2, 3].map((k) => {
-      const src = MEDIA_POOL.images[(idx * 11 + k * 17) % Math.max(1, MEDIA_POOL.images.length)] || "";
+      const src = imgPool[(idx * 11 + k * 17) % Math.max(1, imgPool.length)] || "";
       const name = decodeURIComponent(src.split("/").pop() || `FRAME-0${k + 1}`);
       return `<div class="rawx-cine-pool-card" data-pool-img="${src}"><img src="${src}" alt="${name}"><span class="rawx-cine-pool-cap">${name}</span></div>`;
     }).join("");
@@ -128,6 +139,7 @@
       </div>
       <div class="rawx-cine-spotlight" aria-hidden="true"></div>
       <div class="rawx-cine-lights" aria-hidden="true"></div>
+      <div class="rawx-cine-sweep" aria-hidden="true"></div>
       <svg class="rawx-cine-gfx-ring" viewBox="0 0 200 200" aria-hidden="true">
         <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(225,29,72,0.35)" stroke-width="1" stroke-dasharray="6 6"/>
         <circle cx="100" cy="100" r="72" fill="none" stroke="rgba(234,179,8,0.25)" stroke-width="0.8" stroke-dasharray="2 8"/>
@@ -148,7 +160,7 @@
           <button type="button" class="rawx-cine-hud-btn" data-split>SPLIT</button>
           <button type="button" class="rawx-cine-hud-btn" data-speed>1.0X</button>
           <button type="button" class="rawx-cine-hud-btn" data-auto-pool>AUTO-POOL</button>
-          <button type="button" class="rawx-cine-hud-btn" data-theater>THEATER ⛶</button>
+          <button type="button" class="rawx-cine-hud-btn" data-theater>THEATER </button>
         </div>
       </div>
 
@@ -160,7 +172,7 @@
       </div>
 
       <div class="rawx-cine-reveal-zone">
-        ${MEDIA_POOL.images.length > 0 ? `<div class="rawx-cine-pool-strip" data-pool-strip>${poolThumbs}</div>` : ""}
+        ${imgPool.length > 0 ? `<div class="rawx-cine-pool-strip" data-pool-strip>${poolThumbs}</div>` : ""}
 
         <div class="rawx-cine-scrubber" data-scrubber>
           <div class="rawx-cine-scrubber-fill" data-scrub-fill></div>
@@ -168,10 +180,10 @@
 
         <div class="rawx-cine-bottom">
           <div class="rawx-cine-controls">
-            <button type="button" class="rawx-cine-btn" data-prev>← PREV</button>
-            <button type="button" class="rawx-cine-btn" data-next>NEXT →</button>
-            <button type="button" class="rawx-cine-btn" data-shuffle-media>SHUFFLE ↻</button>
-            <a href="${cur.link}" class="rawx-cine-btn rawx-cine-btn--accent" data-cta>OPEN →</a>
+            <button type="button" class="rawx-cine-btn" data-prev> PREV</button>
+            <button type="button" class="rawx-cine-btn" data-next>NEXT </button>
+            <button type="button" class="rawx-cine-btn" data-shuffle-media>SHUFFLE </button>
+            <a href="${cur.link}" class="rawx-cine-btn rawx-cine-btn--accent" data-cta>OPEN </a>
           </div>
           <div class="rawx-cine-progress">
             ${CHANNELS.map((_, i) => `<span class="rawx-cine-bar ${i === idx ? "is-active" : ""}" data-dot="${i}"></span>`).join("")}
@@ -213,9 +225,10 @@
 
     function refreshPoolStrip() {
       const strip = section.querySelector("[data-pool-strip]");
-      if (!strip || MEDIA_POOL.images.length === 0) return;
+      const pool = getDomainPool(MEDIA_POOL.images);
+      if (!strip || pool.length === 0) return;
       strip.innerHTML = [0, 1, 2, 3].map(() => {
-        const src = pickRandom(MEDIA_POOL.images, "");
+        const src = pickRandom(pool, "");
         const name = decodeURIComponent(src.split("/").pop() || "FRAME");
         return `<div class="rawx-cine-pool-card" data-pool-img="${src}"><img src="${src}" alt="${name}"><span class="rawx-cine-pool-cap">${name}</span></div>`;
       }).join("");
@@ -247,8 +260,7 @@
         }, 160);
       }
       if (dualVid) {
-        const pSrc = getChannelVideo(idx + 1);
-        dualVid.setAttribute("src", pSrc);
+        dualVid.setAttribute("src", getChannelVideo(idx + 1));
         dualVid.play().catch(() => {});
       }
       if (tagEl) tagEl.textContent = item.tag;
@@ -313,13 +325,13 @@
     if (theaterBtn) theaterBtn.addEventListener("click", () => {
       const on = section.classList.toggle("is-theater");
       theaterBtn.classList.toggle("is-on", on);
-      theaterBtn.textContent = on ? "EXIT ✕" : "THEATER ⛶";
+      theaterBtn.textContent = on ? "EXIT " : "THEATER ";
     });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         section.classList.remove("is-theater");
-        if (theaterBtn) { theaterBtn.classList.remove("is-on"); theaterBtn.textContent = "THEATER ⛶"; }
+        if (theaterBtn) { theaterBtn.classList.remove("is-on"); theaterBtn.textContent = "THEATER "; }
       }
     });
 
@@ -362,6 +374,11 @@
     clearStuckLoaders();
   }
 
+  // Watch DOM changes so newly rendered cards/images are healed immediately
+  const observer = new MutationObserver(() => {
+    healBrokenMedia();
+  });
+
   fetch("/rawx-root/media-manifest.json?v=" + Date.now())
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
@@ -370,6 +387,9 @@
     .catch(() => {})
     .finally(() => {
       mountAll();
+      if (document.body) {
+        observer.observe(document.body, { childList: true, subtree: true });
+      }
       setTimeout(mountAll, 300);
       setTimeout(clearStuckLoaders, 2200);
       setInterval(healBrokenMedia, 3500);
