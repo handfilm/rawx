@@ -1,13 +1,13 @@
-﻿/* RAWx Cinema Video-Hub & Animated Lighting Engine (Non-Destructive Layer) */
+﻿/* RAWx Cinema Video-Hub & Volumetric Lighting Engine v2 (Non-Destructive) */
 .rawx-cine-band {
   position: relative;
   width: 100%;
-  min-height: 460px;
+  min-height: 520px;
   margin: 0;
-  padding: 4.5rem clamp(1.25rem, 4vw, 4rem);
-  background: #070709;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 4rem clamp(1.25rem, 4vw, 4rem);
+  background: #060608;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -17,8 +17,8 @@
 }
 
 .rawx-cine-band--compact {
-  min-height: 360px;
-  padding: 3.25rem clamp(1.25rem, 4vw, 4rem);
+  min-height: 410px;
+  padding: 3rem clamp(1.25rem, 4vw, 4rem);
 }
 
 .rawx-cine-video-wrap {
@@ -32,42 +32,70 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 24%;
+  object-position: 50% 22%;
   opacity: 0.28;
-  filter: contrast(1.12) saturate(1.08);
-  transition: opacity 0.8s ease, transform 6s ease;
-  transform: scale(1.04);
+  filter: contrast(1.14) saturate(1.1);
+  transition: opacity 0.7s ease, transform 7s ease, filter 0.7s ease;
+  transform: scale(1.03);
 }
 
 .rawx-cine-band:hover .rawx-cine-video {
-  opacity: 0.42;
-  transform: scale(1.08);
+  opacity: 0.44;
+  transform: scale(1.07);
 }
 
-/* Animated Volumetric Lighting Orbs */
+.rawx-cine-band.is-clear-mode .rawx-cine-video {
+  opacity: 0.86;
+  filter: contrast(1.06) saturate(1.15);
+}
+
+/* Volumetric Lighting Modes */
 .rawx-cine-lights {
   position: absolute;
-  inset: -20%;
+  inset: -25%;
   z-index: -2;
   pointer-events: none;
+  transition: opacity 0.6s ease, background 0.6s ease;
   background:
-    radial-gradient(circle at 18% 30%, rgba(225, 29, 72, 0.24), transparent 45%),
-    radial-gradient(circle at 82% 70%, rgba(234, 179, 8, 0.18), transparent 48%),
-    radial-gradient(circle at 50% 50%, rgba(10, 10, 12, 0.45), rgba(7, 7, 9, 0.92));
-  animation: rawxLightDrift 14s ease-in-out infinite alternate;
+    radial-gradient(circle at 18% 28%, rgba(225, 29, 72, 0.28), transparent 44%),
+    radial-gradient(circle at 82% 72%, rgba(234, 179, 8, 0.20), transparent 48%),
+    radial-gradient(circle at 50% 50%, rgba(8, 8, 10, 0.35), rgba(6, 6, 8, 0.90));
+  animation: rawxLightDrift 13s ease-in-out infinite alternate;
+}
+
+.rawx-cine-band[data-light="gold"] .rawx-cine-lights {
+  background:
+    radial-gradient(circle at 22% 30%, rgba(234, 179, 8, 0.32), transparent 46%),
+    radial-gradient(circle at 78% 68%, rgba(249, 115, 22, 0.22), transparent 48%),
+    radial-gradient(circle at 50% 50%, rgba(8, 8, 10, 0.35), rgba(6, 6, 8, 0.90));
+}
+
+.rawx-cine-band.is-clear-mode .rawx-cine-lights {
+  opacity: 0.32;
 }
 
 .rawx-cine-beam {
   position: absolute;
   top: -50%;
   left: -30%;
-  width: 60%;
+  width: 55%;
   height: 200%;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.045), rgba(225, 29, 72, 0.07), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), rgba(225, 29, 72, 0.08), transparent);
   transform: rotate(22deg);
-  animation: rawxBeamSweep 11s linear infinite;
+  animation: rawxBeamSweep 10s linear infinite;
+}
+
+.rawx-cine-grid-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at center, black 45%, transparent 95%);
 }
 
 @keyframes rawxLightDrift {
@@ -78,7 +106,7 @@
 
 @keyframes rawxBeamSweep {
   0%   { transform: translateX(-80%) rotate(22deg); }
-  100% { transform: translateX(260%) rotate(22deg); }
+  100% { transform: translateX(270%) rotate(22deg); }
 }
 
 .rawx-cine-top {
@@ -86,10 +114,10 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.85rem;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: #a1a1aa;
 }
@@ -98,11 +126,11 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.35rem 0.75rem;
-  background: rgba(15, 15, 18, 0.75);
-  border: 1px solid rgba(225, 29, 72, 0.45);
+  padding: 0.38rem 0.8rem;
+  background: rgba(12, 12, 16, 0.78);
+  border: 1px solid rgba(225, 29, 72, 0.5);
   color: #f4f4f5;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
 }
 
 .rawx-cine-dot {
@@ -116,23 +144,52 @@
 
 @keyframes rawxPulse {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.8); }
+  50% { opacity: 0.35; transform: scale(0.78); }
+}
+
+.rawx-cine-hud {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.rawx-cine-hud-btn {
+  cursor: pointer;
+  padding: 0.32rem 0.65rem;
+  background: rgba(12, 12, 16, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #a1a1aa;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+
+.rawx-cine-hud-btn:hover,
+.rawx-cine-hud-btn.is-on {
+  border-color: #eab308;
+  color: #eab308;
+  background: rgba(234, 179, 8, 0.12);
 }
 
 .rawx-cine-center {
-  max-width: 960px;
-  margin: 2.2rem 0;
+  max-width: 980px;
+  margin: 2rem 0;
 }
 
 .rawx-cine-title {
   margin: 0 0 0.75rem 0;
   font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
   font-weight: 800;
-  font-size: clamp(1.85rem, 4.2vw, 3.6rem);
+  font-size: clamp(1.85rem, 4.2vw, 3.65rem);
   line-height: 1.02;
   letter-spacing: -0.02em;
   color: #f4f4f5;
   text-transform: uppercase;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.65);
 }
 
 .rawx-cine-title em {
@@ -147,9 +204,59 @@
   margin: 0;
   max-width: 680px;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(0.92rem, 1.3vw, 1.08rem);
+  font-size: clamp(0.92rem, 1.3vw, 1.06rem);
   line-height: 1.55;
-  color: #d4d4d8;
+  color: #e4e4e7;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+}
+
+/* Interactive 4-Reel Selector Strip */
+.rawx-cine-deck {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1.35rem;
+}
+
+.rawx-cine-tab {
+  cursor: pointer;
+  text-align: left;
+  padding: 0.7rem 0.9rem;
+  background: rgba(12, 12, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #a1a1aa;
+  backdrop-filter: blur(10px);
+  transition: all 0.25s ease;
+}
+
+.rawx-cine-tab:hover {
+  border-color: rgba(234, 179, 8, 0.5);
+  color: #f4f4f5;
+}
+
+.rawx-cine-tab.is-active {
+  background: rgba(225, 29, 72, 0.16);
+  border-color: #e11d48;
+  color: #ffffff;
+}
+
+.rawx-cine-tab-num {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: #eab308;
+  margin-bottom: 0.2rem;
+}
+
+.rawx-cine-tab-name {
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .rawx-cine-bottom {
@@ -158,12 +265,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .rawx-cine-controls {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
 }
@@ -171,20 +279,20 @@
 .rawx-cine-btn {
   cursor: pointer;
   padding: 0.55rem 0.95rem;
-  background: rgba(18, 18, 22, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 15, 20, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: #f4f4f5;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  text-decoration: none;
   transition: all 0.25s ease;
 }
 
 .rawx-cine-btn:hover {
   border-color: #eab308;
   color: #eab308;
-  background: rgba(234, 179, 8, 0.08);
 }
 
 .rawx-cine-btn--accent {
@@ -206,9 +314,9 @@
 }
 
 .rawx-cine-bar {
-  width: 34px;
+  width: 32px;
   height: 3px;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.22);
   cursor: pointer;
   transition: all 0.3s ease;
 }
@@ -216,5 +324,5 @@
 .rawx-cine-bar.is-active {
   width: 56px;
   background: #eab308;
-  box-shadow: 0 0 8px rgba(234, 179, 8, 0.7);
+  box-shadow: 0 0 8px rgba(234, 179, 8, 0.75);
 }
