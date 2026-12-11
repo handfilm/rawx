@@ -1,11 +1,11 @@
-﻿{
+{
   // Cloudflare Pages project configuration (Wrangler >= 3.45, Pages V2 build system).
   // The presence of `pages_build_output_dir` makes this file the source of truth for
-  // the Pages project's bindings â€” they can no longer be edited in the dashboard.
+  // the Pages project's bindings — they can no longer be edited in the dashboard.
   "$schema": "./node_modules/wrangler/config-schema.json",
 
-  "name": "rawx",
-  "pages_build_output_dir": "./dist",
+  "name": "rawx-site",
+  "pages_build_output_dir": "./public",
   "compatibility_date": "2026-12-09",
 
   // D1 binding exposed to Pages Functions as `context.env.DB`.
@@ -18,4 +18,3 @@
     }
   ]
 }
-
