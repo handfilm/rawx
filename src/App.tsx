@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { CATEGORY_CARDS } from './data/rawxCategories';
 import { FALLBACK_PRODUCTS } from './data/rawxCatalog';
 import {
@@ -247,6 +247,10 @@ export function App() {
         bagCount={bagCount}
         onOpenBag={() => setCartOpen(true)}
         onNavigate={scrollToSection}
+        categories={CATEGORY_CARDS}
+        onSelectVertical={setSelectedVertical}
+        onOpenCapsule={() => setCapsuleOpen(true)}
+        onSelectDualMode={setDualMode}
         onOpenPrototype={() => scrollToSection('wholesale-terminal')}
       />
 
@@ -324,7 +328,11 @@ export function App() {
         />
       </main>
 
-      <Footer onNavigate={scrollToSection} />
+      <Footer onNavigate={scrollToSection}
+        categories={CATEGORY_CARDS}
+        onSelectVertical={setSelectedVertical}
+        onOpenCapsule={() => setCapsuleOpen(true)}
+        onSelectDualMode={setDualMode} />
 
       <ProductDrawer
         product={activeProduct}
@@ -356,3 +364,4 @@ export function App() {
 }
 
 export default App;
+

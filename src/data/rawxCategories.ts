@@ -1,4 +1,4 @@
-import { CategoryCard } from '../types/rawx';
+﻿import { CategoryCard } from '../types/rawx';
 import productBodysuitOnyx from '../assets/images/product_bodysuit_onyx_1796847827184.jpg';
 import productCandyCage from '../assets/images/product_candy_cage_1796847826845.jpg';
 import productLeatherHide from '../assets/images/product_leather_hide_1796847828870.jpg';
@@ -10,7 +10,7 @@ export const CATEGORY_CARDS: CategoryCard[] = [
     id: 'bodysuits',
     index: '01',
     title: '01 BODYSUITS',
-    specLine: '260 GSM Nylon-Elastane · Flatlock',
+    specLine: '260 GSM Nylon-Elastane \u00B7 Flatlock',
     countLabel: '04 SKUs',
     image: productBodysuitOnyx,
     featured: true,
@@ -19,7 +19,7 @@ export const CATEGORY_CARDS: CategoryCard[] = [
     id: 'sets',
     index: '02',
     title: '02 SETS',
-    specLine: 'Second-Skin & Cage Sets · Zero Roll',
+    specLine: 'Second-Skin & Cage Sets \u00B7 Zero Roll',
     countLabel: '04 SKUs',
     image: productCandyCage,
     featured: true,
@@ -37,7 +37,7 @@ export const CATEGORY_CARDS: CategoryCard[] = [
     id: 'activewear',
     index: '04',
     title: '04 ACTIVEWEAR',
-    specLine: '4-Way Compression · 50-Wash Lock',
+    specLine: '4-Way Compression \u00B7 50-Wash Lock',
     countLabel: '04 SKUs',
     image: heroOriginEditorial,
     featured: true,
@@ -46,7 +46,7 @@ export const CATEGORY_CARDS: CategoryCard[] = [
     id: 'harness',
     index: '05',
     title: '05 HARNESS',
-    specLine: '8mm Strap · Solid Brass & 316L',
+    specLine: '8mm Strap \u00B7 Solid Brass & 316L',
     countLabel: '03 SKUs',
     image: heroHarnessSteel,
     featured: false,
@@ -55,7 +55,7 @@ export const CATEGORY_CARDS: CategoryCard[] = [
     id: 'streetwear',
     index: '06',
     title: '06 STREETWEAR (450 GSM)',
-    specLine: 'Heavy Loopback & Jersey · Dhaka Cut',
+    specLine: 'Heavy Loopback & Jersey \u00B7 Dhaka Cut',
     countLabel: '05 SKUs',
     image: '/assets/legacy/rwx-01.jpg',
     featured: false,
@@ -73,7 +73,7 @@ export const CATEGORY_CARDS: CategoryCard[] = [
     id: 'hide_steel',
     index: '08',
     title: '08 HIDE & STEEL',
-    specLine: '316L Surgical Steel · Hand-Riveted',
+    specLine: '316L Surgical Steel \u00B7 Hand-Riveted',
     countLabel: '02 SKUs',
     image: heroHarnessSteel,
     featured: false,
