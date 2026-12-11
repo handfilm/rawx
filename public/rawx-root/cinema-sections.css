@@ -1,4 +1,4 @@
-﻿/* RAWx Living Movie Theater Engine v13 — Minimal Text, Big Titles, Hover Reveal & Photo Strip */
+﻿/* RAWx Living Movie Theater Engine v14 — Minimal Text, Big Titles, Hover Reveal & Media Healer */
 .rawx-cine-band {
   --mx: 50%;
   --my: 40%;
@@ -260,8 +260,36 @@
   color: #eab308;
 }
 
+.rawx-cine-hover-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.35s ease;
+}
+
+.rawx-cine-band:hover .rawx-cine-hover-meta,
+.rawx-cine-band:focus-within .rawx-cine-hover-meta {
+  max-height: 48px;
+  opacity: 1;
+}
+
+.rawx-cine-spec-chip {
+  padding: 0.24rem 0.6rem;
+  background: rgba(12, 12, 16, 0.82);
+  border: 1px solid rgba(234, 179, 8, 0.35);
+  color: #eab308;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 .rawx-cine-sub {
-  margin: 0.85rem 0 0;
+  margin: 0.65rem 0 0;
   max-width: 680px;
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(0.92rem, 1.25vw, 1.05rem);
@@ -280,7 +308,6 @@
   opacity: 1;
 }
 
-/* Shuffled Asset Photo Strip (Revealed on Hover) */
 .rawx-cine-pool-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

@@ -1,11 +1,10 @@
 ﻿(function () {
-  if (window.__RAWX_THEATER_ENGINE_V13__) return;
-  window.__RAWX_THEATER_ENGINE_V13__ = true;
+  if (window.__RAWX_THEATER_ENGINE_V14__) return;
+  window.__RAWX_THEATER_ENGINE_V14__ = true;
 
   let MEDIA_POOL = { images: [], videos: [] };
   let toastTimer = null;
 
-  // Dismiss stuck preloader/fallback boxes after 2.2s so live apps & theater bands show immediately
   function clearStuckLoaders() {
     const candidates = Array.from(document.querySelectorAll("div, section, aside"));
     candidates.forEach((el) => {
@@ -39,7 +38,7 @@
     return arr[Math.floor(Math.random() * arr.length)];
   }
 
-  function healBrokenImages() {
+  function healBrokenMedia() {
     const imgs = Array.from(document.querySelectorAll("img"));
     imgs.forEach((img) => {
       if (img.closest(".rawx-cine-band")) return;
@@ -57,24 +56,44 @@
         host.setAttribute("title", `RAWx // ${decodeURIComponent(label)} · MOQ 120 · 72H`);
       }
     });
+
+    const vids = Array.from(document.querySelectorAll("video"));
+    vids.forEach((v) => {
+      if (v.closest(".rawx-cine-band")) return;
+      if (v.networkState === 3 && MEDIA_POOL.videos.length > 0 && !v.dataset.rawxVidHealed) {
+        v.dataset.rawxVidHealed = "1";
+        v.setAttribute("src", pickRandom(MEDIA_POOL.videos, v.getAttribute("src")));
+        v.play().catch(() => {});
+      }
+    });
   }
 
   document.addEventListener("error", (e) => {
     const el = e.target;
-    if (el && el.tagName === "IMG" && !el.closest(".rawx-cine-band") && MEDIA_POOL.images.length > 0) {
-      if (!el.dataset.rawxHealed) {
-        el.dataset.rawxHealed = "1";
-        el.setAttribute("src", pickRandom(MEDIA_POOL.images, el.getAttribute("src")));
-      }
+    if (!el || el.closest(".rawx-cine-band")) return;
+    if (el.tagName === "IMG" && MEDIA_POOL.images.length > 0 && !el.dataset.rawxHealed) {
+      el.dataset.rawxHealed = "1";
+      el.setAttribute("src", pickRandom(MEDIA_POOL.images, el.getAttribute("src")));
+    } else if (el.tagName === "VIDEO" && MEDIA_POOL.videos.length > 0 && !el.dataset.rawxVidHealed) {
+      el.dataset.rawxVidHealed = "1";
+      el.setAttribute("src", pickRandom(MEDIA_POOL.videos, el.getAttribute("src")));
+      el.play().catch(() => {});
     }
   }, true);
 
   const CHANNELS = [
-    { short: "SHADOW & TENSION", tag: "RAWx THEATER // CH-01", title: "SHADOW &amp; <em>TENSION</em>", sub: "1,778 live intimate specs · Ultrasonic edge bonding · MOQ 120 pcs · 72H prototype.", video: "/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(1).mp4", link: "/rawx-lingerie-main/" },
-    { short: "HIDE & 316L STEEL", tag: "RAWx THEATER // CH-02", title: "HIDE &amp; <em>316L STEEL</em>", sub: "Full-grain vegetable-tanned leather & surgical 316L hardware · Direct Dhaka atelier.", video: "/rawx-lingerie-main/assets/videos/generated_video%20(28).mp4", link: "/harness-main/" },
-    { short: "KINETIC MOTION LAB", tag: "RAWx THEATER // CH-03", title: "MOTION <em>ARCHIVE</em>", sub: "High-speed garment & cinema reels · ±1.2mm tolerance · 1,000m mill sprint in 3 days.", video: "/rawx-lingerie-main/assets/videos/rawx-intro.mp4", link: "/rawx-motion-lab/" },
-    { short: "GLOBAL B2B EXPORT", tag: "RAWx THEATER // CH-04", title: "DHAKA <em>DIRECT B2B</em>", sub: "2,400+ verified export SKUs · Zero middleman markup · 7–12 day sample dispatch.", video: "/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(4).mp4", link: "/hub-main/index-b2b.html" }
+    { short: "SHADOW & TENSION", tag: "RAWx THEATER // CH-01", title: "SHADOW &amp; <em>TENSION</em>", sub: "1,778 live intimate specs · Ultrasonic edge bonding · MOQ 120 pcs · 72H prototype.", link: "/rawx-lingerie-main/" },
+    { short: "HIDE & 316L STEEL", tag: "RAWx THEATER // CH-02", title: "HIDE &amp; <em>316L STEEL</em>", sub: "Full-grain vegetable-tanned leather & surgical 316L hardware · Direct Dhaka atelier.", link: "/harness-main/" },
+    { short: "KINETIC MOTION LAB", tag: "RAWx THEATER // CH-03", title: "MOTION <em>ARCHIVE</em>", sub: "High-speed garment & cinema reels · ±1.2mm tolerance · 1,000m mill sprint in 3 days.", link: "/rawx-motion-lab/" },
+    { short: "GLOBAL B2B EXPORT", tag: "RAWx THEATER // CH-04", title: "DHAKA <em>DIRECT B2B</em>", sub: "2,400+ verified export SKUs · Zero middleman markup · 7–12 day sample dispatch.", link: "/hub-main/index-b2b.html" }
   ];
+
+  function getChannelVideo(index) {
+    if (MEDIA_POOL.videos && MEDIA_POOL.videos.length > 0) {
+      return MEDIA_POOL.videos[index % MEDIA_POOL.videos.length];
+    }
+    return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
+  }
 
   function createTheaterBand(id, startIdx, compact) {
     let idx = startIdx % CHANNELS.length;
@@ -89,7 +108,8 @@
     section.setAttribute("tabindex", "0");
 
     const cur = CHANNELS[idx];
-    const peer = CHANNELS[(idx + 1) % CHANNELS.length];
+    const vidSrc = getChannelVideo(idx);
+    const peerVidSrc = getChannelVideo(idx + 1);
 
     const poolThumbs = [0, 1, 2, 3].map((k) => {
       const src = MEDIA_POOL.images[(idx * 7 + k * 13) % Math.max(1, MEDIA_POOL.images.length)] || "";
@@ -99,8 +119,8 @@
 
     section.innerHTML = `
       <div class="rawx-cine-video-wrap">
-        <video class="rawx-cine-video" autoplay muted loop playsinline preload="metadata" src="${cur.video}"></video>
-        <video class="rawx-cine-video-dual" autoplay muted loop playsinline preload="metadata" src="${peer.video}"></video>
+        <video class="rawx-cine-video" autoplay muted loop playsinline preload="metadata" src="${vidSrc}"></video>
+        <video class="rawx-cine-video-dual" autoplay muted loop playsinline preload="metadata" src="${peerVidSrc}"></video>
       </div>
       <div class="rawx-cine-spotlight" aria-hidden="true"></div>
       <div class="rawx-cine-lights" aria-hidden="true"></div>
@@ -125,6 +145,11 @@
 
       <div class="rawx-cine-center">
         <h2 class="rawx-cine-title" data-cine-title>${cur.title}</h2>
+        <div class="rawx-cine-hover-meta">
+          <span class="rawx-cine-spec-chip">MOQ 120 PCS</span>
+          <span class="rawx-cine-spec-chip">72H PROTOTYPE</span>
+          <span class="rawx-cine-spec-chip">1,000M / 3 DAYS</span>
+        </div>
         <p class="rawx-cine-sub" data-cine-sub>${cur.sub}</p>
       </div>
 
@@ -225,7 +250,7 @@
     function render(nextIdx, customVidSrc) {
       idx = (nextIdx + CHANNELS.length) % CHANNELS.length;
       const item = CHANNELS[idx];
-      const targetSrc = customVidSrc || item.video;
+      const targetSrc = customVidSrc || getChannelVideo(idx);
       if (vid && vid.getAttribute("src") !== targetSrc) {
         vid.classList.add("is-switching");
         setTimeout(() => {
@@ -236,8 +261,8 @@
         }, 160);
       }
       if (dualVid) {
-        const pItem = CHANNELS[(idx + 1) % CHANNELS.length];
-        dualVid.setAttribute("src", pItem.video);
+        const pSrc = getChannelVideo(idx + 1);
+        dualVid.setAttribute("src", pSrc);
         dualVid.play().catch(() => {});
       }
       if (tagEl) tagEl.textContent = item.tag;
@@ -252,11 +277,11 @@
     section.querySelector("[data-next]").addEventListener("click", () => render(idx + 1));
 
     section.querySelector("[data-shuffle-media]").addEventListener("click", () => {
-      const randVid = pickRandom(MEDIA_POOL.videos, CHANNELS[(idx + 1) % CHANNELS.length].video);
+      const randVid = pickRandom(MEDIA_POOL.videos, getChannelVideo(idx + 1));
       render(idx + 1, randVid);
       refreshPoolStrip();
-      healBrokenImages();
-      showToast("SHUFFLED ASSETS & HEALED BROKEN IMAGES");
+      healBrokenMedia();
+      showToast("SHUFFLED MEDIA POOL & HEALED BROKEN LINKS");
     });
 
     tabs.forEach((t, i) => t.addEventListener("click", () => render(i)));
@@ -340,7 +365,7 @@
       else body.appendChild(botBand);
     }
 
-    healBrokenImages();
+    healBrokenMedia();
     clearStuckLoaders();
   }
 
@@ -354,6 +379,6 @@
       mountAll();
       setTimeout(mountAll, 300);
       setTimeout(clearStuckLoaders, 2200);
-      setInterval(healBrokenImages, 3500);
+      setInterval(healBrokenMedia, 3500);
     });
 })();
