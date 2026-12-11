@@ -1,6 +1,6 @@
 ﻿(function () {
-  if (window.__RAWX_THEATER_ENGINE_V14__) return;
-  window.__RAWX_THEATER_ENGINE_V14__ = true;
+  if (window.__RAWX_THEATER_ENGINE_V15__) return;
+  window.__RAWX_THEATER_ENGINE_V15__ = true;
 
   let MEDIA_POOL = { images: [], videos: [] };
   let toastTimer = null;
@@ -60,6 +60,9 @@
     const vids = Array.from(document.querySelectorAll("video"));
     vids.forEach((v) => {
       if (v.closest(".rawx-cine-band")) return;
+      if (!v.getAttribute("poster") && MEDIA_POOL.images.length > 0) {
+        v.setAttribute("poster", pickRandom(MEDIA_POOL.images, ""));
+      }
       if (v.networkState === 3 && MEDIA_POOL.videos.length > 0 && !v.dataset.rawxVidHealed) {
         v.dataset.rawxVidHealed = "1";
         v.setAttribute("src", pickRandom(MEDIA_POOL.videos, v.getAttribute("src")));
@@ -98,6 +101,7 @@
   function createTheaterBand(id, startIdx, compact) {
     let idx = startIdx % CHANNELS.length;
     let autoRotate = true;
+    let autoPool = false;
     let currentRate = 1.0;
 
     const section = document.createElement("section");
@@ -110,6 +114,7 @@
     const cur = CHANNELS[idx];
     const vidSrc = getChannelVideo(idx);
     const peerVidSrc = getChannelVideo(idx + 1);
+    const posterSrc = pickRandom(MEDIA_POOL.images, "");
 
     const poolThumbs = [0, 1, 2, 3].map((k) => {
       const src = MEDIA_POOL.images[(idx * 7 + k * 13) % Math.max(1, MEDIA_POOL.images.length)] || "";
@@ -119,7 +124,7 @@
 
     section.innerHTML = `
       <div class="rawx-cine-video-wrap">
-        <video class="rawx-cine-video" autoplay muted loop playsinline preload="metadata" src="${vidSrc}"></video>
+        <video class="rawx-cine-video" autoplay muted loop playsinline preload="metadata" ${posterSrc ? `poster="${posterSrc}"` : ""} src="${vidSrc}"></video>
         <video class="rawx-cine-video-dual" autoplay muted loop playsinline preload="metadata" src="${peerVidSrc}"></video>
       </div>
       <div class="rawx-cine-spotlight" aria-hidden="true"></div>
@@ -139,6 +144,7 @@
           <button type="button" class="rawx-cine-hud-btn" data-clear>CLEAR</button>
           <button type="button" class="rawx-cine-hud-btn" data-split>SPLIT</button>
           <button type="button" class="rawx-cine-hud-btn" data-speed>1.0X</button>
+          <button type="button" class="rawx-cine-hud-btn" data-auto-pool>AUTO-POOL</button>
           <button type="button" class="rawx-cine-hud-btn" data-theater>THEATER ⛶</button>
         </div>
       </div>
@@ -254,6 +260,7 @@
       if (vid && vid.getAttribute("src") !== targetSrc) {
         vid.classList.add("is-switching");
         setTimeout(() => {
+          if (MEDIA_POOL.images.length > 0) vid.setAttribute("poster", pickRandom(MEDIA_POOL.images, ""));
           vid.setAttribute("src", targetSrc);
           vid.playbackRate = currentRate;
           vid.play().catch(() => {});
@@ -271,6 +278,7 @@
       if (ctaEl) ctaEl.setAttribute("href", item.link);
       tabs.forEach((t, i) => t.classList.toggle("is-active", i === idx));
       dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
+      if (autoPool) refreshPoolStrip();
     }
 
     section.querySelector("[data-prev]").addEventListener("click", () => render(idx - 1));
@@ -281,8 +289,17 @@
       render(idx + 1, randVid);
       refreshPoolStrip();
       healBrokenMedia();
-      showToast("SHUFFLED MEDIA POOL & HEALED BROKEN LINKS");
+      showToast("SHUFFLED ASSETS & HEALED BROKEN LINKS");
     });
+
+    const autoPoolBtn = section.querySelector("[data-auto-pool]");
+    if (autoPoolBtn) {
+      autoPoolBtn.addEventListener("click", () => {
+        autoPool = !autoPool;
+        autoPoolBtn.classList.toggle("is-on", autoPool);
+        showToast(autoPool ? "AUTO-POOL SHUFFLE ON" : "AUTO-POOL SHUFFLE OFF");
+      });
+    }
 
     tabs.forEach((t, i) => t.addEventListener("click", () => render(i)));
     dots.forEach((d, i) => d.addEventListener("click", () => render(i)));
