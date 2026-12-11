@@ -1,4 +1,4 @@
-﻿/* RAWx Cinema Video-Hub & Volumetric Lighting Engine v11 (Non-Destructive) */
+﻿/* RAWx Cinema Video-Hub & Volumetric Lighting Engine v12 (Non-Destructive) */
 .rawx-cine-band {
   --mx: 50%;
   --my: 40%;
@@ -64,6 +64,10 @@
   filter: contrast(1.14) saturate(1.1);
   transition: opacity 0.65s ease, transform 7s ease, filter 0.65s ease;
   transform: scale(1.03);
+}
+
+.rawx-cine-band[data-grade="vivid"] .rawx-cine-video {
+  filter: contrast(1.22) saturate(1.32) brightness(1.05);
 }
 
 .rawx-cine-video-dual {
@@ -318,13 +322,17 @@
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
 }
 
+/* Interactive Scrubber & Chapter Markers */
+.rawx-cine-timeline-wrap {
+  margin-bottom: 1rem;
+}
+
 .rawx-cine-scrubber {
   position: relative;
   width: 100%;
   height: 6px;
   background: rgba(255, 255, 255, 0.14);
   cursor: pointer;
-  margin-bottom: 1rem;
   overflow: hidden;
 }
 
@@ -337,6 +345,29 @@
   height: 100%;
   background: linear-gradient(90deg, #e11d48, #eab308);
   transition: width 0.12s linear;
+}
+
+.rawx-cine-chapters {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+}
+
+.rawx-cine-chap-btn {
+  cursor: pointer;
+  background: rgba(12, 12, 16, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #a1a1aa;
+  padding: 0.2rem 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.rawx-cine-chap-btn:hover {
+  border-color: #eab308;
+  color: #eab308;
 }
 
 .rawx-cine-deck {

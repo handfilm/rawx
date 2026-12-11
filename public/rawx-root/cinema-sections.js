@@ -1,6 +1,6 @@
 ﻿(function () {
-  if (window.__RAWX_CINEMA_HUB_V11__) return;
-  window.__RAWX_CINEMA_HUB_V11__ = true;
+  if (window.__RAWX_CINEMA_HUB_V12__) return;
+  window.__RAWX_CINEMA_HUB_V12__ = true;
 
   let audioCtx = null;
   let droneGain = null;
@@ -158,11 +158,20 @@
   const bandControllers = [];
   const pinKey = "rawx_pinned_reel_" + window.location.pathname;
 
+  function getInitialReelIndex(total, fallback) {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qReel = parseInt(params.get("reel") || "", 10);
+      if (Number.isInteger(qReel) && qReel >= 1 && qReel <= total) return qReel - 1;
+    } catch (e) {}
+    const savedPin = parseInt(localStorage.getItem(pinKey) || "", 10);
+    if (Number.isInteger(savedPin) && savedPin >= 0 && savedPin < total) return savedPin;
+    return fallback % total;
+  }
+
   function createCinemaBand(id, startIndex, compact) {
     const REELS = detectChannel();
-    const savedPin = parseInt(localStorage.getItem(pinKey) || "", 10);
-    let pinnedIdx = Number.isInteger(savedPin) && savedPin >= 0 && savedPin < REELS.length ? savedPin : -1;
-    let idx = pinnedIdx >= 0 ? pinnedIdx : (startIndex % REELS.length);
+    let idx = getInitialReelIndex(REELS.length, startIndex);
     const nextPeer = REELS[(idx + 1) % REELS.length];
     let autoRotate = true;
     let currentRate = 1.0;
@@ -173,6 +182,7 @@
     section.id = id;
     section.className = "rawx-cine-band" + (compact ? " rawx-cine-band--compact" : "");
     section.setAttribute("data-light", "crimson");
+    section.setAttribute("data-grade", "noir");
     section.setAttribute("tabindex", "0");
     section.setAttribute("aria-label", "RAWx Cinema Video Hub Section");
 
@@ -194,10 +204,11 @@
           <span class="rawx-cine-timecode" data-cine-idx-label>[0${idx + 1}/0${REELS.length}]</span>
           <span class="rawx-cine-timecode" data-cine-time>00:00</span>
         </span>
-        <div class="rawx-cine-hud" role="group" aria-label="Lighting, Lux, Speed, Audio and Theater Controls">
+        <div class="rawx-cine-hud" role="group" aria-label="Lighting, Grade, Speed, Audio and Theater Controls">
           <button type="button" class="rawx-cine-hud-btn is-on" data-light-mode="crimson">CRIMSON</button>
           <button type="button" class="rawx-cine-hud-btn" data-light-mode="gold">GOLD</button>
           <button type="button" class="rawx-cine-hud-btn" data-light-mode="cyber">CYBER</button>
+          <button type="button" class="rawx-cine-hud-btn" data-grade-toggle>GRADE: NOIR</button>
           <button type="button" class="rawx-cine-hud-btn" data-lux-cycle>LUX 100%</button>
           <button type="button" class="rawx-cine-hud-btn" data-clear-toggle>CLEAR</button>
           <button type="button" class="rawx-cine-hud-btn" data-split-toggle>SPLIT ◫</button>
@@ -215,8 +226,15 @@
       </div>
 
       <div>
-        <div class="rawx-cine-scrubber" title="Click or drag to scrub video timeline" data-cine-scrubber>
-          <div class="rawx-cine-scrubber-fill" data-cine-scrub-fill></div>
+        <div class="rawx-cine-timeline-wrap">
+          <div class="rawx-cine-scrubber" title="Click or drag to scrub video timeline" data-cine-scrubber>
+            <div class="rawx-cine-scrubber-fill" data-cine-scrub-fill></div>
+          </div>
+          <div class="rawx-cine-chapters">
+            <button type="button" class="rawx-cine-chap-btn" data-seek-ratio="0.02">MARK 01 // INTRO</button>
+            <button type="button" class="rawx-cine-chap-btn" data-seek-ratio="0.42">MARK 02 // MOTION CUT</button>
+            <button type="button" class="rawx-cine-chap-btn" data-seek-ratio="0.78">MARK 03 // SPEC CLOSER</button>
+          </div>
         </div>
 
         <div class="rawx-cine-deck">
@@ -237,8 +255,9 @@
             <button type="button" class="rawx-cine-btn" data-cine-next>NEXT →</button>
             <button type="button" class="rawx-cine-btn" data-cine-shuffle>SHUFFLE ↻</button>
             <button type="button" class="rawx-cine-btn" data-cine-ab>LOOP A-B</button>
-            <button type="button" class="rawx-cine-btn ${pinnedIdx === idx ? "is-on" : ""}" data-cine-pin>${pinnedIdx === idx ? "PINNED ★" : "PIN REEL ☆"}</button>
+            <button type="button" class="rawx-cine-btn" data-cine-pin>PIN REEL ☆</button>
             <button type="button" class="rawx-cine-btn" data-cine-snap>SNAP PNG</button>
+            <button type="button" class="rawx-cine-btn" data-cine-share>SHARE URL</button>
             <button type="button" class="rawx-cine-btn" data-cine-sync>SYNC ALL</button>
             <button type="button" class="rawx-cine-btn" data-cine-spec>SPEC SHEET</button>
             <a href="${REELS[idx].link}" class="rawx-cine-btn rawx-cine-btn--accent" data-cine-cta>${REELS[idx].cta}</a>
@@ -283,6 +302,16 @@
         }
       });
     }
+
+    section.querySelectorAll("[data-seek-ratio]").forEach((chap) => {
+      chap.addEventListener("click", () => {
+        const ratio = parseFloat(chap.getAttribute("data-seek-ratio") || "0");
+        if (videoEl && videoEl.duration) {
+          videoEl.currentTime = ratio * videoEl.duration;
+          showToast(`JAMPED TO ${chap.textContent.trim()}`);
+        }
+      });
+    });
 
     if (abBtn && videoEl) {
       abBtn.addEventListener("click", () => {
@@ -425,6 +454,31 @@
       });
     }
 
+    // Shareable Reel Deep-Link
+    const shareBtn = section.querySelector("[data-cine-share]");
+    if (shareBtn) {
+      shareBtn.addEventListener("click", () => {
+        const u = new URL(window.location.href);
+        u.searchParams.set("reel", String(idx + 1));
+        if (navigator.clipboard) navigator.clipboard.writeText(u.toString()).catch(() => {});
+        shareBtn.textContent = "URL COPIED ✓";
+        showToast(`SHARED REEL LINK: ?reel=${idx + 1}`);
+        setTimeout(() => { shareBtn.textContent = "SHARE URL"; }, 1800);
+      });
+    }
+
+    // Color Grade Toggle (NOIR / VIVID)
+    const gradeBtn = section.querySelector("[data-grade-toggle]");
+    if (gradeBtn) {
+      gradeBtn.addEventListener("click", () => {
+        const nextGrade = section.getAttribute("data-grade") === "vivid" ? "noir" : "vivid";
+        section.setAttribute("data-grade", nextGrade);
+        gradeBtn.classList.toggle("is-on", nextGrade === "vivid");
+        gradeBtn.textContent = `GRADE: ${nextGrade.toUpperCase()}`;
+        showToast(`COLOR GRADE: ${nextGrade.toUpperCase()}`);
+      });
+    }
+
     const splitBtn = section.querySelector("[data-split-toggle]");
     if (splitBtn) {
       splitBtn.addEventListener("click", () => {
@@ -533,7 +587,6 @@
       synthBtn.addEventListener("click", () => toggleAmbientSynth());
     }
 
-    // Floating Picture-in-Picture Toggle
     const pipBtn = section.querySelector("[data-pip-toggle]");
     if (pipBtn && videoEl) {
       pipBtn.addEventListener("click", async () => {
