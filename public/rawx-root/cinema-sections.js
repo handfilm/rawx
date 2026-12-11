@@ -1,6 +1,6 @@
 ﻿(function () {
-  if (window.__RAWX_CINEMA_HUB_V2__) return;
-  window.__RAWX_CINEMA_HUB_V2__ = true;
+  if (window.__RAWX_CINEMA_HUB_V3__) return;
+  window.__RAWX_CINEMA_HUB_V3__ = true;
 
   const CHANNEL_LIBRARY = {
     lingerie: [
@@ -15,6 +15,30 @@
       { short: "03 // ATELIER RUNWAY CUT", tag: "HARNESS CHANNEL 03 // HANDFILM REEL", title: "STEEL & SILHOUETTE // <em>Live Lookbook</em>", sub: "Directed visual campaign pairing structural leather harnesses with heavyweight knitwear.", video: "/rawx-lingerie-main/assets/videos/nayanthara%20(1).mp4", link: "/rawx-motion-lab/", cta: "WATCH FULL REEL →" },
       { short: "04 // OEM HARDWARE DESK", tag: "HARNESS CHANNEL 04 // CUSTOM TOOLING", title: "CUSTOM ENGRAVING // <em>MOQ 120 Pcs</em>", sub: "Bespoke logo stamping, custom buckle molds, and 72H prototype dispatch.", video: "/rawx-lingerie-main/assets/videos/rawx-intro.mp4", link: "/b2b-desk-main/", cta: "OPEN OEM DESK →" }
     ],
+    jacket: [
+      { short: "01 // STEALTH BOMBER SHELL", tag: "OUTERWEAR CHANNEL 01 // ARCHITECTURAL SHELL", title: "STEALTH MATTE // <em>Full-Grain & Technical</em>", sub: "Precision-cut bomber and stormproof shell geometry engineered at 99.2% Gerber laser accuracy.", video: "/rawx-lingerie-main/assets/videos/ileana%20(1).mp4", link: "/jacket-main/catalog.html", cta: "BROWSE JACKET CATALOG →" },
+      { short: "02 // SELVEDGE & HEAVYWEIGHT", tag: "OUTERWEAR CHANNEL 02 // CHORE & DENIM", title: "14.5 OZ RAW DENIM // <em>Shuttle-Loom</em>", sub: "Heavy structural outerwear built to outlast seasonal cycles with zero seam deviation.", video: "/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(3).mp4", link: "/hub-main/index-denim.html", cta: "INSPECT DENIM ARCHIVE →" },
+      { short: "03 // CUSTOM MASTER PATTERN", tag: "OUTERWEAR CHANNEL 03 // BESPOKE GRADING", title: "BESPOKE FIT // <em>72H Master Block</em>", sub: "Custom measurement grading, YKK anti-brass hardware, and 7–12 day sample turnaround.", video: "/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(6).mp4", link: "/jacket-main/custom-orders.html", cta: "START CUSTOM ORDER →" },
+      { short: "04 // HANDFILM LOOKBOOK", tag: "OUTERWEAR CHANNEL 04 // MOTION CAMPAIGN", title: "RUNWAY TELEMETRY // <em>4K Motion Lab</em>", sub: "Editorial campaign films directed by HANDFILM on Storyboard.handsandhead.com.", video: "/rawx-lingerie-main/assets/videos/rawx-intro.mp4", link: "/rawx-motion-lab/", cta: "ENTER MOTION LAB →" }
+    ],
+    leather: [
+      { short: "01 // FULL-GRAIN VEG-TAN", tag: "TANNERY CHANNEL 01 // SAVAR CRUST & HIDE", title: "FULL-GRAIN HIDE // <em>Zero PU Synthetics</em>", sub: "2.0mm vegetable-tanned bovine leather hand-skived and stitched at 6 SPI with waxed thread.", video: "/rawx-lingerie-main/assets/videos/kareena-k%20(1).mp4", link: "/rawx-leather-main/shop.html", cta: "EXPLORE LEATHER STUDIO →" },
+      { short: "02 // ARUTEMIKA EXPORT", tag: "TANNERY CHANNEL 02 // JAPAN & EU ATELIER", title: "ARUTEMIKA // <em>Independent Export</em>", sub: "Origami bovine calfskin totes and Goodyear welted footwear crafted for Tokyo & European houses.", video: "/rawx-lingerie-main/assets/videos/generated_video%20(28).mp4", link: "/arutemika-eu-main/", cta: "OPEN ARUTEMIKA PORTAL →" },
+      { short: "03 // 316L STEEL CUFFS", tag: "TANNERY CHANNEL 03 // HIDE & STEEL", title: "BRAIDED CUFFS // <em>316L Magnetic Clasp</em>", sub: "15 architectural leather bracelet styles engineered from upcycled full-grain offcuts.", video: "/rawx-lingerie-main/assets/videos/parineeti-c%20(1).mp4", link: "/bracelets-main/", cta: "VIEW 15 CUFF STYLES →" },
+      { short: "04 // B2B HIDE REGISTRY", tag: "TANNERY CHANNEL 04 // WHOLESALE OEM", title: "OEM LEATHER // <em>MOQ 120 Pcs</em>", sub: "Private-label bags, belts, wallets, and footwear with 72H prototype sampling.", video: "/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(5).mp4", link: "/leather-main/products.html", cta: "INSPECT SPEC SHEET →" }
+    ],
+    rmg: [
+      { short: "01 // 1,000M IN 3 DAYS", tag: "RMG FLOOR 01 // RAPID MILL VELOCITY", title: "1,000 METERS // <em>Produced in 3 Days</em>", sub: "Vertical Dhaka knit and woven mill capacity ready to deliver 1,000m of custom fabric in 72 hours.", video: "/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(8).mp4", link: "/hub-main/handsandhead-rmg.html", cta: "ENTER RMG FLOOR →" },
+      { short: "02 // 450 GSM HEAVY JERSEY", tag: "RMG FLOOR 02 // ZERO-TORQUE KNIT", title: "450 GSM COTTON // <em>Architectural Box-Tee</em>", sub: "Combed ring-spun heavyweight blanks calibrated for zero shrinkage and crisp screen-print finish.", video: "/rawx-lingerie-main/assets/videos/nayanthara%20(1).mp4", link: "/tee-main/", cta: "INSPECT 450 GSM TEE →" },
+      { short: "03 // 300+ VERIFIED FACTORIES", tag: "RMG FLOOR 03 // EXPORT NETWORK", title: "DHAKA EXPORT // <em>25+ Years Mastery</em>", sub: "Direct compliance-verified Bangladeshi garment manufacturing connected to global buyers.", video: "/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(4).mp4", link: "/b2b-main/", cta: "OPEN B2B PORTAL →" },
+      { short: "04 // NEXOS SLA TELEMETRY", tag: "RMG FLOOR 04 // AUTONOMOUS COCKPIT", title: "ZERO DEVIATION // <em>Live Floor Tracking</em>", sub: "Real-time PO, tech-pack, and SLA tracking powered by HANDS & HEAD systems architecture.", video: "/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(10).mp4", link: "/NexOS-main/", cta: "LAUNCH NEXOS OS →" }
+    ],
+    systems: [
+      { short: "01 // NEXOS COMMAND OS", tag: "SYSTEMS CHANNEL 01 // AUTONOMOUS COCKPIT", title: "NEXOS COCKPIT // <em>Zero-Server Edge</em>", sub: "Unified B2B/D2C commerce, factory SLA tracking, and automated RFQ engine built by HANDS & HEAD.", video: "/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(10).mp4", link: "/NexOS-main/", cta: "ENTER NEXOS COCKPIT →" },
+      { short: "02 // HANDFILM CINEMA LAB", tag: "SYSTEMS CHANNEL 02 // AI CINEMA ENGINE", title: "HANDFILM × STORYBOARD // <em>Synthetic Runway</em>", sub: "AI-directed commercial lookbooks, gapcut NLE workflows, and 4K visual production pipelines.", video: "/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(11).mp4", link: "/rawx-motion-lab/", cta: "OPEN MOTION LAB →" },
+      { short: "03 // B2B EXPORT ENGINE", tag: "SYSTEMS CHANNEL 03 // 2,400+ SKUS", title: "FEDERATED TRADE // <em>Direct Factory API</em>", sub: "Instant tech-pack generation, FOB calculation, and rapid sample commissioning.", video: "/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(12).mp4", link: "/b2b-main/", cta: "LAUNCH B2B ENGINE →" },
+      { short: "04 // THE ARCHITECT DOSSIER", tag: "SYSTEMS CHANNEL 04 // RAKIB HIMON", title: "RAKIB HIMON // <em>Systems & Apparel</em>", sub: "25+ years of manufacturing mastery merged with autonomous cloud software architecture.", video: "/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(13).mp4", link: "/me-main/", cta: "READ MONOGRAPH →" }
+    ],
     default: [
       { short: "01 // HANDFILM CINEMA", tag: "REEL 01 // HANDFILM ATELIER MOTION", title: "KINETIC SILHOUETTES // <em>Zero-Deviation</em>", sub: "Direct-from-floor garment motion telemetry calibrated at ±1.2mm tolerance. MOQ 120 pcs · 72H prototype dispatch.", video: "/rawx-lingerie-main/assets/videos/rawx-intro.mp4", link: "/rawx-motion-lab/", cta: "OPEN MOTION LAB →" },
       { short: "02 // 1,778 INTIMATES", tag: "REEL 02 // ULTRASONIC INTIMATES", title: "SHADOW & TENSION // <em>1,778 Live Specs</em>", sub: "280 GSM micro-modal interlock and seamless ultrasonic edge bonding engineered inside HANDS & HEAD Dhaka.", video: "/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(1).mp4", link: "/rawx-lingerie-main/", cta: "EXPLORE LINGERIE WING →" },
@@ -26,7 +50,11 @@
   function detectChannel() {
     const p = (window.location.pathname + " " + window.location.hostname).toLowerCase();
     if (p.includes("lingerie") || p.includes("apparel")) return CHANNEL_LIBRARY.lingerie;
-    if (p.includes("harness") || p.includes("bracelet") || p.includes("leather")) return CHANNEL_LIBRARY.harness;
+    if (p.includes("harness")) return CHANNEL_LIBRARY.harness;
+    if (p.includes("jacket") || p.includes("hat") || p.includes("clothes")) return CHANNEL_LIBRARY.jacket;
+    if (p.includes("leather") || p.includes("bracelet") || p.includes("footwear") || p.includes("arutemika")) return CHANNEL_LIBRARY.leather;
+    if (p.includes("rmg") || p.includes("tee")) return CHANNEL_LIBRARY.rmg;
+    if (p.includes("nexos") || p.includes("motion") || p.includes("b2b") || p.includes("home") || p.includes("admin")) return CHANNEL_LIBRARY.systems;
     return CHANNEL_LIBRARY.default;
   }
 
@@ -49,10 +77,12 @@
 
       <div class="rawx-cine-top">
         <span class="rawx-cine-pill"><span class="rawx-cine-dot"></span><span data-cine-tag>${REELS[idx].tag}</span></span>
-        <div class="rawx-cine-hud" role="group" aria-label="Lighting and Opacity Controls">
-          <button type="button" class="rawx-cine-hud-btn is-on" data-light-mode="crimson">CRIMSON LIGHT</button>
-          <button type="button" class="rawx-cine-hud-btn" data-light-mode="gold">SOLAR GOLD</button>
-          <button type="button" class="rawx-cine-hud-btn" data-clear-toggle>CINEMA CLEAR</button>
+        <div class="rawx-cine-hud" role="group" aria-label="Lighting, Opacity and Theater Controls">
+          <button type="button" class="rawx-cine-hud-btn is-on" data-light-mode="crimson">CRIMSON</button>
+          <button type="button" class="rawx-cine-hud-btn" data-light-mode="gold">GOLD</button>
+          <button type="button" class="rawx-cine-hud-btn" data-light-mode="cyber">CYBER</button>
+          <button type="button" class="rawx-cine-hud-btn" data-clear-toggle>CLEAR</button>
+          <button type="button" class="rawx-cine-hud-btn" data-theater-toggle>THEATER ⛶</button>
         </div>
       </div>
 
@@ -96,8 +126,12 @@
       idx = (newIdx + REELS.length) % REELS.length;
       const item = REELS[idx];
       if (videoEl && videoEl.getAttribute("src") !== item.video) {
-        videoEl.setAttribute("src", item.video);
-        videoEl.play().catch(() => {});
+        videoEl.classList.add("is-switching");
+        setTimeout(() => {
+          videoEl.setAttribute("src", item.video);
+          videoEl.play().catch(() => {});
+          videoEl.classList.remove("is-switching");
+        }, 180);
       }
       if (tagEl) tagEl.textContent = item.tag;
       if (titleEl) titleEl.innerHTML = item.title;
@@ -115,7 +149,7 @@
     dots.forEach((d, i) => d.addEventListener("click", () => render(i)));
     tabs.forEach((t, i) => t.addEventListener("click", () => render(i)));
 
-    // Lighting & Opacity HUD toggles
+    // Lighting Modes
     const lightBtns = section.querySelectorAll("[data-light-mode]");
     lightBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -128,6 +162,7 @@
       });
     });
 
+    // Clear Opacity Toggle
     const clearBtn = section.querySelector("[data-clear-toggle]");
     if (clearBtn) {
       clearBtn.addEventListener("click", () => {
@@ -135,6 +170,26 @@
         clearBtn.classList.toggle("is-on", isClear);
       });
     }
+
+    // Fullscreen Theater Toggle
+    const theaterBtn = section.querySelector("[data-theater-toggle]");
+    if (theaterBtn) {
+      theaterBtn.addEventListener("click", () => {
+        const isTheater = section.classList.toggle("is-theater");
+        theaterBtn.classList.toggle("is-on", isTheater);
+        theaterBtn.textContent = isTheater ? "EXIT THEATER ✕" : "THEATER ⛶";
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && section.classList.contains("is-theater")) {
+        section.classList.remove("is-theater");
+        if (theaterBtn) {
+          theaterBtn.classList.remove("is-on");
+          theaterBtn.textContent = "THEATER ⛶";
+        }
+      }
+    });
 
     setInterval(() => {
       if (!document.hidden) render(idx + 1);
