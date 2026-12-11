@@ -1,4 +1,4 @@
-﻿/* RAWx Cinema Video-Hub & Volumetric Lighting Engine v7 (Non-Destructive) */
+﻿/* RAWx Cinema Video-Hub & Volumetric Lighting Engine v8 (Non-Destructive) */
 .rawx-cine-band {
   --mx: 50%;
   --my: 40%;
@@ -45,6 +45,13 @@
   z-index: -4;
   overflow: hidden;
   background: #050507;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.rawx-cine-band.is-split .rawx-cine-video-wrap {
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
 }
 
 .rawx-cine-video {
@@ -56,6 +63,25 @@
   filter: contrast(1.14) saturate(1.1);
   transition: opacity 0.65s ease, transform 7s ease, filter 0.65s ease;
   transform: scale(1.03);
+}
+
+.rawx-cine-video-dual {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  opacity: 0.32;
+  border-left: 1px solid rgba(234, 179, 8, 0.45);
+}
+
+.rawx-cine-band.is-split .rawx-cine-video-dual {
+  display: block;
+}
+
+.rawx-cine-band.is-split:hover .rawx-cine-video-dual,
+.rawx-cine-band.is-split.is-clear-mode .rawx-cine-video-dual {
+  opacity: 0.85;
 }
 
 .rawx-cine-video.is-switching {
@@ -263,7 +289,6 @@
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
 }
 
-/* Interactive Scrubber Timeline */
 .rawx-cine-scrubber {
   position: relative;
   width: 100%;

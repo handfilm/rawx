@@ -1,6 +1,6 @@
 ﻿(function () {
-  if (window.__RAWX_CINEMA_HUB_V7__) return;
-  window.__RAWX_CINEMA_HUB_V7__ = true;
+  if (window.__RAWX_CINEMA_HUB_V8__) return;
+  window.__RAWX_CINEMA_HUB_V8__ = true;
 
   let audioCtx = null;
   let droneGain = null;
@@ -147,6 +147,7 @@
     const savedPin = parseInt(localStorage.getItem(pinKey) || "", 10);
     let pinnedIdx = Number.isInteger(savedPin) && savedPin >= 0 && savedPin < REELS.length ? savedPin : -1;
     let idx = pinnedIdx >= 0 ? pinnedIdx : (startIndex % REELS.length);
+    const nextPeer = REELS[(idx + 1) % REELS.length];
     let autoRotate = true;
     let currentRate = 1.0;
 
@@ -159,7 +160,8 @@
 
     section.innerHTML = `
       <div class="rawx-cine-video-wrap">
-        <video class="rawx-cine-video" autoplay muted loop playsinline preload="metadata" src="${REELS[idx].video}"></video>
+        <video class="rawx-cine-video" autoplay muted loop playsinline preload="metadata" crossorigin="anonymous" src="${REELS[idx].video}"></video>
+        <video class="rawx-cine-video-dual" autoplay muted loop playsinline preload="metadata" src="${nextPeer.video}"></video>
       </div>
       <div class="rawx-cine-spotlight" aria-hidden="true"></div>
       <div class="rawx-cine-lights" aria-hidden="true"></div>
@@ -170,13 +172,15 @@
         <span class="rawx-cine-pill">
           <span class="rawx-cine-dot"></span>
           <span data-cine-tag>${REELS[idx].tag}</span>
+          <span class="rawx-cine-timecode" data-cine-idx-label>[0${idx + 1}/0${REELS.length}]</span>
           <span class="rawx-cine-timecode" data-cine-time>00:00</span>
         </span>
-        <div class="rawx-cine-hud" role="group" aria-label="Lighting, Speed, Audio and Theater Controls">
+        <div class="rawx-cine-hud" role="group" aria-label="Lighting, Split, Speed, Audio and Theater Controls">
           <button type="button" class="rawx-cine-hud-btn is-on" data-light-mode="crimson">CRIMSON</button>
           <button type="button" class="rawx-cine-hud-btn" data-light-mode="gold">GOLD</button>
           <button type="button" class="rawx-cine-hud-btn" data-light-mode="cyber">CYBER</button>
           <button type="button" class="rawx-cine-hud-btn" data-clear-toggle>CLEAR</button>
+          <button type="button" class="rawx-cine-hud-btn" data-split-toggle>SPLIT ◫</button>
           <button type="button" class="rawx-cine-hud-btn" data-speed-cycle>1.0X</button>
           <button type="button" class="rawx-cine-hud-btn is-on" data-auto-toggle>AUTO</button>
           <button type="button" class="rawx-cine-hud-btn" data-synth-toggle>SYNTH AUDIO</button>
@@ -212,6 +216,7 @@
             <button type="button" class="rawx-cine-btn" data-cine-next>NEXT →</button>
             <button type="button" class="rawx-cine-btn" data-cine-shuffle>SHUFFLE ↻</button>
             <button type="button" class="rawx-cine-btn ${pinnedIdx === idx ? "is-on" : ""}" data-cine-pin>${pinnedIdx === idx ? "PINNED ★" : "PIN REEL ☆"}</button>
+            <button type="button" class="rawx-cine-btn" data-cine-snap>SNAP PNG</button>
             <button type="button" class="rawx-cine-btn" data-cine-sync>SYNC ALL</button>
             <button type="button" class="rawx-cine-btn" data-cine-spec>SPEC SHEET</button>
             <a href="${REELS[idx].link}" class="rawx-cine-btn rawx-cine-btn--accent" data-cine-cta>${REELS[idx].cta}</a>
@@ -224,7 +229,9 @@
     `;
 
     const videoEl = section.querySelector(".rawx-cine-video");
+    const dualVideoEl = section.querySelector(".rawx-cine-video-dual");
     const timeEl = section.querySelector("[data-cine-time]");
+    const idxLabelEl = section.querySelector("[data-cine-idx-label]");
     const scrubBar = section.querySelector("[data-cine-scrubber]");
     const scrubFill = section.querySelector("[data-cine-scrub-fill]");
     const tagEl = section.querySelector("[data-cine-tag]");
@@ -263,6 +270,7 @@
 
     function applyRate() {
       if (videoEl) videoEl.playbackRate = currentRate;
+      if (dualVideoEl) dualVideoEl.playbackRate = currentRate;
     }
 
     section.addEventListener("mousemove", (e) => {
@@ -285,6 +293,7 @@
     function render(newIdx) {
       idx = (newIdx + REELS.length) % REELS.length;
       const item = REELS[idx];
+      const peer = REELS[(idx + 1) % REELS.length];
       if (videoEl && videoEl.getAttribute("src") !== item.video) {
         videoEl.classList.add("is-switching");
         setTimeout(() => {
@@ -295,6 +304,11 @@
       } else {
         applyRate();
       }
+      if (dualVideoEl && dualVideoEl.getAttribute("src") !== peer.video) {
+        dualVideoEl.setAttribute("src", peer.video);
+        dualVideoEl.play().catch(() => {});
+      }
+      if (idxLabelEl) idxLabelEl.textContent = `[0${idx + 1}/0${REELS.length}]`;
       if (tagEl) tagEl.textContent = item.tag;
       if (titleEl) titleEl.innerHTML = item.title;
       if (subEl) subEl.textContent = item.sub;
@@ -329,6 +343,39 @@
           localStorage.setItem(pinKey, String(idx));
         }
         bandControllers.forEach((c) => c.render(c.getIndex()));
+      });
+    }
+
+    // 1-Click Frame Snapshot PNG
+    const snapBtn = section.querySelector("[data-cine-snap]");
+    if (snapBtn && videoEl) {
+      snapBtn.addEventListener("click", () => {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = videoEl.videoWidth || 1280;
+          canvas.height = videoEl.videoHeight || 720;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+          const a = document.createElement("a");
+          a.download = `rawx-ch0${idx + 1}-frame.png`;
+          a.href = canvas.toDataURL("image/png");
+          a.click();
+          snapBtn.textContent = "SAVED ✓";
+          setTimeout(() => { snapBtn.textContent = "SNAP PNG"; }, 1600);
+        } catch (err) {
+          snapBtn.textContent = "LOCKED";
+          setTimeout(() => { snapBtn.textContent = "SNAP PNG"; }, 1600);
+        }
+      });
+    }
+
+    // Split Comparison Toggle
+    const splitBtn = section.querySelector("[data-split-toggle]");
+    if (splitBtn) {
+      splitBtn.addEventListener("click", () => {
+        const isSplit = section.classList.toggle("is-split");
+        splitBtn.classList.toggle("is-on", isSplit);
+        if (isSplit && dualVideoEl) dualVideoEl.play().catch(() => {});
       });
     }
 
