@@ -1,0 +1,23 @@
+﻿/* Force Blinking Top Button Above Any Overlay or Layout Shift */
+.rawx-story-top-blink-wrap {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 2147483646 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#rawx-story-blink-trigger,
+#rawx-story2-blink-trigger {
+  position: relative !important;
+  z-index: 2147483647 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.55rem !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
