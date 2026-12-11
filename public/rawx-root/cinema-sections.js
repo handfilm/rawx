@@ -1,9 +1,25 @@
 ﻿(function () {
-  if (window.__RAWX_THEATER_ENGINE__) return;
-  window.__RAWX_THEATER_ENGINE__ = true;
+  if (window.__RAWX_THEATER_ENGINE_V13__) return;
+  window.__RAWX_THEATER_ENGINE_V13__ = true;
 
   let MEDIA_POOL = { images: [], videos: [] };
   let toastTimer = null;
+
+  // Dismiss stuck preloader/fallback boxes after 2.2s so live apps & theater bands show immediately
+  function clearStuckLoaders() {
+    const candidates = Array.from(document.querySelectorAll("div, section, aside"));
+    candidates.forEach((el) => {
+      if (el.closest(".rawx-cine-band")) return;
+      const txt = (el.innerText || "").trim();
+      if (
+        txt.includes("IF THIS TAKES MORE THAN A FEW SECONDS") ||
+        txt.includes("TAP TO RELOAD") ||
+        (txt.includes("ONE CORE. MANY WORLDS") && el.offsetHeight > 120)
+      ) {
+        el.style.display = "none";
+      }
+    });
+  }
 
   function showToast(msg) {
     let t = document.getElementById("rawx-cine-toast");
@@ -23,23 +39,17 @@
     return arr[Math.floor(Math.random() * arr.length)];
   }
 
-  // Heal broken/missing <img> elements across the entire page using our manifest pool
   function healBrokenImages() {
     const imgs = Array.from(document.querySelectorAll("img"));
     imgs.forEach((img) => {
       if (img.closest(".rawx-cine-band")) return;
-      const isBroken =
-        !img.getAttribute("src") ||
-        (img.complete && img.naturalWidth === 0);
-
+      const isBroken = !img.getAttribute("src") || (img.complete && img.naturalWidth === 0);
       if (isBroken && MEDIA_POOL.images.length > 0) {
         const replacement = pickRandom(MEDIA_POOL.images, "");
         if (replacement && img.getAttribute("src") !== replacement) {
           img.setAttribute("src", replacement);
         }
       }
-
-      // Attach hover detail attribute if card/parent has data or alt
       const host = img.closest("article, .card, .product-card, figure, div") || img.parentElement;
       if (host && !host.dataset.rawxHoverBound) {
         host.dataset.rawxHoverBound = "1";
@@ -49,7 +59,6 @@
     });
   }
 
-  // Bind error listener on all images for instant healing
   document.addEventListener("error", (e) => {
     const el = e.target;
     if (el && el.tagName === "IMG" && !el.closest(".rawx-cine-band") && MEDIA_POOL.images.length > 0) {
@@ -81,6 +90,12 @@
 
     const cur = CHANNELS[idx];
     const peer = CHANNELS[(idx + 1) % CHANNELS.length];
+
+    const poolThumbs = [0, 1, 2, 3].map((k) => {
+      const src = MEDIA_POOL.images[(idx * 7 + k * 13) % Math.max(1, MEDIA_POOL.images.length)] || "";
+      const name = decodeURIComponent(src.split("/").pop() || `SPEC-${k + 1}`);
+      return `<div class="rawx-cine-pool-card" data-pool-img="${src}"><img src="${src}" alt="${name}"><span class="rawx-cine-pool-cap">${name}</span></div>`;
+    }).join("");
 
     section.innerHTML = `
       <div class="rawx-cine-video-wrap">
@@ -114,6 +129,8 @@
       </div>
 
       <div class="rawx-cine-reveal-zone">
+        ${MEDIA_POOL.images.length > 0 ? `<div class="rawx-cine-pool-strip" data-pool-strip>${poolThumbs}</div>` : ""}
+
         <div class="rawx-cine-scrubber" data-scrubber>
           <div class="rawx-cine-scrubber-fill" data-scrub-fill></div>
         </div>
@@ -184,6 +201,27 @@
       });
     }
 
+    function refreshPoolStrip() {
+      const strip = section.querySelector("[data-pool-strip]");
+      if (!strip || MEDIA_POOL.images.length === 0) return;
+      strip.innerHTML = [0, 1, 2, 3].map(() => {
+        const src = pickRandom(MEDIA_POOL.images, "");
+        const name = decodeURIComponent(src.split("/").pop() || "SPECIMEN");
+        return `<div class="rawx-cine-pool-card" data-pool-img="${src}"><img src="${src}" alt="${name}"><span class="rawx-cine-pool-cap">${name}</span></div>`;
+      }).join("");
+      strip.querySelectorAll("[data-pool-img]").forEach((card) => {
+        card.addEventListener("click", () => {
+          showToast("SELECTED ASSET: " + card.querySelector(".rawx-cine-pool-cap").textContent);
+        });
+      });
+    }
+
+    section.querySelectorAll("[data-pool-img]").forEach((card) => {
+      card.addEventListener("click", () => {
+        showToast("SELECTED ASSET: " + card.querySelector(".rawx-cine-pool-cap").textContent);
+      });
+    });
+
     function render(nextIdx, customVidSrc) {
       idx = (nextIdx + CHANNELS.length) % CHANNELS.length;
       const item = CHANNELS[idx];
@@ -216,8 +254,9 @@
     section.querySelector("[data-shuffle-media]").addEventListener("click", () => {
       const randVid = pickRandom(MEDIA_POOL.videos, CHANNELS[(idx + 1) % CHANNELS.length].video);
       render(idx + 1, randVid);
+      refreshPoolStrip();
       healBrokenImages();
-      showToast("SHUFFLED MEDIA POOL & HEALED BROKEN IMAGES");
+      showToast("SHUFFLED ASSETS & HEALED BROKEN IMAGES");
     });
 
     tabs.forEach((t, i) => t.addEventListener("click", () => render(i)));
@@ -302,9 +341,9 @@
     }
 
     healBrokenImages();
+    clearStuckLoaders();
   }
 
-  // Load media manifest first, then mount theater bands & heal broken images
   fetch("/rawx-root/media-manifest.json?v=" + Date.now())
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
@@ -312,11 +351,9 @@
     })
     .catch(() => {})
     .finally(() => {
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => setTimeout(mountAll, 250));
-      } else {
-        setTimeout(mountAll, 250);
-      }
+      mountAll();
+      setTimeout(mountAll, 300);
+      setTimeout(clearStuckLoaders, 2200);
       setInterval(healBrokenImages, 3500);
     });
 })();

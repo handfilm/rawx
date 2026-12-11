@@ -1,4 +1,4 @@
-﻿/* RAWx Living Movie Theater Engine — Minimal Text, Big Titles, Hover-to-Reveal Details */
+﻿/* RAWx Living Movie Theater Engine v13 — Minimal Text, Big Titles, Hover Reveal & Photo Strip */
 .rawx-cine-band {
   --mx: 50%;
   --my: 40%;
@@ -34,6 +34,10 @@
   z-index: 999999 !important;
   padding: clamp(1.5rem, 4vw, 3.5rem) !important;
   border: none !important;
+}
+
+.rawx-cine-band.is-theater .rawx-cine-video {
+  opacity: 0.84;
 }
 
 .rawx-cine-video-wrap {
@@ -160,7 +164,6 @@
   100% { transform: translateX(270%) rotate(22deg); }
 }
 
-/* Minimal Header Pill + Hover HUD */
 .rawx-cine-top {
   display: flex;
   flex-wrap: wrap;
@@ -232,10 +235,9 @@
   background: rgba(234, 179, 8, 0.14);
 }
 
-/* Big Theater Title + Hover-Revealed Sub-Details */
 .rawx-cine-center {
   max-width: 1120px;
-  margin: 1.4rem 0;
+  margin: 1.3rem 0;
 }
 
 .rawx-cine-title {
@@ -269,7 +271,7 @@
   max-height: 0;
   opacity: 0;
   overflow: hidden;
-  transition: max-height 0.4s ease, opacity 0.35s ease, margin 0.35s ease;
+  transition: max-height 0.4s ease, opacity 0.35s ease;
 }
 
 .rawx-cine-band:hover .rawx-cine-sub,
@@ -278,7 +280,57 @@
   opacity: 1;
 }
 
-/* Hover-Revealed Interactive Controls & Strip */
+/* Shuffled Asset Photo Strip (Revealed on Hover) */
+.rawx-cine-pool-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.rawx-cine-pool-card {
+  position: relative;
+  height: 68px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(10, 10, 14, 0.8);
+  cursor: pointer;
+}
+
+.rawx-cine-pool-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  opacity: 0.75;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.rawx-cine-pool-card:hover img {
+  transform: scale(1.08);
+  opacity: 1;
+}
+
+.rawx-cine-pool-cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.2rem 0.45rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  color: #eab308;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.rawx-cine-pool-card:hover .rawx-cine-pool-cap {
+  opacity: 1;
+}
+
 .rawx-cine-reveal-zone {
   opacity: 0.35;
   transform: translateY(4px);
