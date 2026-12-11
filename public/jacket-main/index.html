@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -28,6 +28,548 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="/rawx-root/hyper-engine.js?v=20261210"></script>
   <link rel="stylesheet" href="/rawx-root/rawx.css">
+
+  <style>
+/* ==========================================================================
+   RAWx Leather Jacket Div. — Design System
+   Display: Big Shoulders Display (condensed industrial / stamped signage)
+   Body:    Archivo
+   Utility: IBM Plex Mono (spec tags, data, work-order feel)
+   ========================================================================== */
+
+:root{
+  --black:      #0D0C0B;
+  --charcoal:   #171512;
+  --charcoal-2: #1F1C18;
+  --hide-tan:   #B4814F;
+  --hide-tan-dim: #8C6640;
+  --oxblood:    #8A2F20;
+  --oxblood-br: #B4432E;
+  --bone:       #EDE6D8;
+  --bone-dim:   #B9B0A0;
+  --brass:      #9C8752;
+  --line:       rgba(237,230,216,0.14);
+  --line-strong:rgba(237,230,216,0.28);
+
+  --display: "Big Shoulders Display", sans-serif;
+  --body:    "Archivo", sans-serif;
+  --mono:    "IBM Plex Mono", monospace;
+
+  --container: 1240px;
+}
+
+*,*::before,*::after{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{
+  margin:0;
+  background: var(--black);
+  color: var(--bone);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* subtle grain overlay for tactile "hide" texture */
+body::before{
+  content:"";
+  position: fixed; inset:0;
+  pointer-events:none;
+  z-index: 999;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1,h2,h3,h4{
+  font-family: var(--display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.4em;
+  color: var(--bone);
+}
+h1{ font-size: clamp(3rem, 8vw, 6.5rem); line-height: 0.92; }
+h2{ font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 0.98; }
+h3{ font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.05; }
+
+p{ margin: 0 0 1em; color: var(--bone-dim); }
+a{ color: inherit; text-decoration: none; }
+
+.container{
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.eyebrow{
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--hide-tan);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before{
+  content:"";
+  width: 18px; height: 1px;
+  background: var(--hide-tan);
+}
+
+/* ---------- buttons ---------- */
+.btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 15px 26px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--bone);
+  cursor: pointer;
+  transition: all .2s ease;
+  white-space: nowrap;
+}
+.btn:hover{ border-color: var(--hide-tan); color: var(--hide-tan); }
+.btn-solid{
+  background: var(--oxblood);
+  border-color: var(--oxblood);
+  color: var(--bone);
+}
+.btn-solid:hover{ background: var(--oxblood-br); border-color: var(--oxblood-br); color: var(--bone); }
+.btn-tan{
+  background: var(--hide-tan);
+  border-color: var(--hide-tan);
+  color: var(--black);
+}
+.btn-tan:hover{ background: var(--bone); border-color: var(--bone); color: var(--black); }
+.btn-portal{
+  background: var(--hide-tan);
+  border-color: var(--hide-tan);
+  color: var(--black);
+  font-weight: 600;
+  box-shadow: 0 0 16px rgba(180,129,79,0.25);
+}
+.btn-portal:hover{
+  background: var(--bone);
+  border-color: var(--bone);
+  color: var(--black);
+  box-shadow: 0 0 24px rgba(237,230,216,0.4);
+}
+
+/* ---------- header ---------- */
+header.site{
+  position: sticky; top:0; z-index: 500;
+  background: rgba(13,12,11,0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.marquee-bar{
+  background: var(--charcoal);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-track{
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  padding: 9px 0;
+  animation: marquee-scroll 26s linear infinite;
+}
+.marquee-bar:hover .marquee-track{ animation-play-state: paused; }
+.marquee-item{
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  padding: 0 20px;
+}
+.marquee-item b{ color: var(--hide-tan); font-weight:500; }
+.marquee-sep{ color: var(--hide-tan); opacity:0.6; }
+@keyframes marquee-scroll{
+  0%{ transform: translateX(0); }
+  100%{ transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce){
+  .marquee-track{ animation: none; }
+}
+
+.navbar{
+  display:flex; align-items:center; justify-content: space-between;
+  padding: 18px 0;
+  flex-wrap: wrap;
+  row-gap: 14px;
+}
+.logo{
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.7rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  display:flex; align-items:baseline; gap: 2px;
+}
+.logo .x{ color: var(--oxblood-br); }
+.logo small{
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  color: var(--bone-dim);
+  display:block;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.navlinks{
+  display:flex; align-items:center; gap: 34px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.navlinks a{ position:relative; padding: 4px 0; color: var(--bone-dim); }
+.navlinks a:hover, .navlinks a.active{ color: var(--bone); }
+.navlinks a.active::after{
+  content:""; position:absolute; left:0; right:0; bottom:-4px; height:2px; background: var(--hide-tan);
+}
+.nav-actions{ display:flex; align-items:center; gap:18px; }
+.burger{ display:none; }
+
+@media (max-width: 900px){
+  .navlinks{ display:none; }
+  .burger{ display:block; background:none; border:1px solid var(--line-strong); color:var(--bone); padding:8px 12px; font-family: var(--mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; cursor:pointer;}
+  .navlinks.open{
+    display:flex; flex-direction:column; gap: 18px;
+    position:absolute; top:100%; left:0; right:0;
+    background: var(--black); border-bottom:1px solid var(--line);
+    padding: 26px 32px;
+  }
+}
+@media (max-width: 560px){
+  .navbar{ align-items: flex-start; }
+  .logo{ font-size: 1.4rem; }
+  .nav-actions{
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .nav-actions .btn{ padding: 12px 16px; font-size: 0.72rem; flex: 1; text-align:center; justify-content:center; }
+  .burger{ flex: 0 0 auto; padding: 12px 14px; }
+}
+
+/* ---------- spec tag (signature element) ---------- */
+.spec-tag{
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--bone-dim);
+  border: 1px solid var(--line-strong);
+  background: var(--charcoal);
+  padding: 14px 18px;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+.spec-tag::before{
+  content: "";
+  position:absolute; left:-1px; top:10px; bottom:10px; width:3px;
+  background: var(--hide-tan);
+}
+.spec-tag .row{ display:flex; justify-content: space-between; gap: 24px; }
+.spec-tag .row b{ color: var(--bone); font-weight: 500; }
+.spec-tag .row span:first-child{ color: var(--hide-tan); text-transform: uppercase; }
+
+/* ---------- stamp seal (signature element) ---------- */
+.seal{
+  width: 150px; height:150px;
+  border-radius: 50%;
+  border: 1px dashed var(--line-strong);
+  display:flex; align-items:center; justify-content:center;
+  position: relative;
+  flex-shrink:0;
+}
+.seal .seal-core{
+  width: 108px; height:108px;
+  border-radius:50%;
+  border: 1px solid var(--hide-tan);
+  display:flex; align-items:center; justify-content:center;
+  text-align:center;
+  font-family: var(--display);
+  font-size: 0.95rem;
+  letter-spacing:0.03em;
+  text-transform:uppercase;
+  color: var(--hide-tan);
+  line-height:1.05;
+}
+.seal svg{ position:absolute; inset:0; width:100%; height:100%; animation: spin 22s linear infinite; }
+@media (prefers-reduced-motion: reduce){ .seal svg{ animation:none; } }
+@keyframes spin{ to{ transform: rotate(360deg);} }
+
+/* ---------- section scaffolding ---------- */
+section{ padding: 72px 0; border-bottom: 1px solid var(--line); }
+section.tight{ padding: 44px 0; }
+section:last-of-type{ border-bottom:none; }
+.section-head{
+  display:flex; justify-content: space-between; align-items:flex-end;
+  gap: 40px; margin-bottom: 56px; flex-wrap: wrap;
+}
+.section-head p{ max-width: 420px; margin:0; }
+
+/* ---------- hero ---------- */
+.hero{
+  padding: 70px 0 90px;
+  position: relative;
+  overflow:hidden;
+}
+.hero-grid{
+  display:grid; grid-template-columns: 1.5fr 1fr; gap: 60px; align-items:end;
+}
+.hero-tagline{ max-width: 460px; }
+.hero-tagline p{ font-size: 1.05rem; margin-top: 22px; }
+.hero-ctas{ display:flex; gap: 16px; margin-top: 34px; flex-wrap: wrap; }
+.hero-stats{
+  display:grid; grid-template-columns: repeat(3,1fr); gap: 24px;
+  margin-top: 70px; padding-top: 34px; border-top: 1px solid var(--line);
+}
+.hero-stats .num{ font-family: var(--display); font-size: 2.6rem; color: var(--hide-tan); line-height:1; }
+.hero-stats .lbl{ font-family: var(--mono); font-size: 0.68rem; letter-spacing:0.1em; text-transform:uppercase; color: var(--bone-dim); margin-top:8px; }
+
+@media (max-width: 900px){
+  .hero-grid{ grid-template-columns: 1fr; }
+  .hero-stats{ grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- grids / cards ---------- */
+.grid-3{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); }
+.grid-2{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: var(--line); }
+.grid-4{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--line); }
+@media (max-width: 900px){ .grid-3, .grid-4{ grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 560px){ .grid-3, .grid-4, .grid-2{ grid-template-columns: 1fr; } }
+
+.card{
+  background: var(--charcoal);
+  padding: 40px 32px;
+  transition: background .2s ease;
+}
+.card:hover{ background: var(--charcoal-2); }
+
+.cat-card{
+  background: var(--charcoal);
+  padding: 34px 28px 28px;
+  display:flex; flex-direction:column; gap:18px;
+  transition: background .25s ease;
+  position:relative;
+}
+.cat-card:hover{ background: var(--charcoal-2); }
+.cat-card .icon{ width:56px; height:56px; color: var(--hide-tan); }
+.cat-card h3{ margin:0; }
+.cat-card .meta{
+  font-family: var(--mono); font-size:0.68rem; letter-spacing:0.08em;
+  text-transform:uppercase; color: var(--bone-dim);
+  display:flex; justify-content:space-between;
+  border-top:1px solid var(--line); padding-top:14px; margin-top:auto;
+}
+.cat-card .go{
+  position:absolute; top:28px; right:24px;
+  font-family: var(--mono); color: var(--bone-dim); font-size:1.1rem;
+  transition: transform .2s ease, color .2s ease;
+}
+.cat-card:hover .go{ transform: translate(3px,-3px); color: var(--hide-tan); }
+
+/* ---------- process steps ---------- */
+.process{ display:grid; grid-template-columns: repeat(5,1fr); gap:2px; background: var(--line); }
+@media (max-width: 900px){ .process{ grid-template-columns: repeat(2,1fr); } }
+.step{ background: var(--black); padding: 30px 22px; }
+.step .idx{ font-family: var(--mono); color: var(--oxblood-br); font-size:0.8rem; margin-bottom: 18px; display:block; }
+.step h4{ font-family: var(--body); text-transform:none; font-weight:700; font-size:1.05rem; margin-bottom:8px; letter-spacing:0; }
+.step p{ font-size:0.9rem; margin:0; }
+
+/* ---------- marquee ---------- */
+.marquee{
+  overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  padding: 22px 0; background: var(--charcoal);
+}
+.marquee-track{
+  display:flex; gap:60px; white-space:nowrap;
+  animation: scroll 32s linear infinite;
+  font-family: var(--mono); text-transform:uppercase; letter-spacing:0.12em;
+  font-size:0.78rem; color: var(--bone-dim);
+}
+@keyframes scroll{ from{ transform: translateX(0);} to{ transform: translateX(-50%);} }
+.marquee-track span{ color: var(--hide-tan); margin: 0 10px; }
+@media (prefers-reduced-motion: reduce){ .marquee-track{ animation:none; } }
+
+/* ---------- testimonial ---------- */
+.quote-card{
+  background: var(--charcoal); padding: 36px 32px; display:flex; flex-direction:column; gap:20px;
+}
+.quote-card .stars{ color: var(--hide-tan); font-family: var(--mono); letter-spacing:2px; }
+.quote-card footer{ font-family: var(--mono); font-size:0.75rem; color: var(--bone-dim); text-transform:uppercase; letter-spacing:0.05em; }
+
+/* ---------- forms ---------- */
+.form-wrap{ background: var(--charcoal); padding: 48px; border: 1px solid var(--line); }
+@media (max-width:600px){ .form-wrap{ padding: 28px 20px; } }
+.form-row{ display:grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 22px; }
+@media (max-width:640px){ .form-row{ grid-template-columns: 1fr; } }
+.field{ display:flex; flex-direction:column; gap:8px; }
+.field.full{ grid-column: 1/-1; }
+.field label{
+  font-family: var(--mono); font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color: var(--hide-tan);
+}
+.field input, .field select, .field textarea{
+  background: var(--black); border:1px solid var(--line-strong); color: var(--bone);
+  padding: 13px 14px; font-family: var(--body); font-size:0.95rem;
+}
+.field input:focus, .field select:focus, .field textarea:focus{
+  outline: none; border-color: var(--hide-tan);
+}
+.field textarea{ resize: vertical; min-height: 110px; }
+.chip-group{ display:flex; flex-wrap:wrap; gap:10px; }
+.chip{
+  font-family: var(--mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em;
+  border:1px solid var(--line-strong); padding:9px 16px; cursor:pointer; color: var(--bone-dim);
+}
+.chip input{ display:none; }
+.chip:has(input:checked){ border-color: var(--hide-tan); color: var(--hide-tan); background: rgba(180,129,79,0.08); }
+.form-note{ font-family: var(--mono); font-size:0.72rem; color: var(--bone-dim); margin-top: 18px; }
+.form-success{
+  display:none; text-align:center; padding: 40px 20px;
+}
+.form-success.show{ display:block; }
+.form-success .icon{ font-size:2.4rem; color: var(--hide-tan); margin-bottom: 14px; }
+
+/* ---------- footer ---------- */
+footer.site{ background: var(--charcoal); border-top:1px solid var(--line); padding-top: 80px; }
+.footer-top{ display:grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1.2fr; gap: 40px; padding-bottom: 60px; }
+@media (max-width: 900px){ .footer-top{ grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px){ .footer-top{ grid-template-columns: 1fr; } }
+.footer-top h4{ font-family: var(--mono); font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color: var(--hide-tan); margin-bottom:18px; }
+.footer-top ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:11px; }
+.footer-top ul a{ color: var(--bone-dim); font-size:0.92rem; }
+.footer-top ul a:hover{ color: var(--bone); }
+.footer-bottom{
+  border-top:1px solid var(--line); padding: 24px 0;
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+  font-family: var(--mono); font-size:0.7rem; color: var(--bone-dim); text-transform:uppercase; letter-spacing:0.05em;
+}
+.footer-bottom .socials{ display:flex; gap:18px; }
+
+/* ---------- page hero (interior pages) ---------- */
+.page-hero{
+  padding: 44px 0 44px;
+  border-bottom: 1px solid var(--line);
+}
+.breadcrumb{
+  font-family: var(--mono); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase;
+  color: var(--bone-dim); margin-bottom: 20px;
+}
+.breadcrumb a{ color: var(--bone-dim); } .breadcrumb a:hover{ color: var(--hide-tan); }
+.breadcrumb .sep{ margin: 0 8px; color: var(--line-strong); }
+
+/* ---------- utility ---------- */
+.tan{ color: var(--hide-tan); }
+.center{ text-align:center; }
+.mt-0{ margin-top:0; }
+.divider{ height:1px; background: var(--line); border:none; margin: 60px 0; }
+.badge-row{ display:flex; flex-wrap:wrap; gap:14px; }
+.badge{
+  font-family: var(--mono); font-size:0.68rem; letter-spacing:0.06em; text-transform:uppercase;
+  border:1px solid var(--line-strong); padding:8px 14px; color: var(--bone-dim);
+  display:inline-flex; align-items:center; gap:8px;
+}
+.badge::before{ content:""; width:6px; height:6px; background: var(--hide-tan); border-radius:50%; }
+
+.tiers{ display:grid; grid-template-columns: repeat(4,1fr); gap:2px; background: var(--line); }
+@media (max-width:900px){ .tiers{ grid-template-columns: repeat(2,1fr);} }
+.tier{ background: var(--black); padding: 30px 22px; text-align:center; }
+.tier.active{ background: var(--oxblood); }
+.tier .qty{ font-family: var(--display); font-size:1.9rem; color: var(--hide-tan); }
+.tier.active .qty{ color: var(--bone); }
+.tier .note{ font-family: var(--mono); font-size:0.68rem; text-transform:uppercase; color: var(--bone-dim); margin-top:6px; }
+.tier.active .note{ color: rgba(237,230,216,0.75); }
+
+
+/* ---------- language switcher ---------- */
+.lang-switch{ display:flex; gap:2px; font-family: var(--mono); font-size:0.68rem; letter-spacing:0.05em; }
+.lang-switch button{
+  background:transparent; border:1px solid var(--line); color: var(--bone-dim);
+  padding: 6px 8px; cursor:pointer; text-transform:uppercase; transition: all .2s ease;
+}
+.lang-switch button:hover{ border-color: var(--hide-tan); color: var(--hide-tan); }
+.lang-switch button.active{ background: var(--hide-tan); border-color: var(--hide-tan); color: var(--black); }
+@media (max-width: 720px){ .lang-switch{ display:none; } }
+</style>
+  <style>
+  .filter-bar{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:36px; }
+  .filter-bar a{
+    font-family: var(--mono); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase;
+    border:1px solid var(--line-strong); padding:10px 18px; color: var(--bone-dim);
+  }
+  .filter-bar a:hover{ border-color: var(--hide-tan); color: var(--hide-tan); }
+  .cat-block{ padding: 52px 0; border-bottom:1px solid var(--line); scroll-margin-top: 130px; }
+  .cat-block-head{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:40px; flex-wrap:wrap; gap:20px;}
+  .item-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:2px; background:var(--line); }
+  @media (max-width:900px){ .item-grid{ grid-template-columns: repeat(2,1fr);} }
+  @media (max-width:560px){ .item-grid{ grid-template-columns: 1fr;} }
+  .item-card{ background: var(--charcoal); padding: 0 0 26px; display:flex; flex-direction:column; gap:16px; }
+  .item-card:hover{ background: var(--charcoal-2); }
+  .item-card .thumb{ width:100%; aspect-ratio: 4/5; overflow:hidden; background:var(--charcoal-2); }
+  .item-card .thumb img{ width:100%; height:100%; object-fit:cover; object-position:top center; display:block; filter:saturate(0.92) contrast(1.03); transition:transform .4s ease; }
+  .item-card:hover .thumb img{ transform:scale(1.04); }
+  .item-card .body{ padding:20px 26px 0; display:flex; flex-direction:column; gap:16px; flex:1; }
+  .item-card .icon{ display:none; }
+  .item-card .name{ font-family:var(--display); font-size:1.25rem; text-transform:uppercase; }
+  .item-card .desc{ font-size:0.88rem; margin:0; }
+  .item-card .specs{ font-family:var(--mono); font-size:0.7rem; color:var(--bone-dim); display:flex; flex-direction:column; gap:6px; border-top:1px solid var(--line); padding-top:14px; margin-top:auto;}
+  .item-card .specs b{ color:var(--hide-tan); }
+  .item-card .cta{ font-family:var(--mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--bone); display:flex; align-items:center; gap:8px; }
+</style>
+  <style>
+  /* ---------- AI Buyer Match ---------- */
+  .ai-matcher{ border:1px solid var(--line-strong); padding:40px; background: var(--charcoal); }
+  .ai-matcher-form{ display:grid; grid-template-columns: 1fr 1fr 1fr auto; gap:16px; margin-top:24px; align-items:end; }
+  @media (max-width:800px){ .ai-matcher-form{ grid-template-columns: 1fr 1fr; } }
+  @media (max-width:480px){ .ai-matcher-form{ grid-template-columns: 1fr; } }
+  .ai-matcher-form .field label{ font-family:var(--mono); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; color: var(--bone-dim); display:block; margin-bottom:8px; }
+  .ai-matcher-form input{ width:100%; background: var(--charcoal-2); border:1px solid var(--line-strong); color: var(--bone); padding:12px 14px; font-family: var(--body); }
+  .ai-matcher-result{ margin-top:24px; }
+  .ai-matcher-card{ border-left:2px solid var(--hide-tan); padding: 6px 0 6px 18px; }
+  .ai-matcher-card strong{ font-family: var(--display); text-transform:uppercase; font-size:1.2rem; color: var(--hide-tan); }
+
+  /* ---------- AI Chat Widget ---------- */
+  .ai-chat-launcher{
+    position:fixed; bottom:24px; right:24px; z-index:800; width:56px; height:56px; border-radius:50%;
+    background: var(--oxblood); border:1px solid var(--oxblood-br); color: var(--bone); cursor:pointer;
+    display:flex; align-items:center; justify-content:center; box-shadow: 0 6px 20px rgba(0,0,0,.4);
+  }
+  .ai-chat-launcher:hover{ background: var(--oxblood-br); }
+  .ai-chat-panel{
+    position:fixed; bottom:92px; right:24px; z-index:800; width:340px; max-width: calc(100vw - 32px);
+    max-height: 480px; background: var(--charcoal); border:1px solid var(--line-strong);
+    display:none; flex-direction:column; box-shadow: 0 12px 40px rgba(0,0,0,.5);
+  }
+  .ai-chat-panel.open{ display:flex; }
+  .ai-chat-head{
+    display:flex; justify-content:space-between; align-items:center; padding:14px 16px;
+    border-bottom:1px solid var(--line); font-family: var(--mono); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;
+  }
+  .ai-chat-close{ background:none; border:none; color: var(--bone-dim); cursor:pointer; font-size:1rem; }
+  .ai-chat-messages{ flex:1; overflow-y:auto; padding:14px 16px; display:flex; flex-direction:column; gap:10px; min-height:180px; }
+  .ai-chat-msg{ font-size:0.86rem; line-height:1.4; padding:8px 12px; max-width:85%; }
+  .ai-chat-msg.user{ align-self:flex-end; background: var(--hide-tan); color: var(--black); }
+  .ai-chat-msg.assistant{ align-self:flex-start; background: var(--charcoal-2); color: var(--bone); }
+  .ai-chat-msg.thinking{ opacity:0.5; }
+  .ai-chat-form{ display:flex; border-top:1px solid var(--line); }
+  .ai-chat-form input{ flex:1; background:transparent; border:none; color: var(--bone); padding:12px 14px; font-family: var(--body); }
+  .ai-chat-form button{ background: var(--oxblood); border:none; color: var(--bone); padding:0 18px; cursor:pointer; font-family: var(--mono); font-size:0.72rem; text-transform:uppercase; }
+  .ai-chat-disclaimer{ font-size:0.68rem; color: var(--bone-dim); text-align:center; padding:6px 10px 10px; margin:0; }
+</style>
 </head>
 <body>
   <div class="rawx-grain" aria-hidden="true"></div>
@@ -155,300 +697,399 @@
         </div>
       </div>
     </section>
+  <!-- FULL FUNCTIONAL WING APP MOUNTED DIRECTLY BELOW HERO -->
+  <section id="rawx-wing-live-app" style="position:relative;z-index:5;width:100%;min-height:100vh;background:#0a0a0a;">
 
 
-    <section id="wing-specimens" class="wings-detail-section">
-      <div class="section-header-strip">
-        <div>
-          <div class="section-index-eyebrow"><span>SPECIMEN INDEX //</span><span>/jacket-main/</span></div>
-          <h2 class="section-heading">ATELIER <span class="section-heading-serif">Specimens</span></h2>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="icon-jacket" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M14,16 L32,25 L50,16 L50,21 L62,27 L62,45 L48,39 L48,58 L16,58 L16,39 L2,45 L2,27 L14,21 Z"/>
+      <path d="M32,25 L32,58" stroke-dasharray="1.5 3"/>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M5 19 L19 5 M9 5 H19 V15"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">/</span>Catalog</div>
+    <span class="eyebrow">Wholesale Catalog</span>
+    <h1 style="margin-top:16px; font-size:clamp(2.4rem,6vw,4.2rem);">Stock styles.<br>Custom-ready.</h1>
+    <p style="max-width:520px; margin-top:18px;">Every style ships as-is or as a starting template for your own private-label version — swap leather, lining, hardware or branding per PO.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="container">
+    <div class="filter-bar">
+      <a href="#biker">Biker</a>
+      <a href="#bomber">Bomber</a>
+      <a href="#varsity">Varsity</a>
+      <a href="#vest">Vests</a>
+      <a href="#trench">Trench &amp; Coats</a>
+      <a href="#shearling">Shearling &amp; Fur</a>
+    </div>
+  </div>
+</section>
+
+<!-- BIKER -->
+<div class="cat-block" id="biker">
+  <div class="container">
+    <div class="cat-block-head">
+      <div><span class="eyebrow">Style RXL-01</span><h2 style="margin-top:12px;">Biker Jackets</h2></div>
+      <p style="max-width:420px;">Asymmetric zips, belted hems, quilted &amp; plain panel options. Men's &amp; women's blocks available.</p>
+    </div>
+    <div class="item-grid">
+      <div class="item-card">
+        <div class="thumb"><img src="assets/62550.jpg" alt="Classic Asymmetric Biker — genuine leather, wholesale manufacturer" loading="lazy"></div>
+        <div class="body">
+        <svg class="icon"><use href="#icon-jacket"/></svg>
+        <div class="name">Classic Asymmetric Biker</div>
+        <p class="desc">Notch lapel, diagonal front zip, YKK hardware standard.</p>
+        <div class="specs"><span>Leather: <b>Full-Grain Cowhide</b></span><span>MOQ: <b>50 units</b></span><span>Lead Time: <b>20 Days</b></span></div>
+        <a href="contact.html" class="cta">Request Sample <svg width="13" height="13"><use href="#icon-arrow"/></svg></a>
         </div>
-        <button type="button" class="section-shuffle-btn" data-shuffle-target="wings" aria-label="Shuffle Wing Specimens">
-          <span>SHUFFLE</span><span aria-hidden="true">&#8635;</span>
-        </button>
       </div>
-
-      <div id="wing-detail-grid" class="wing-detail-grid">
-
-        <article
-          class="wing-detail-card"
-          data-inspect-trigger="true"
-          data-flash-group="jacket"
-          data-frame="frame-facial"
-          data-sku="JKT-601"
-          data-title="Architectural Field Shell"
-          data-category="OUTERWEAR"
-          data-specs="450 GSM Bonded Twill · Concealed Zip · MOQ 120 pcs"
-          data-video="/rawx-lingerie-main/assets/videos/ash%20(1).mp4"
-          data-image="/jacket-main/assets/62550.jpg"
-          data-wing="/jacket-main/"
-        >
-          <div class="wing-detail-media">
-            <img src="/jacket-main/assets/62550.jpg" data-fallback-src="/assets/legacy/rwx-07.jpg" alt="Architectural Field Shell" loading="lazy" class="ken-burns-card frame-facial">
-            <video class="card-autoplay-video frame-facial" autoplay muted loop playsinline preload="metadata" poster="/jacket-main/assets/62550.jpg" src="/rawx-lingerie-main/assets/videos/ash%20(1).mp4"></video>
-            <span class="wing-detail-tag">JKT-601</span>
-          </div>
-          <div class="wing-detail-body">
-            <h3 class="wing-detail-title">Architectural Field Shell</h3>
-            <p class="wing-detail-meta">450 GSM Bonded Twill · Concealed Zip · MOQ 120 pcs</p>
-            <div class="wing-detail-footer">
-              <span class="wing-inspect-hint">INSPECT SPEC SHEET</span>
-              <button
-                type="button"
-                class="wing-direct-link"
-                data-commission-trigger="true"
-                data-track="physical"
-                data-sku="JKT-601"
-                data-title="Architectural Field Shell"
-                data-wing="/jacket-main/"
-              >72H COMMISSION &rarr;</button>
-            </div>
-          </div>
-        </article>
-
-        <article
-          class="wing-detail-card"
-          data-inspect-trigger="true"
-          data-flash-group="jacket"
-          data-frame="frame-hip"
-          data-sku="JKT-602"
-          data-title="Obsidian Moto Leather"
-          data-category="FULL-GRAIN"
-          data-specs="1.3mm Aniline Cowhide · YKK Excella · 72H SLA"
-          data-video="/rawx-lingerie-main/assets/videos/ileana%20(1).mp4"
-          data-image="/jacket-main/assets/62551.jpg"
-          data-wing="/jacket-main/"
-        >
-          <div class="wing-detail-media">
-            <img src="/jacket-main/assets/62551.jpg" data-fallback-src="/assets/legacy/rwx-08.jpg" alt="Obsidian Moto Leather" loading="lazy" class="ken-burns-card frame-hip">
-            <video class="card-autoplay-video frame-hip" autoplay muted loop playsinline preload="metadata" poster="/jacket-main/assets/62551.jpg" src="/rawx-lingerie-main/assets/videos/ileana%20(1).mp4"></video>
-            <span class="wing-detail-tag">JKT-602</span>
-          </div>
-          <div class="wing-detail-body">
-            <h3 class="wing-detail-title">Obsidian Moto Leather</h3>
-            <p class="wing-detail-meta">1.3mm Aniline Cowhide · YKK Excella · 72H SLA</p>
-            <div class="wing-detail-footer">
-              <span class="wing-inspect-hint">INSPECT SPEC SHEET</span>
-              <button
-                type="button"
-                class="wing-direct-link"
-                data-commission-trigger="true"
-                data-track="physical"
-                data-sku="JKT-602"
-                data-title="Obsidian Moto Leather"
-                data-wing="/jacket-main/"
-              >72H COMMISSION &rarr;</button>
-            </div>
-          </div>
-        </article>
-
-        <article
-          class="wing-detail-card"
-          data-inspect-trigger="true"
-          data-flash-group="jacket"
-          data-frame="frame-facial"
-          data-sku="JKT-603"
-          data-title="Cropped Aviator Block"
-          data-category="HEAVY HIDE"
-          data-specs="Shearling Collar Option · Reinforced Gusset"
-          data-video="/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(3).mp4"
-          data-image="/jacket-main/assets/62553.jpg"
-          data-wing="/jacket-main/"
-        >
-          <div class="wing-detail-media">
-            <img src="/jacket-main/assets/62553.jpg" data-fallback-src="/assets/legacy/rwx-09.jpg" alt="Cropped Aviator Block" loading="lazy" class="ken-burns-card frame-facial">
-            <video class="card-autoplay-video frame-facial" autoplay muted loop playsinline preload="metadata" poster="/jacket-main/assets/62553.jpg" src="/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(3).mp4"></video>
-            <span class="wing-detail-tag">JKT-603</span>
-          </div>
-          <div class="wing-detail-body">
-            <h3 class="wing-detail-title">Cropped Aviator Block</h3>
-            <p class="wing-detail-meta">Shearling Collar Option · Reinforced Gusset</p>
-            <div class="wing-detail-footer">
-              <span class="wing-inspect-hint">INSPECT SPEC SHEET</span>
-              <button
-                type="button"
-                class="wing-direct-link"
-                data-commission-trigger="true"
-                data-track="physical"
-                data-sku="JKT-603"
-                data-title="Cropped Aviator Block"
-                data-wing="/jacket-main/"
-              >72H COMMISSION &rarr;</button>
-            </div>
-          </div>
-        </article>
-
-        <article
-          class="wing-detail-card"
-          data-inspect-trigger="true"
-          data-flash-group="jacket"
-          data-frame="frame-hip"
-          data-sku="JKT-604"
-          data-title="Technical Storm Coat"
-          data-category="BONDED SHELL"
-          data-specs="3-Layer Seam Tape · ±1.2mm Cut Precision"
-          data-video="/rawx-lingerie-main/assets/videos/kareena-k%20(1).mp4"
-          data-image="/jacket-main/assets/62640.jpg"
-          data-wing="/jacket-main/"
-        >
-          <div class="wing-detail-media">
-            <img src="/jacket-main/assets/62640.jpg" data-fallback-src="/assets/legacy/rwx-01.jpg" alt="Technical Storm Coat" loading="lazy" class="ken-burns-card frame-hip">
-            <video class="card-autoplay-video frame-hip" autoplay muted loop playsinline preload="metadata" poster="/jacket-main/assets/62640.jpg" src="/rawx-lingerie-main/assets/videos/kareena-k%20(1).mp4"></video>
-            <span class="wing-detail-tag">JKT-604</span>
-          </div>
-          <div class="wing-detail-body">
-            <h3 class="wing-detail-title">Technical Storm Coat</h3>
-            <p class="wing-detail-meta">3-Layer Seam Tape · ±1.2mm Cut Precision</p>
-            <div class="wing-detail-footer">
-              <span class="wing-inspect-hint">INSPECT SPEC SHEET</span>
-              <button
-                type="button"
-                class="wing-direct-link"
-                data-commission-trigger="true"
-                data-track="physical"
-                data-sku="JKT-604"
-                data-title="Technical Storm Coat"
-                data-wing="/jacket-main/"
-              >72H COMMISSION &rarr;</button>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="rawx-footer">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand-title">RAWx</div>
-        <p class="footer-statement">Zero-deviation industrial apparel engineered by <strong>HANDS &amp; HEAD</strong> in Dhaka and powered by <strong>Storyboard.handsandhead.com</strong>.</p>
-      </div>
-      <div>
-        <h3 class="footer-col-title">01 // Atelier Wings</h3>
-        <ul class="footer-links-list">
-          <li><a href="/">Master Atelier</a></li>
-          <li><a href="/hub-main/">Atelier Hub</a></li>
-          <li><a href="/rawx-lingerie-main/">Lingerie</a></li>
-          <li><a href="/harness-main/">Harness</a></li>
-          <li><a href="/rawx-harness/">Pendulum Hero</a></li>
-          <li><a href="/jacket-main/">Jackets</a></li>
-          <li><a href="/leather-main/">Leather Craft</a></li>
-          <li><a href="/rmg-main/">RMG Floor</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="footer-col-title">02 // Architecture</h3>
-        <ul class="footer-links-list single-col">
-          <li><a href="/me-main/">Rakib Himon Monograph</a></li>
-          <li><a href="/hub-main/index-about.html#protocol">72H Prototype Protocol</a></li>
-          <li><a href="/articles-main/">Journal &amp; Manifesto</a></li>
-          <li><a href="/rawx-motion-lab/">Motion Lab</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="footer-arutemika-line">Arutemika operates as an independent real leather exporter (technology provided by HANDS &amp; HEAD).</p>
-    <div class="footer-bottom-bar">
-      <span>&copy; 2026 RAWx &middot; HANDS &amp; HEAD &middot; RAKIB HIMON</span>
-      <span class="tabular">DHAKA NODE 1-2-3 &middot; MOQ 120 PCS</span>
-    </div>
-  </footer>
-
-  <div id="rawx-inspect-backdrop" aria-hidden="true"></div>
-  <aside id="rawx-inspect-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="inspect-title">
-    <div class="drawer-header">
-      <div>
-        <div id="inspect-sku" class="drawer-eyebrow">SPECIMEN SPEC SHEET</div>
-        <h2 id="inspect-title" class="drawer-title">RAWx Specimen</h2>
-      </div>
-      <button id="inspect-close-btn" type="button" class="drawer-close-btn" aria-label="Close Spec Sheet Drawer">&times;</button>
-    </div>
-    <div class="inspect-media-stage">
-      <img id="inspect-fallback-img" src="/assets/legacy/rwx-01.jpg" data-fallback-src="/assets/legacy/rwx-02.jpg" alt="Specimen Preview" class="ken-burns-card">
-      <video id="inspect-video" class="inspect-loop-video" autoplay muted loop playsinline preload="auto" poster="/assets/legacy/rwx-01.jpg"></video>
-      <span id="inspect-category" class="inspect-category-badge">ATELIER DIVISION</span>
-    </div>
-    <div class="drawer-body">
-      <div class="inspect-spec-block">
-        <span class="inspect-spec-label">TECHNICAL SPECIFICATION</span>
-        <p id="inspect-specs" class="inspect-spec-text">MOQ 120 pcs &middot; 7-12D Sampling &middot; 72H Prototype</p>
-      </div>
-      <div class="inspect-actions">
-        <button id="inspect-commission-btn" type="button" class="drawer-submit-btn">COMMISSION THIS SPECIMEN &rarr;</button>
-        <a id="inspect-wing-link" href="/jacket-main/" class="drawer-whatsapp-btn"><span>OPEN WING INDEX</span><span>&rarr;</span></a>
-      </div>
-    </div>
-  </aside>
-
-  <div id="rawx-drawer-backdrop" aria-hidden="true"></div>
-  <aside id="rawx-commission-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawer-heading">
-    <div class="drawer-header">
-      <div>
-        <div id="drawer-eyebrow" class="drawer-eyebrow">// DUAL-TRACK DIRECT COMMISSION //</div>
-        <h2 id="drawer-heading" class="drawer-title">72H PROTOTYPE COMMISSION</h2>
-      </div>
-      <button id="drawer-close-btn" type="button" class="drawer-close-btn" aria-label="Close Commission Drawer">&times;</button>
-    </div>
-    <div class="drawer-body">
-      <div class="drawer-track-switch" role="tablist" aria-label="Commission Track Selector">
-        <button type="button" class="drawer-track-btn is-active" data-track-tab="physical" role="tab" aria-selected="true">RAWx 72H PROTOTYPE</button>
-        <button type="button" class="drawer-track-btn" data-track-tab="digital" role="tab" aria-selected="false">STORYBOARD / TECH LICENSE</button>
-      </div>
-      <div id="drawer-sla-physical" class="drawer-sla-box">
-        <div class="drawer-sla-item"><span>PROTOTYPE SLA</span><strong>72H TURNAROUND</strong></div>
-        <div class="drawer-sla-item"><span>SAMPLING &amp; MOQ</span><strong>7–12 DAYS &middot; 120 PCS</strong></div>
-      </div>
-      <div id="drawer-sla-digital" class="drawer-sla-box is-hidden">
-        <div class="drawer-sla-item"><span>COMMERCIAL ENGINE</span><strong>STORYBOARD.HANDSANDHEAD.COM</strong></div>
-        <div class="drawer-sla-item"><span>PRINCIPAL ARCHITECT</span><strong>RAKIB HIMON</strong></div>
-      </div>
-      <div id="drawer-selected-sku" class="drawer-selected-sku">
-        <span id="drawer-selected-sku-text"></span>
-        <button id="drawer-clear-sku" type="button" style="background:transparent;border:none;color:#eab308;cursor:pointer;font-size:0.75rem;">CLEAR &times;</button>
-      </div>
-      <form id="commission-form" class="drawer-form" novalidate>
-        <div id="physical-wing-field" class="form-field">
-          <label for="commission-wing">ATELIER WING / DIVISION</label>
-          <select id="commission-wing" name="wing">
-            <option value="/jacket-main/" selected>Jacket Systems (/jacket-main/)</option>
-            <option value="/hub-main/">01 // Bespoke Atelier Hub (/hub-main/)</option>
-            <option value="/rawx-lingerie-main/">02 // RAWx Lingerie (/rawx-lingerie-main/)</option>
-            <option value="/harness-main/">03 // Harness Systems (/harness-main/)</option>
-            <option value="/jacket-main/">04 // Jacket Systems (/jacket-main/)</option>
-            <option value="/leather-main/">05 // Leather Craft (/leather-main/)</option>
-          </select>
+      <div class="item-card">
+        <div class="thumb"><img src="assets/62560.jpg" alt="Quilted Panel Biker — genuine leather, wholesale manufacturer" loading="lazy"></div>
+        <div class="body">
+        <svg class="icon"><use href="#icon-jacket"/></svg>
+        <div class="name">Quilted Panel Biker</div>
+        <p class="desc">Diamond-quilted shoulder panels, removable belt.</p>
+        <div class="specs"><span>Leather: <b>Lambskin</b></span><span>MOQ: <b>50 units</b></span><span>Lead Time: <b>22 Days</b></span></div>
+        <a href="contact.html" class="cta">Request Sample <svg width="13" height="13"><use href="#icon-arrow"/></svg></a>
         </div>
-        <div id="digital-service-field" class="form-field is-hidden">
-          <label for="commission-service">COMMERCIAL ENGINE</label>
-          <select id="commission-service" name="service">
-            <option value="Storyboard Codebase / Enterprise Service">Storyboard Codebase / Enterprise Service</option>
-            <option value="Direct Executive Brief — Rakib Himon">Direct Executive Brief — Rakib Himon</option>
-          </select>
+      </div>
+      <div class="item-card">
+        <div class="thumb"><img src="assets/62552.jpg" alt="Women's Slim Biker — genuine leather, wholesale manufacturer" loading="lazy"></div>
+        <div class="body">
+        <svg class="icon"><use href="#icon-jacket"/></svg>
+        <div class="name">Women's Slim Biker</div>
+        <p class="desc">Fitted waist, contrast stitching, short-body length.</p>
+        <div class="specs"><span>Leather: <b>Sheepskin</b></span><span>MOQ: <b>50 units</b></span><span>Lead Time: <b>20 Days</b></span></div>
+        <a href="contact.html" class="cta">Request Sample <svg width="13" height="13"><use href="#icon-arrow"/></svg></a>
         </div>
-        <div class="form-field">
-          <label for="commission-name">YOUR NAME / LABEL</label>
-          <input id="commission-name" name="name" type="text" maxlength="200" required placeholder="Founder or Studio Name">
-        </div>
-        <div class="form-field">
-          <label for="commission-contact">EMAIL OR WHATSAPP</label>
-          <input id="commission-contact" name="contact" type="text" maxlength="320" required placeholder="founder@brand.com">
-        </div>
-        <div class="form-field">
-          <label id="commission-inquiry-label" for="commission-inquiry">PROTOTYPE BRIEF &amp; QTY</label>
-          <textarea id="commission-inquiry" name="inquiry" rows="4" maxlength="5000" required placeholder="Specify silhouette, GSM or leather gauge, and target delivery window..."></textarea>
-        </div>
-        <button id="commission-submit-btn" type="submit" class="drawer-submit-btn">TRANSMIT 72H COMMISSION</button>
-        <a id="drawer-whatsapp-btn" href="https://wa.me/8801700000000" target="_blank" rel="noopener noreferrer" class="drawer-whatsapp-btn">
-          <span>1-CLICK WHATSAPP ATELIER</span><span>&rarr;</span>
-        </a>
-      </form>
-      <div id="drawer-feedback" class="drawer-feedback" role="status" aria-live="polite"></div>
+      </div>
     </div>
-  </aside>
+  </div>
+</div>
 
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<!-- BOMBER -->
+<div class="cat-block" id="bomber">
+  <div class="container">
+    <div class="cat-block-head">
+      <div><span class="eyebrow">Style RXL-02</span><h2 style="margin-top:12px;">Bomber Jackets</h2></div>
+      <p style="max-width:420px;">Ribbed collar, cuffs &amp; hem. MA-1 flight cuts and varsity-hybrid silhouettes.</p>
+    </div>
+    <div class="item-grid">
+      <div class="item-card">
+        <div class="thumb"><img src="assets/62555.jpg" alt="MA-1 Flight Bomber — genuine leather, wholesale manufacturer" loading="lazy"></div>
+        <div class="body">
+        <svg class="icon"><use href="#icon-jacket"/></svg>
+        <div class="name">MA-1 Flight Bomber</div>
+        <p class="desc">Orange-lined utility pocket, ribbed knit trims.</p>
+        <div class="specs"><span>Leather: <b>Full-Grain Cowhide</b></span><span>MOQ: <b>50 units</b></span><span>Lead Time: <b>20 Days</b></span></div>
+        <a href="contact.html" class="cta">Request Sample <svg width="13" height="13"><use href="#icon-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="thumb"><img src="assets/62553.jpg" alt="Hooded Leather Bomber — genuine leather, wholesale manufacturer" loading="lazy"></div>
+        <div class="body">
+        <svg class="icon"><use href="#icon-jacket"/></svg>
+        <div class="name">Hooded Leather Bomber</div>
+        <p class="desc">Detachable hood, storm placket, YKK zip.</p>
+        <div class="specs"><span>Leather: <b>Lambskin</b></span><span>MOQ: <b>50 units</b></span><span>Lead Time: <b>22 Days</b></span></div>
+        <a href="contact.html" class="cta">Request Sample <svg width="13" height="13"><use href="#icon-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="thumb"><img src="assets/62561.jpg" alt="Suede Bomber — genuine leather, wholesale manufacturer" loading="lazy"></div>
+        <div class="body">
+        <svg class="icon"><use href="#icon-jacket"/></svg>
+        <div class="name">Suede Bomber</div>
+        <p class="desc">Brushed suede shell, knit baseball collar.</p>
+        <div class="specs"><span>Leather: <b>Suede Split</b></span><span>MOQ: <b>50 units</b></span><span>Lead Time: <b>20 Days</b></span></div>
+        <a href="contact.html" class="cta">Request Sample <svg width="13" height="13"><use href="#icon-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VARSITY -->
+<div class="cat-block" id="varsity">
+  <div class="container">
+    <div class="cat-block-head">
+      <div><span class="eyebrow">Style RXL-03</span><h2 style="margin-top:12px;">Varsity Jackets</h2></div>
+      <p style="max-width:420px;">Wool-body, leather-sleeve hybrids. Chenille patch &amp; embroidery placement ready.</p>
+    </div>
+    <div class="item-grid">
+      <div class="item-card">
+        <div class="thumb"><img src="assets/62554.jpg" alt="Classic Wool-Leather Varsity — genuine leather, wholesale manufacturer" loading="lazy"></div>
+        <div class="body">
+        <svg class="icon"><use href="#icon-jacket"/></svg>
+        <div class="name">Classic Wool-Leather Varsity</div>
+        <p class="desc">Snap-button front, ribbed collar &amp; cuffs.</p>
+        <div class="specs"><span>Body: <b>Melton Wool</b></span><span>MOQ: <b>100 units</b></span><span>Lead Time: <b>25 Days</b></span></div>
+        <a href="contact.html" class="cta">Request Sample <svg width="13" height="13"><use href="#icon-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="thumb"><img src="assets/62562.jpg" alt="Full-Leather Varsity — genuine leather, wholesale manufacturer" loading="lazy"></div>
+        <div class="body">
+        <svg class="icon"><use href="#icon-jacket"/></svg>
+        <div class="name">Full-Leather Varsity</div>
+        <p class="desc">All-leather body &amp; sleeves, two-tone panel option.</p>
+        <div class="specs"><span>Leather: <b>Full-Grain Cowhide</b></span><span>MOQ: <b>100 units</b></span><span>Lead Time: <b>25 Days</b></span></div>
+        <a href="contact.html" class="cta">Request Sample <svg width="13" height="13"><use href="#icon-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="thumb"><img src="assets/62551.jpg" alt="Women's Cropped Varsity — genuine leather, wholesale manufacturer" loading="lazy"></div>
+        <div class="body">
+        <svg class="icon"><use href="#icon-jacket"/></svg>
+        <div class="name">Women's Cropped Varsity</div>
+        <p class="desc">Shortened body length, fitted sleeve taper.</p>
+        <div class="specs"><span>Body: <b>Melton Wool</b></span><span>MOQ: <b>100 units</b></span><span>Lead Time: <b>25 Days</b></span></div>
+        <a href="contact.html" class="cta">Request Sample <svg width="13" height="13"><use href="#icon-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VEST -->
+<div class="cat-block" id="vest">
+  <div class="container">
+    <div class="cat-block-head">
+      <div><span class="eyebrow">Style RXL-04</span><h2 style="margin-top:12px;">Leather Vests</h2></div>
+      <p style="max-width:420px;">Sleeveless bikers, utility gilets — lined or unlined, single or multi-pocket.</p>
+    </div>
+    <div class="item-grid">
+      <div class="item-card">
+        <div class="thumb"><img src="assets/62556.jpg" alt="Classic Biker Vest — genuine leather, wholesale manufacturer" loading="lazy"></div>
+        <div class="body">
+        <svg class="icon"><use href="#icon-jacket"/></svg>
+        <div class="name">Classic Biker Vest</div>
+        <p class="desc">Side-lace waist, snap-front closure.</p>
+        <div class="specs"><span>Leather: <b>Full-Grain Cowhide</b></span><span>MOQ: <b>50 units</b></span><span>Lead Time: <b>18 Days</b></span></div>
+        <a href="contact.html" class="cta">Request Sample <svg width="13" height="13"><use href="#icon-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="thumb"><img src="assets/62558.jpg" alt="Utility Multi-Pocket Vest — genuine leather, wholesale manufacturer" loading="lazy"></div>
+        <div class="body">
+        <svg class="icon"><use href="#icon-jacket"/></svg>
+        <div class="name">Utility Multi-Pocket Vest</div>
+        <p class="desc">Six-pocket layout, adjustable side straps.</p>
+        <div class="specs"><span>Leather: <b>Suede Split</b></span><span>MOQ: <b>50 units</b></span><span>Lead Time: <b>18 Days</b></span></div>
+        <a href="contact.html" class="cta">Request Sample <svg width="13" height="13"><use href="#icon-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="thumb"><img src="assets/62640.jpg" alt="Buckled Trail Vest — genuine leather, wholesale manufacturer" loading="lazy"></div>
+        <div class="body">
+        <svg class="icon"><use href="#icon-jacket"/></svg>
+        <div class="name">Buckled Trail Vest</div>
+        <p class="desc">Four-pocket front, brass buckle straps, full zip.</p>
+        <div class="specs"><span>Leather: <b>Suede Split</b></span><span>MOQ: <b>50 units</b></span><span>Lead Time: <b>18 Days</b></span></div>
+        <a href="contact.html" class="cta">Request Sample <svg width="13" height="13"><use href="#icon-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRENCH -->
+<div class="cat-block" id="trench">
+  <div class="container">
+    <div class="cat-block-head">
+      <div><span class="eyebrow">Style RXL-05</span><h2 style="margin-top:12px;">Trench &amp; Coats</h2></div>
+      <p style="max-width:420px;">Belted leather trenches, dusters &amp; single/double-breasted overcoats.</p>
+    </div>
+    <div class="item-grid">
+      <div class="item-card">
+        <div class="thumb"><img src="assets/62557.jpg" alt="Belted Leather Trench — genuine leather, wholesale manufacturer" loading="lazy"></div>
+        <div class="body">
+        <svg class="icon"><use href="#icon-jacket"/></svg>
+        <div class="name">Belted Leather Trench</div>
+        <p class="desc">Full-length, storm flap, self-tie belt.</p>
+        <div class="specs"><span>Leather: <b>Full-Grain Cowhide</b></span><span>MOQ: <b>50 units</b></span><span>Lead Time: <b>25 Days</b></span></div>
+        <a href="contact.html" class="cta">Request Sample <svg width="13" height="13"><use href="#icon-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="thumb"><img src="assets/62559.jpg" alt="Double-Breasted Overcoat — genuine leather, wholesale manufacturer" loading="lazy"></div>
+        <div class="body">
+        <svg class="icon"><use href="#icon-jacket"/></svg>
+        <div class="name">Double-Breasted Overcoat</div>
+        <p class="desc">Wide lapel, six-button front, back vent.</p>
+        <div class="specs"><span>Leather: <b>Lambskin</b></span><span>MOQ: <b>50 units</b></span><span>Lead Time: <b>25 Days</b></span></div>
+        <a href="contact.html" class="cta">Request Sample <svg width="13" height="13"><use href="#icon-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="thumb"><img src="assets/62642.jpg" alt="Notch Lapel Car Coat — genuine leather, wholesale manufacturer" loading="lazy"></div>
+        <div class="body">
+        <svg class="icon"><use href="#icon-jacket"/></svg>
+        <div class="name">Notch Lapel Car Coat</div>
+        <p class="desc">Mid-length, four-button front, slant welt pockets.</p>
+        <div class="specs"><span>Leather: <b>Full-Grain Cowhide</b></span><span>MOQ: <b>50 units</b></span><span>Lead Time: <b>25 Days</b></span></div>
+        <a href="contact.html" class="cta">Request Sample <svg width="13" height="13"><use href="#icon-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SHEARLING -->
+<div class="cat-block" id="shearling" style="border-bottom:none;">
+  <div class="container">
+    <div class="cat-block-head">
+      <div><span class="eyebrow">Style RXL-06</span><h2 style="margin-top:12px;">Shearling &amp; Fur</h2></div>
+      <p style="max-width:420px;">Genuine &amp; faux shearling linings, aviator collars, B-3 bomber silhouettes.</p>
+    </div>
+    <div class="item-grid">
+      <div class="item-card">
+        <div class="thumb"><img src="assets/62563.jpg" alt="Aviator Shearling Jacket — genuine leather, wholesale manufacturer" loading="lazy"></div>
+        <div class="body">
+        <svg class="icon"><use href="#icon-jacket"/></svg>
+        <div class="name">Aviator Shearling Jacket</div>
+        <p class="desc">Oversized collar, shearling cuffs &amp; hem.</p>
+        <div class="specs"><span>Leather: <b>Full-Grain Cowhide</b></span><span>MOQ: <b>30 units</b></span><span>Lead Time: <b>28 Days</b></span></div>
+        <a href="contact.html" class="cta">Request Sample <svg width="13" height="13"><use href="#icon-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="thumb"><img src="assets/62564.jpg" alt="B-3 Bomber, Shearling-Lined — genuine leather, wholesale manufacturer" loading="lazy"></div>
+        <div class="body">
+        <svg class="icon"><use href="#icon-jacket"/></svg>
+        <div class="name">B-3 Bomber, Shearling-Lined</div>
+        <p class="desc">Full shearling body lining, wrap collar.</p>
+        <div class="specs"><span>Leather: <b>Full-Grain Cowhide</b></span><span>MOQ: <b>30 units</b></span><span>Lead Time: <b>28 Days</b></span></div>
+        <a href="contact.html" class="cta">Request Sample <svg width="13" height="13"><use href="#icon-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="thumb"><img src="assets/62641.jpg" alt="Buckle-Strap Shearling Aviator — genuine leather, wholesale manufacturer" loading="lazy"></div>
+        <div class="body">
+        <svg class="icon"><use href="#icon-jacket"/></svg>
+        <div class="name">Buckle-Strap Shearling Aviator</div>
+        <p class="desc">Twin shoulder buckle tabs, belted waist hem.</p>
+        <div class="specs"><span>Leather: <b>Full-Grain Cowhide</b></span><span>MOQ: <b>30 units</b></span><span>Lead Time: <b>28 Days</b></span></div>
+        <a href="contact.html" class="cta">Request Sample <svg width="13" height="13"><use href="#icon-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="tight" style="background:var(--oxblood); border:none;">
+  <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px;">
+    <h3 style="margin:0; text-transform:uppercase; max-width:520px;">Don't see the exact style? We build from your tech pack.</h3>
+    <a href="custom-orders.html" class="btn btn-tan">Go To Custom / OEM →</a>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="container footer-top">
+    <div>
+      <a href="index.html" class="logo">RAW<span class="x">x</span></a>
+      <p style="margin-top:16px; max-width:260px; font-size:0.9rem;" data-i18n="footer.tagline"></p>
+    </div>
+    <div>
+      <h4 data-i18n="footer.h_catalog"></h4>
+      <ul>
+        <li><a href="catalog.html#biker" data-i18n="footer.cat_biker"></a></li>
+        <li><a href="catalog.html#bomber" data-i18n="footer.cat_bomber"></a></li>
+        <li><a href="catalog.html#varsity" data-i18n="footer.cat_varsity"></a></li>
+        <li><a href="catalog.html#vest" data-i18n="footer.cat_vest"></a></li>
+        <li><a href="catalog.html#trench" data-i18n="footer.cat_trench"></a></li>
+        <li><a href="catalog.html#shearling" data-i18n="footer.cat_shearling"></a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footer.h_company"></h4>
+      <ul>
+        <li><a href="about.html" data-i18n="footer.co_about"></a></li>
+        <li><a href="custom-orders.html" data-i18n="footer.co_custom"></a></li>
+        <li><a href="contact.html" data-i18n="footer.co_contact"></a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footer.h_trade"></h4>
+      <ul>
+        <li><a href="contact.html" data-i18n="footer.tr_quote"></a></li>
+        <li><a href="custom-orders.html" data-i18n="footer.tr_moq"></a></li>
+        <li><a href="about.html#compliance" data-i18n="footer.tr_compliance"></a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footer.h_contact"></h4>
+      <ul>
+        <li data-i18n-html="footer.addr"></li>
+        <li data-i18n="footer.email"></li>
+        <li data-i18n="footer.phone"></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span class="cur-year"></span> <span data-i18n="footer.rights"></span></span>
+    <div class="socials"><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">WhatsApp</a></div>
+  </div>
+</footer>
+
+<script>
+// Mobile nav toggle
+document.addEventListener('DOMContentLoaded', () => {
+  const burger = document.querySelector('.burger');
+  const navlinks = document.querySelector('.navlinks');
+  if (burger && navlinks) {
+    burger.addEventListener('click', () => {
+      navlinks.classList.toggle('open');
+      burger.textContent = navlinks.classList.contains('open') ? 'CLOSE' : 'MENU';
+    });
+  }
+
+  // RFQ / contact form handling (front-end only demo)
+  document.querySelectorAll('form[data-rfq]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.style.display = 'none';
+      const success = form.parentElement.querySelector('.form-success');
+      if (success) success.classList.add('show');
+    });
+  });
+
+  // Quantity tier chip -> highlight card
+  document.querySelectorAll('.tiers .tier').forEach((tier) => {
+    tier.addEventListener('click', () => {
+      document.querySelectorAll('.tiers .tier').forEach(t => t.classList.remove('active'));
+      tier.classList.add('active');
+      const input = document.getElementById('qtyTierInput');
+      if (input) input.value = tier.dataset.value || '';
+    });
+  });
+
+  // current year in footer
+  document.querySelectorAll('.cur-year').forEach(el => { el.textContent = new Date().getFullYear(); });
+});
+
+</script>
+<script src="assets/i18n.js"></script>
+<script src="assets/ai-widgets.js"></script>
+
+  </section>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script defer src="/rawx-root/rawx.js"></script>
   <script defer src="/rawx-root/rawx-bridge.js"></script>
 </body>
 </html>
+

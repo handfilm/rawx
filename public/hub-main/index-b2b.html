@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -28,6 +28,42 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="/rawx-root/hyper-engine.js?v=20261210"></script>
   <link rel="stylesheet" href="/rawx-root/rawx.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/3.4.1/tailwind.min.css"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          void: '#080808',
+          ink: '#0f0f0f',
+          panel: '#131313',
+          line: '#242424',
+          signal: '#e6231e',
+          bone: '#e9e6dd',
+          dim: '#8a8a85',
+        },
+        fontFamily: {
+          mono: ['"Space Mono"', 'monospace'],
+          cond: ['"Barlow Condensed"', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+  <style>
+  body { background:#080808; }
+  .tracking-tightest { letter-spacing: -0.02em; }
+  .stat-track { animation: scroll-left 32s linear infinite; }
+  @keyframes scroll-left { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+  .hard-shadow { box-shadow: 6px 6px 0px 0px #e6231e; }
+  .hard-shadow-sm { box-shadow: 4px 4px 0px 0px #242424; }
+  .crosshatch { background-image: linear-gradient(#1a1a1a 1px, transparent 1px), linear-gradient(90deg, #1a1a1a 1px, transparent 1px); background-size: 40px 40px; }
+  ::selection { background:#e6231e; color:#080808; }
+  input, select, textarea { background:#0f0f0f; }
+  input::placeholder, textarea::placeholder { color:#5a5a55; }
+</style>
 </head>
 <body>
   <div class="rawx-grain" aria-hidden="true"></div>
@@ -155,300 +191,260 @@
         </div>
       </div>
     </section>
+  <!-- FULL FUNCTIONAL WING APP MOUNTED DIRECTLY BELOW HERO -->
+  <section id="rawx-wing-live-app" style="position:relative;z-index:5;width:100%;min-height:100vh;background:#0a0a0a;">
 
 
-    <section id="wing-specimens" class="wings-detail-section">
-      <div class="section-header-strip">
+<!-- STAT TICKER -->
+<div class="w-full overflow-hidden bg-signal text-void border-b border-void py-1.5 whitespace-nowrap">
+  <div class="stat-track inline-flex font-mono text-[11px] font-bold tracking-widest uppercase">
+    <span class="px-4">● 10 PRODUCTION SLOTS / MONTH</span>
+    <span class="px-4">1,000M CUSTOM FABRIC — 3 DAY MILL</span>
+    <span class="px-4">AI TECH PACK — 15 MIN TURNAROUND</span>
+    <span class="px-4">PHYSICAL STRIKE-OFF — SAME DAY</span>
+    <span class="px-4">DHAKA → BERLIN — NEXT MORNING AIR</span>
+    <span class="px-4">● 10 PRODUCTION SLOTS / MONTH</span>
+    <span class="px-4">1,000M CUSTOM FABRIC — 3 DAY MILL</span>
+    <span class="px-4">AI TECH PACK — 15 MIN TURNAROUND</span>
+    <span class="px-4">PHYSICAL STRIKE-OFF — SAME DAY</span>
+    <span class="px-4">DHAKA → BERLIN — NEXT MORNING AIR</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="border-b border-line sticky top-0 z-40 bg-void/95 backdrop-blur">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="font-cond font-800 text-xl tracking-tighter uppercase">HANDS <span class="text-signal">&</span> HEAD <span class="text-dim text-xs font-mono align-top">/ VELOCITY</span></div>
+    <a href="#pilot-form" class="hidden sm:inline-block border border-signal text-signal text-[11px] font-bold uppercase tracking-widest px-4 py-2 hover:bg-signal hover:text-void transition-colors">Request Pilot Slot →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative border-b border-line crosshatch">
+  <div class="max-w-7xl mx-auto px-6 pt-16 pb-20">
+    <div class="inline-flex items-center gap-2 border border-line px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-dim mb-8">
+      <span class="w-1.5 h-1.5 bg-signal"></span> Dhaka, Bangladesh — 24/7 Production Floor
+    </div>
+    <h1 class="font-cond font-900 uppercase tracking-tightest leading-[0.9] text-5xl sm:text-6xl md:text-7xl lg:text-8xl max-w-5xl">
+      1,000 METERS OF <span class="text-signal">CUSTOM FABRIC</span> IN 3 DAYS.
+    </h1>
+    <p class="font-cond font-700 uppercase tracking-tight text-2xl sm:text-3xl md:text-4xl text-dim mt-4">
+      AI Design in 15 Minutes. Physical Samples in 24 Hours.
+    </p>
+    <p class="font-mono text-sm text-dim mt-6 max-w-xl leading-relaxed">
+      No 100,000-unit factory queue. No 3-month wait. We lock ten 5,000-unit production slots a month — 250+ GSM heavyweight acid wash, micro-batch runs of 50 pcs/design, 100 designs at once. Built for brands that can't afford to wait.
+    </p>
+    <div class="flex flex-wrap gap-4 mt-10">
+      <a href="#pilot-form" class="hard-shadow bg-signal text-void font-cond font-800 uppercase tracking-wide text-lg px-8 py-4 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all">Upload Tech Pack →</a>
+      <a href="#why" class="border border-line text-bone font-cond font-700 uppercase tracking-wide text-lg px-8 py-4 hover:border-bone transition-colors">See The Model</a>
+    </div>
+  </div>
+
+  <!-- STAT ROW -->
+  <div class="border-t border-line grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-line">
+    <div class="px-6 py-6">
+      <div class="font-cond font-900 text-4xl text-signal">3<span class="text-lg">DAYS</span></div>
+      <div class="text-[11px] uppercase tracking-widest text-dim mt-1">1,000m Fabric Mill Turnaround</div>
+    </div>
+    <div class="px-6 py-6">
+      <div class="font-cond font-900 text-4xl text-signal">250<span class="text-lg">GSM+</span></div>
+      <div class="text-[11px] uppercase tracking-widest text-dim mt-1">Heavyweight Acid Wash Ready</div>
+    </div>
+    <div class="px-6 py-6">
+      <div class="font-cond font-900 text-4xl text-signal">50<span class="text-lg">PCS</span></div>
+      <div class="text-[11px] uppercase tracking-widest text-dim mt-1">Micro-Batch / Design, 100 Designs</div>
+    </div>
+    <div class="px-6 py-6">
+      <div class="font-cond font-900 text-4xl text-signal">10<span class="text-lg">/MO</span></div>
+      <div class="text-[11px] uppercase tracking-widest text-dim mt-1">5,000-Unit Slots — Limited</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US: CONTRAST TABLE -->
+<section id="why" class="border-b border-line">
+  <div class="max-w-7xl mx-auto px-6 py-20">
+    <div class="text-signal text-[11px] font-bold uppercase tracking-widest mb-3">Why Us</div>
+    <h2 class="font-cond font-900 uppercase tracking-tightest text-4xl sm:text-5xl md:text-6xl leading-[0.95] mb-12">
+      WE KILLED THE<br><span class="text-dim">3-MONTH WAIT.</span>
+    </h2>
+
+    <div class="grid md:grid-cols-2 gap-0 border border-line">
+      <!-- Legacy -->
+      <div class="p-8 border-b md:border-b-0 md:border-r border-line bg-panel/40">
+        <div class="text-[11px] font-bold uppercase tracking-widest text-dim mb-6">Legacy Mega-Factory</div>
+        <ul class="space-y-5 font-mono text-sm text-dim">
+          <li class="flex gap-3"><span class="text-line">✕</span> 90–120 day production queue</li>
+          <li class="flex gap-3"><span class="text-line">✕</span> 100,000-unit minimum commitment</li>
+          <li class="flex gap-3"><span class="text-line">✕</span> Sample takes 2–3 weeks to see</li>
+          <li class="flex gap-3"><span class="text-line">✕</span> Design changes = new queue position</li>
+          <li class="flex gap-3"><span class="text-line">✕</span> Corporate approval chains, slow replies</li>
+          <li class="flex gap-3"><span class="text-line">✕</span> One design run, fixed capital risk</li>
+        </ul>
+      </div>
+      <!-- Us -->
+      <div class="p-8 bg-signal text-void">
+        <div class="text-[11px] font-bold uppercase tracking-widest mb-6">Hands & Head Velocity Line</div>
+        <ul class="space-y-5 font-mono text-sm font-bold">
+          <li class="flex gap-3"><span>✓</span> 14-day full cycle, RFQ to FOB-ready sample</li>
+          <li class="flex gap-3"><span>✓</span> 5,000-unit lock, 50pcs/design micro-batch</li>
+          <li class="flex gap-3"><span>✓</span> Physical strike-off same day, on a flight next AM</li>
+          <li class="flex gap-3"><span>✓</span> AI tech pack revision in 15 minutes, not weeks</li>
+          <li class="flex gap-3"><span>✓</span> Direct WhatsApp line to decision-makers</li>
+          <li class="flex gap-3"><span>✓</span> 100 designs tested per cycle, real market signal</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="border-b border-line crosshatch">
+  <div class="max-w-7xl mx-auto px-6 py-20">
+    <div class="text-signal text-[11px] font-bold uppercase tracking-widest mb-3">The Pipeline</div>
+    <h2 class="font-cond font-900 uppercase tracking-tightest text-4xl sm:text-5xl mb-12">RFQ → FOB IN 14 DAYS</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="border border-line p-6 hard-shadow-sm bg-ink">
+        <div class="font-cond font-900 text-5xl text-signal mb-4">01</div>
+        <div class="font-cond font-700 uppercase text-lg mb-2">Upload Tech Pack</div>
+        <p class="text-xs text-dim leading-relaxed">Submit your most complex design. AI parses spec, generates 4K mockup same session.</p>
+      </div>
+      <div class="border border-line p-6 hard-shadow-sm bg-ink">
+        <div class="font-cond font-900 text-5xl text-signal mb-4">02</div>
+        <div class="font-cond font-700 uppercase text-lg mb-2">3-Day Fabric Mill</div>
+        <p class="text-xs text-dim leading-relaxed">1,000m custom-milled, 250+ GSM, acid wash or raw — matched to your spec sheet.</p>
+      </div>
+      <div class="border border-line p-6 hard-shadow-sm bg-ink">
+        <div class="font-cond font-900 text-5xl text-signal mb-4">03</div>
+        <div class="font-cond font-700 uppercase text-lg mb-2">24H Strike-Off</div>
+        <p class="text-xs text-dim leading-relaxed">Physical sample printed same day, DHL to your door the next morning.</p>
+      </div>
+      <div class="border border-line p-6 hard-shadow-sm bg-ink">
+        <div class="font-cond font-900 text-5xl text-signal mb-4">04</div>
+        <div class="font-cond font-700 uppercase text-lg mb-2">5K Unit Production</div>
+        <p class="text-xs text-dim leading-relaxed">Micro-batch across up to 100 designs. NexOS portal tracks every stage live.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RFQ / PILOT FORM -->
+<section id="pilot-form" class="border-b border-line">
+  <div class="max-w-4xl mx-auto px-6 py-20">
+    <div class="text-signal text-[11px] font-bold uppercase tracking-widest mb-3">Pilot Drop Application</div>
+    <h2 class="font-cond font-900 uppercase tracking-tightest text-4xl sm:text-5xl mb-4">UPLOAD YOUR TECH PACK.</h2>
+    <p class="text-dim text-sm mb-10 max-w-xl leading-relaxed">One form. We respond in 24 hours with a fabric-matched quote and a production slot — if one's open this month. No spam, no sales call, just a real quote.</p>
+
+    <form id="pilotForm" class="border border-line bg-panel/30 p-6 sm:p-10 space-y-6">
+      <div class="grid sm:grid-cols-2 gap-6">
         <div>
-          <div class="section-index-eyebrow"><span>SPECIMEN INDEX //</span><span>/hub-main/index-b2b.html</span></div>
-          <h2 class="section-heading">ATELIER <span class="section-heading-serif">Specimens</span></h2>
+          <label class="text-[11px] uppercase tracking-widest text-dim block mb-2">Brand / Company *</label>
+          <input required name="company" type="text" placeholder="e.g. NORTHCODE STUDIO" class="w-full border border-line px-4 py-3 text-sm text-bone focus:border-signal outline-none">
         </div>
-        <button type="button" class="section-shuffle-btn" data-shuffle-target="wings" aria-label="Shuffle Wing Specimens">
-          <span>SHUFFLE</span><span aria-hidden="true">&#8635;</span>
-        </button>
-      </div>
-
-      <div id="wing-detail-grid" class="wing-detail-grid">
-
-        <article
-          class="wing-detail-card"
-          data-inspect-trigger="true"
-          data-flash-group="hub"
-          data-frame="frame-facial"
-          data-sku="B2B-301"
-          data-title="OEM Heavy Fleece Program"
-          data-category="PRIVATE LABEL"
-          data-specs="480 GSM Diagonal Fleece · MOQ 120 pcs · FOB Dhaka"
-          data-video="/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(12).mp4"
-          data-image="/hub-main/assets/rawx-b2b.jpg"
-          data-wing="/hub-main/index-b2b.html"
-        >
-          <div class="wing-detail-media">
-            <img src="/hub-main/assets/rawx-b2b.jpg" data-fallback-src="/assets/legacy/rwx-03.jpg" alt="OEM Heavy Fleece Program" loading="lazy" class="ken-burns-card frame-facial">
-            <video class="card-autoplay-video frame-facial" autoplay muted loop playsinline preload="metadata" poster="/hub-main/assets/rawx-b2b.jpg" src="/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(12).mp4"></video>
-            <span class="wing-detail-tag">B2B-301</span>
-          </div>
-          <div class="wing-detail-body">
-            <h3 class="wing-detail-title">OEM Heavy Fleece Program</h3>
-            <p class="wing-detail-meta">480 GSM Diagonal Fleece · MOQ 120 pcs · FOB Dhaka</p>
-            <div class="wing-detail-footer">
-              <span class="wing-inspect-hint">INSPECT SPEC SHEET</span>
-              <button
-                type="button"
-                class="wing-direct-link"
-                data-commission-trigger="true"
-                data-track="physical"
-                data-sku="B2B-301"
-                data-title="OEM Heavy Fleece Program"
-                data-wing="/hub-main/index-b2b.html"
-              >72H COMMISSION &rarr;</button>
-            </div>
-          </div>
-        </article>
-
-        <article
-          class="wing-detail-card"
-          data-inspect-trigger="true"
-          data-flash-group="hub"
-          data-frame="frame-hip"
-          data-sku="B2B-302"
-          data-title="Mill Sprint Textile Dye"
-          data-category="TEXTILE LAB"
-          data-specs="1,000m Any Weave in 3 Days · Reactive Vat Dye"
-          data-video="/rawx-lingerie-main/assets/videos/rawx-intro.mp4"
-          data-image="/hub-main/assets/rawx-textiles.jpg"
-          data-wing="/hub-main/index-b2b.html"
-        >
-          <div class="wing-detail-media">
-            <img src="/hub-main/assets/rawx-textiles.jpg" data-fallback-src="/assets/legacy/rwx-08.jpg" alt="Mill Sprint Textile Dye" loading="lazy" class="ken-burns-card frame-hip">
-            <video class="card-autoplay-video frame-hip" autoplay muted loop playsinline preload="metadata" poster="/hub-main/assets/rawx-textiles.jpg" src="/rawx-lingerie-main/assets/videos/rawx-intro.mp4"></video>
-            <span class="wing-detail-tag">B2B-302</span>
-          </div>
-          <div class="wing-detail-body">
-            <h3 class="wing-detail-title">Mill Sprint Textile Dye</h3>
-            <p class="wing-detail-meta">1,000m Any Weave in 3 Days · Reactive Vat Dye</p>
-            <div class="wing-detail-footer">
-              <span class="wing-inspect-hint">INSPECT SPEC SHEET</span>
-              <button
-                type="button"
-                class="wing-direct-link"
-                data-commission-trigger="true"
-                data-track="physical"
-                data-sku="B2B-302"
-                data-title="Mill Sprint Textile Dye"
-                data-wing="/hub-main/index-b2b.html"
-              >72H COMMISSION &rarr;</button>
-            </div>
-          </div>
-        </article>
-
-        <article
-          class="wing-detail-card"
-          data-inspect-trigger="true"
-          data-flash-group="hub"
-          data-frame="frame-facial"
-          data-sku="B2B-303"
-          data-title="Corporate Uniform Shell"
-          data-category="TECHNICAL OEM"
-          data-specs="Water-Repellent Bond · Laser Seam Tape · 72H Sample"
-          data-video="/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(6).mp4"
-          data-image="/hub-main/assets/rawx-home.jpg"
-          data-wing="/hub-main/index-b2b.html"
-        >
-          <div class="wing-detail-media">
-            <img src="/hub-main/assets/rawx-home.jpg" data-fallback-src="/assets/legacy/rwx-09.jpg" alt="Corporate Uniform Shell" loading="lazy" class="ken-burns-card frame-facial">
-            <video class="card-autoplay-video frame-facial" autoplay muted loop playsinline preload="metadata" poster="/hub-main/assets/rawx-home.jpg" src="/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(6).mp4"></video>
-            <span class="wing-detail-tag">B2B-303</span>
-          </div>
-          <div class="wing-detail-body">
-            <h3 class="wing-detail-title">Corporate Uniform Shell</h3>
-            <p class="wing-detail-meta">Water-Repellent Bond · Laser Seam Tape · 72H Sample</p>
-            <div class="wing-detail-footer">
-              <span class="wing-inspect-hint">INSPECT SPEC SHEET</span>
-              <button
-                type="button"
-                class="wing-direct-link"
-                data-commission-trigger="true"
-                data-track="physical"
-                data-sku="B2B-303"
-                data-title="Corporate Uniform Shell"
-                data-wing="/hub-main/index-b2b.html"
-              >72H COMMISSION &rarr;</button>
-            </div>
-          </div>
-        </article>
-
-        <article
-          class="wing-detail-card"
-          data-inspect-trigger="true"
-          data-flash-group="hub"
-          data-frame="frame-hip"
-          data-sku="B2B-304"
-          data-title="Export Carry Baseline"
-          data-category="FULL-GRAIN B2B"
-          data-specs="6 SPI Saddle Stitch · Solid Brass · Private Emboss"
-          data-video="/rawx-lingerie-main/assets/videos/generated_video%20(28).mp4"
-          data-image="/rawx-leather-main/assets/products/bag-020.jpg"
-          data-wing="/hub-main/index-b2b.html"
-        >
-          <div class="wing-detail-media">
-            <img src="/rawx-leather-main/assets/products/bag-020.jpg" data-fallback-src="/assets/legacy/rwx-01.jpg" alt="Export Carry Baseline" loading="lazy" class="ken-burns-card frame-hip">
-            <video class="card-autoplay-video frame-hip" autoplay muted loop playsinline preload="metadata" poster="/rawx-leather-main/assets/products/bag-020.jpg" src="/rawx-lingerie-main/assets/videos/generated_video%20(28).mp4"></video>
-            <span class="wing-detail-tag">B2B-304</span>
-          </div>
-          <div class="wing-detail-body">
-            <h3 class="wing-detail-title">Export Carry Baseline</h3>
-            <p class="wing-detail-meta">6 SPI Saddle Stitch · Solid Brass · Private Emboss</p>
-            <div class="wing-detail-footer">
-              <span class="wing-inspect-hint">INSPECT SPEC SHEET</span>
-              <button
-                type="button"
-                class="wing-direct-link"
-                data-commission-trigger="true"
-                data-track="physical"
-                data-sku="B2B-304"
-                data-title="Export Carry Baseline"
-                data-wing="/hub-main/index-b2b.html"
-              >72H COMMISSION &rarr;</button>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="rawx-footer">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand-title">RAWx</div>
-        <p class="footer-statement">Zero-deviation industrial apparel engineered by <strong>HANDS &amp; HEAD</strong> in Dhaka and powered by <strong>Storyboard.handsandhead.com</strong>.</p>
-      </div>
-      <div>
-        <h3 class="footer-col-title">01 // Atelier Wings</h3>
-        <ul class="footer-links-list">
-          <li><a href="/">Master Atelier</a></li>
-          <li><a href="/hub-main/">Atelier Hub</a></li>
-          <li><a href="/rawx-lingerie-main/">Lingerie</a></li>
-          <li><a href="/harness-main/">Harness</a></li>
-          <li><a href="/rawx-harness/">Pendulum Hero</a></li>
-          <li><a href="/jacket-main/">Jackets</a></li>
-          <li><a href="/leather-main/">Leather Craft</a></li>
-          <li><a href="/rmg-main/">RMG Floor</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="footer-col-title">02 // Architecture</h3>
-        <ul class="footer-links-list single-col">
-          <li><a href="/me-main/">Rakib Himon Monograph</a></li>
-          <li><a href="/hub-main/index-about.html#protocol">72H Prototype Protocol</a></li>
-          <li><a href="/articles-main/">Journal &amp; Manifesto</a></li>
-          <li><a href="/rawx-motion-lab/">Motion Lab</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="footer-arutemika-line">Arutemika operates as an independent real leather exporter (technology provided by HANDS &amp; HEAD).</p>
-    <div class="footer-bottom-bar">
-      <span>&copy; 2026 RAWx &middot; HANDS &amp; HEAD &middot; RAKIB HIMON</span>
-      <span class="tabular">DHAKA NODE 1-2-3 &middot; MOQ 120 PCS</span>
-    </div>
-  </footer>
-
-  <div id="rawx-inspect-backdrop" aria-hidden="true"></div>
-  <aside id="rawx-inspect-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="inspect-title">
-    <div class="drawer-header">
-      <div>
-        <div id="inspect-sku" class="drawer-eyebrow">SPECIMEN SPEC SHEET</div>
-        <h2 id="inspect-title" class="drawer-title">RAWx Specimen</h2>
-      </div>
-      <button id="inspect-close-btn" type="button" class="drawer-close-btn" aria-label="Close Spec Sheet Drawer">&times;</button>
-    </div>
-    <div class="inspect-media-stage">
-      <img id="inspect-fallback-img" src="/assets/legacy/rwx-01.jpg" data-fallback-src="/assets/legacy/rwx-02.jpg" alt="Specimen Preview" class="ken-burns-card">
-      <video id="inspect-video" class="inspect-loop-video" autoplay muted loop playsinline preload="auto" poster="/assets/legacy/rwx-01.jpg"></video>
-      <span id="inspect-category" class="inspect-category-badge">ATELIER DIVISION</span>
-    </div>
-    <div class="drawer-body">
-      <div class="inspect-spec-block">
-        <span class="inspect-spec-label">TECHNICAL SPECIFICATION</span>
-        <p id="inspect-specs" class="inspect-spec-text">MOQ 120 pcs &middot; 7-12D Sampling &middot; 72H Prototype</p>
-      </div>
-      <div class="inspect-actions">
-        <button id="inspect-commission-btn" type="button" class="drawer-submit-btn">COMMISSION THIS SPECIMEN &rarr;</button>
-        <a id="inspect-wing-link" href="/hub-main/index-b2b.html" class="drawer-whatsapp-btn"><span>OPEN WING INDEX</span><span>&rarr;</span></a>
-      </div>
-    </div>
-  </aside>
-
-  <div id="rawx-drawer-backdrop" aria-hidden="true"></div>
-  <aside id="rawx-commission-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawer-heading">
-    <div class="drawer-header">
-      <div>
-        <div id="drawer-eyebrow" class="drawer-eyebrow">// DUAL-TRACK DIRECT COMMISSION //</div>
-        <h2 id="drawer-heading" class="drawer-title">72H PROTOTYPE COMMISSION</h2>
-      </div>
-      <button id="drawer-close-btn" type="button" class="drawer-close-btn" aria-label="Close Commission Drawer">&times;</button>
-    </div>
-    <div class="drawer-body">
-      <div class="drawer-track-switch" role="tablist" aria-label="Commission Track Selector">
-        <button type="button" class="drawer-track-btn is-active" data-track-tab="physical" role="tab" aria-selected="true">RAWx 72H PROTOTYPE</button>
-        <button type="button" class="drawer-track-btn" data-track-tab="digital" role="tab" aria-selected="false">STORYBOARD / TECH LICENSE</button>
-      </div>
-      <div id="drawer-sla-physical" class="drawer-sla-box">
-        <div class="drawer-sla-item"><span>PROTOTYPE SLA</span><strong>72H TURNAROUND</strong></div>
-        <div class="drawer-sla-item"><span>SAMPLING &amp; MOQ</span><strong>7–12 DAYS &middot; 120 PCS</strong></div>
-      </div>
-      <div id="drawer-sla-digital" class="drawer-sla-box is-hidden">
-        <div class="drawer-sla-item"><span>COMMERCIAL ENGINE</span><strong>STORYBOARD.HANDSANDHEAD.COM</strong></div>
-        <div class="drawer-sla-item"><span>PRINCIPAL ARCHITECT</span><strong>RAKIB HIMON</strong></div>
-      </div>
-      <div id="drawer-selected-sku" class="drawer-selected-sku">
-        <span id="drawer-selected-sku-text"></span>
-        <button id="drawer-clear-sku" type="button" style="background:transparent;border:none;color:#eab308;cursor:pointer;font-size:0.75rem;">CLEAR &times;</button>
-      </div>
-      <form id="commission-form" class="drawer-form" novalidate>
-        <div id="physical-wing-field" class="form-field">
-          <label for="commission-wing">ATELIER WING / DIVISION</label>
-          <select id="commission-wing" name="wing">
-            <option value="/hub-main/index-b2b.html" selected>B2B Spec Engine (/hub-main/index-b2b.html)</option>
-            <option value="/hub-main/">01 // Bespoke Atelier Hub (/hub-main/)</option>
-            <option value="/rawx-lingerie-main/">02 // RAWx Lingerie (/rawx-lingerie-main/)</option>
-            <option value="/harness-main/">03 // Harness Systems (/harness-main/)</option>
-            <option value="/jacket-main/">04 // Jacket Systems (/jacket-main/)</option>
-            <option value="/leather-main/">05 // Leather Craft (/leather-main/)</option>
+        <div>
+          <label class="text-[11px] uppercase tracking-widest text-dim block mb-2">Contact Name *</label>
+          <input required name="name" type="text" placeholder="Full name" class="w-full border border-line px-4 py-3 text-sm text-bone focus:border-signal outline-none">
+        </div>
+        <div>
+          <label class="text-[11px] uppercase tracking-widest text-dim block mb-2">Business Email *</label>
+          <input required name="email" type="email" placeholder="you@brand.com" class="w-full border border-line px-4 py-3 text-sm text-bone focus:border-signal outline-none">
+        </div>
+        <div>
+          <label class="text-[11px] uppercase tracking-widest text-dim block mb-2">WhatsApp / Phone</label>
+          <input name="phone" type="text" placeholder="+1 555 000 0000" class="w-full border border-line px-4 py-3 text-sm text-bone focus:border-signal outline-none">
+        </div>
+        <div>
+          <label class="text-[11px] uppercase tracking-widest text-dim block mb-2">Target Quantity *</label>
+          <select required name="quantity" class="w-full border border-line px-4 py-3 text-sm text-bone focus:border-signal outline-none">
+            <option value="">Select range</option>
+            <option>5,000 pcs (1 slot)</option>
+            <option>10,000 pcs (2 slots)</option>
+            <option>15,000+ pcs (3+ slots)</option>
+            <option>Not sure yet</option>
           </select>
         </div>
-        <div id="digital-service-field" class="form-field is-hidden">
-          <label for="commission-service">COMMERCIAL ENGINE</label>
-          <select id="commission-service" name="service">
-            <option value="Storyboard Codebase / Enterprise Service">Storyboard Codebase / Enterprise Service</option>
-            <option value="Direct Executive Brief — Rakib Himon">Direct Executive Brief — Rakib Himon</option>
+        <div>
+          <label class="text-[11px] uppercase tracking-widest text-dim block mb-2">Fabric / GSM *</label>
+          <select required name="fabric" class="w-full border border-line px-4 py-3 text-sm text-bone focus:border-signal outline-none">
+            <option value="">Select spec</option>
+            <option>250–280gsm Heavyweight Cotton</option>
+            <option>300gsm+ Fleece / Acid Wash</option>
+            <option>Custom GSM — specify below</option>
+            <option>Advise me</option>
           </select>
         </div>
-        <div class="form-field">
-          <label for="commission-name">YOUR NAME / LABEL</label>
-          <input id="commission-name" name="name" type="text" maxlength="200" required placeholder="Founder or Studio Name">
-        </div>
-        <div class="form-field">
-          <label for="commission-contact">EMAIL OR WHATSAPP</label>
-          <input id="commission-contact" name="contact" type="text" maxlength="320" required placeholder="founder@brand.com">
-        </div>
-        <div class="form-field">
-          <label id="commission-inquiry-label" for="commission-inquiry">PROTOTYPE BRIEF &amp; QTY</label>
-          <textarea id="commission-inquiry" name="inquiry" rows="4" maxlength="5000" required placeholder="Specify silhouette, GSM or leather gauge, and target delivery window..."></textarea>
-        </div>
-        <button id="commission-submit-btn" type="submit" class="drawer-submit-btn">TRANSMIT 72H COMMISSION</button>
-        <a id="drawer-whatsapp-btn" href="https://wa.me/8801700000000" target="_blank" rel="noopener noreferrer" class="drawer-whatsapp-btn">
-          <span>1-CLICK WHATSAPP ATELIER</span><span>&rarr;</span>
-        </a>
-      </form>
-      <div id="drawer-feedback" class="drawer-feedback" role="status" aria-live="polite"></div>
-    </div>
-  </aside>
+      </div>
 
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+      <div>
+        <label class="text-[11px] uppercase tracking-widest text-dim block mb-2">Upload Tech Pack (PDF / AI / PNG) *</label>
+        <div class="border border-dashed border-line px-4 py-8 text-center hover:border-signal transition-colors cursor-pointer" onclick="document.getElementById('techpack').click()">
+          <input required id="techpack" name="techpack" type="file" accept=".pdf,.ai,.png,.jpg,.jpeg" class="hidden" onchange="document.getElementById('fileLabel').innerText = this.files[0]?.name || 'Drop file or click to upload'">
+          <span id="fileLabel" class="text-sm text-dim">Drop file or click to upload — your most complex design first</span>
+        </div>
+      </div>
+
+      <div>
+        <label class="text-[11px] uppercase tracking-widest text-dim block mb-2">Notes</label>
+        <textarea name="message" rows="3" placeholder="Target price, delivery window, anything we should know" class="w-full border border-line px-4 py-3 text-sm text-bone focus:border-signal outline-none"></textarea>
+      </div>
+
+      <button type="submit" class="w-full hard-shadow bg-signal text-void font-cond font-800 uppercase tracking-wide text-lg py-4 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all">
+        Submit Pilot Application →
+      </button>
+      <p class="text-[11px] text-dim text-center">10 slots/month. First-confirmed, first-served. We respond within 24 hours.</p>
+    </form>
+
+    <div id="formSuccess" class="hidden border border-signal bg-signal/10 p-8 text-center mt-6">
+      <div class="font-cond font-800 uppercase text-2xl text-signal mb-2">Application Received</div>
+      <p class="text-sm text-dim">Check your inbox — quote and slot availability within 24 hours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="max-w-7xl mx-auto px-6 py-10 flex flex-col sm:flex-row justify-between gap-4 text-[11px] uppercase tracking-widest text-dim">
+  <div>HANDS & HEAD · Velocity Line · Dhaka, Bangladesh</div>
+  <div>Part of H&H Nexus · handsandhead.com</div>
+</footer>
+
+<script>
+  // === MAKE.COM WEBHOOK INTEGRATION ===
+  // Replace with your actual Make.com scenario webhook URL (Custom Webhook trigger module)
+  const MAKE_WEBHOOK_URL = "https://hook.us1.make.com/REPLACE_WITH_YOUR_WEBHOOK_ID";
+
+  document.getElementById('pilotForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const formData = new FormData(form); // includes file, multipart — Make.com Custom Webhook accepts this directly
+
+    submitBtn.disabled = true;
+    submitBtn.innerText = "SUBMITTING...";
+
+    try {
+      const res = await fetch(MAKE_WEBHOOK_URL, {
+        method: "POST",
+        body: formData
+      });
+      if (!res.ok) throw new Error("Webhook error");
+      form.classList.add('hidden');
+      document.getElementById('formSuccess').classList.remove('hidden');
+    } catch (err) {
+      submitBtn.disabled = false;
+      submitBtn.innerText = "Submit Pilot Application →";
+      alert("Something went wrong sending your application. Please try again or WhatsApp us directly.");
+      console.error(err);
+    }
+  });
+</script>
+
+
+  </section>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script defer src="/rawx-root/rawx.js"></script>
   <script defer src="/rawx-root/rawx-bridge.js"></script>
 </body>
 </html>
+

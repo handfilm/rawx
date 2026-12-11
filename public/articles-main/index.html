@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -28,6 +28,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="/rawx-root/hyper-engine.js?v=20261210"></script>
   <link rel="stylesheet" href="/rawx-root/rawx.css">
+
+  <link rel="stylesheet" href="style-article.css">
+  <link rel="stylesheet" href="article-social.css">
 </head>
 <body>
   <div class="rawx-grain" aria-hidden="true"></div>
@@ -155,300 +158,220 @@
         </div>
       </div>
     </section>
+  <!-- FULL FUNCTIONAL WING APP MOUNTED DIRECTLY BELOW HERO -->
+  <section id="rawx-wing-live-app" style="position:relative;z-index:5;width:100%;min-height:100vh;background:#0a0a0a;">
 
 
-    <section id="wing-specimens" class="wings-detail-section">
-      <div class="section-header-strip">
-        <div>
-          <div class="section-index-eyebrow"><span>SPECIMEN INDEX //</span><span>/articles-main/</span></div>
-          <h2 class="section-heading">ATELIER <span class="section-heading-serif">Specimens</span></h2>
+<!-- ================= SYSTEM READOUT STRIP ================= -->
+<div class="sys-strip">
+  <span class="sys-item">RAWX_ENGINE // FIELD_LOG</span>
+  <span class="sys-item sys-item-right" id="sysClock">--:--:--</span>
+</div>
+
+<!-- ================= NAV ================= -->
+<nav class="nav">
+  <a class="nav-brand" href="#top">
+    <span class="nav-brand-main">RAKIB_HIMON</span>
+    <span class="nav-brand-sub" data-i18n="nav.role">WORKFLOW ARCHITECT</span>
+  </a>
+  <div class="nav-right">
+    <a href="index.html" class="dock-btn" style="border:1px solid var(--panel-line); font-size:11px; padding:6px 12px; border-radius:4px; margin-right:8px;">← INDEX</a>
+    <span class="nav-sig" data-i18n="nav.sig">SIG: 4-STAGE</span>
+    <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+      <span class="lt-en active" data-lang-btn="en">EN</span>
+      <span class="lt-sep">//</span>
+      <span class="lt-bn" data-lang-btn="bn">BN</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ================= STAGE RAIL (desktop only) ================= -->
+<aside class="stage-rail" id="stageRail">
+  <div class="rail-line"></div>
+  <a href="#sheets" class="rail-node" data-stage="1"><span class="rail-num">01</span><span class="rail-label" data-i18n="rail.01">SHEETS</span></a>
+  <a href="#appsscript" class="rail-node" data-stage="2"><span class="rail-num">02</span><span class="rail-label" data-i18n="rail.02">API ENGINE</span></a>
+  <a href="#codespaces" class="rail-node" data-stage="3"><span class="rail-num">03</span><span class="rail-label" data-i18n="rail.03">CLOUD IDE</span></a>
+  <a href="#termux" class="rail-node" data-stage="4"><span class="rail-num">04</span><span class="rail-label" data-i18n="rail.04">TACTICAL</span></a>
+</aside>
+
+<!-- ================= HERO ================= -->
+
+
+<!-- ================= ARTICLE ================= -->
+<main class="article">
+
+  <!-- SECTION 01 — THE PHYSICAL TOLL -->
+  <section class="section" id="intro">
+    <div class="section-head">
+      <span class="section-eyebrow" data-i18n="s1.eyebrow">01 // THE PROBLEM</span>
+      <h2 class="section-title" data-i18n="s1.title">The Body Wasn't Built for One Chair</h2>
+    </div>
+    <div class="section-body two-col">
+      <div class="col-text">
+        <p data-i18n="s1.p1">Eleven hours into a color grade, the pain stops being about the work and starts being about the chair. Stiff shoulders. A locked lower back. Eyes that have stared at the same 27-inch panel since sunrise. For years the assumption in this industry was simple: real work happens at a desk, on a machine powerful enough to carry it, and everything else is a compromise. That assumption is what breaks bodies.</p>
+        <p data-i18n="s1.p2">The fix isn't a better chair. It's refusing to let one machine be the only place work can happen. A distributed workflow means the work follows the operator, not the other way around — from the studio, to a client's office, to a rooftop at midnight when the only thing open is a laptop and a coffee.</p>
+      </div>
+      <figure class="col-figure">
+        <img src="assets/workflow-architect/intro-portrait.jpeg" alt="An operator reviewing a technical blueprint interface on a large monitor">
+        <figcaption><span data-i18n="s1.fig">FIG. 01 // THE OPERATOR, REVIEWING</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="trio-lede">
+      <p data-i18n="s1.p3">Three devices, three jobs — one autonomous chain of command.</p>
+    </div>
+    <div class="trio-grid">
+      <figure class="trio-card">
+        <img src="assets/workflow-architect/pc-station.jpeg" alt="A dual-monitor desk setup displaying architectural blueprints and code">
+        <div class="trio-card-body">
+          <span class="trio-tag">01 // PC</span>
+          <h4 data-i18n="s1.pc">The Heavy-Lifting Command Center</h4>
+          <p data-i18n="s1.pcBody">The only machine trusted with 2TB of visual archive and the compute weight of a full presentation build.</p>
         </div>
-        <button type="button" class="section-shuffle-btn" data-shuffle-target="wings" aria-label="Shuffle Wing Specimens">
-          <span>SHUFFLE</span><span aria-hidden="true">&#8635;</span>
-        </button>
-      </div>
-
-      <div id="wing-detail-grid" class="wing-detail-grid">
-
-        <article
-          class="wing-detail-card"
-          data-inspect-trigger="true"
-          data-flash-group="rmg"
-          data-frame="frame-hip"
-          data-sku="JRN-01"
-          data-title="The 1,000-Meter 3-Day Sprint"
-          data-category="DISPATCH 01"
-          data-specs="Mill Loom Calibration &amp; Direct Yarn Allocation in Dhaka"
-          data-video="/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(8).mp4"
-          data-image="/rmg-main/IMG_COM_202606271706444130.webp"
-          data-wing="/articles-main/"
-        >
-          <div class="wing-detail-media">
-            <img src="/rmg-main/IMG_COM_202606271706444130.webp" data-fallback-src="/assets/legacy/rwx-01.jpg" alt="The 1,000-Meter 3-Day Sprint" loading="lazy" class="ken-burns-card frame-hip">
-            <video class="card-autoplay-video frame-hip" autoplay muted loop playsinline preload="metadata" poster="/rmg-main/IMG_COM_202606271706444130.webp" src="/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(8).mp4"></video>
-            <span class="wing-detail-tag">JRN-01</span>
-          </div>
-          <div class="wing-detail-body">
-            <h3 class="wing-detail-title">The 1,000-Meter 3-Day Sprint</h3>
-            <p class="wing-detail-meta">Mill Loom Calibration &amp; Direct Yarn Allocation in Dhaka</p>
-            <div class="wing-detail-footer">
-              <span class="wing-inspect-hint">INSPECT SPEC SHEET</span>
-              <button
-                type="button"
-                class="wing-direct-link"
-                data-commission-trigger="true"
-                data-track="physical"
-                data-sku="JRN-01"
-                data-title="The 1,000-Meter 3-Day Sprint"
-                data-wing="/articles-main/"
-              >72H COMMISSION &rarr;</button>
-            </div>
-          </div>
-        </article>
-
-        <article
-          class="wing-detail-card"
-          data-inspect-trigger="true"
-          data-flash-group="rmg"
-          data-frame="frame-facial"
-          data-sku="JRN-02"
-          data-title="Zero PU: Full-Grain Doctrine"
-          data-category="DISPATCH 02"
-          data-specs="Why Aniline Veg-Tan Outlasts Synthetic Coated Splits"
-          data-video="/rawx-lingerie-main/assets/videos/generated_video%20(28).mp4"
-          data-image="/rawx-leather-main/assets/hero/slide-3.jpg"
-          data-wing="/articles-main/"
-        >
-          <div class="wing-detail-media">
-            <img src="/rawx-leather-main/assets/hero/slide-3.jpg" data-fallback-src="/assets/legacy/rwx-02.jpg" alt="Zero PU: Full-Grain Doctrine" loading="lazy" class="ken-burns-card frame-facial">
-            <video class="card-autoplay-video frame-facial" autoplay muted loop playsinline preload="metadata" poster="/rawx-leather-main/assets/hero/slide-3.jpg" src="/rawx-lingerie-main/assets/videos/generated_video%20(28).mp4"></video>
-            <span class="wing-detail-tag">JRN-02</span>
-          </div>
-          <div class="wing-detail-body">
-            <h3 class="wing-detail-title">Zero PU: Full-Grain Doctrine</h3>
-            <p class="wing-detail-meta">Why Aniline Veg-Tan Outlasts Synthetic Coated Splits</p>
-            <div class="wing-detail-footer">
-              <span class="wing-inspect-hint">INSPECT SPEC SHEET</span>
-              <button
-                type="button"
-                class="wing-direct-link"
-                data-commission-trigger="true"
-                data-track="physical"
-                data-sku="JRN-02"
-                data-title="Zero PU: Full-Grain Doctrine"
-                data-wing="/articles-main/"
-              >72H COMMISSION &rarr;</button>
-            </div>
-          </div>
-        </article>
-
-        <article
-          class="wing-detail-card"
-          data-inspect-trigger="true"
-          data-flash-group="rmg"
-          data-frame="frame-hip"
-          data-sku="JRN-03"
-          data-title="72-Hour Prototype Physics"
-          data-category="DISPATCH 03"
-          data-specs="From Gerber Pattern Plot to Airbill in 3 Calendar Days"
-          data-video="/rawx-lingerie-main/assets/videos/rawx-intro.mp4"
-          data-image="/hub-main/assets/rawx-textiles.jpg"
-          data-wing="/articles-main/"
-        >
-          <div class="wing-detail-media">
-            <img src="/hub-main/assets/rawx-textiles.jpg" data-fallback-src="/assets/legacy/rwx-05.jpg" alt="72-Hour Prototype Physics" loading="lazy" class="ken-burns-card frame-hip">
-            <video class="card-autoplay-video frame-hip" autoplay muted loop playsinline preload="metadata" poster="/hub-main/assets/rawx-textiles.jpg" src="/rawx-lingerie-main/assets/videos/rawx-intro.mp4"></video>
-            <span class="wing-detail-tag">JRN-03</span>
-          </div>
-          <div class="wing-detail-body">
-            <h3 class="wing-detail-title">72-Hour Prototype Physics</h3>
-            <p class="wing-detail-meta">From Gerber Pattern Plot to Airbill in 3 Calendar Days</p>
-            <div class="wing-detail-footer">
-              <span class="wing-inspect-hint">INSPECT SPEC SHEET</span>
-              <button
-                type="button"
-                class="wing-direct-link"
-                data-commission-trigger="true"
-                data-track="physical"
-                data-sku="JRN-03"
-                data-title="72-Hour Prototype Physics"
-                data-wing="/articles-main/"
-              >72H COMMISSION &rarr;</button>
-            </div>
-          </div>
-        </article>
-
-        <article
-          class="wing-detail-card"
-          data-inspect-trigger="true"
-          data-flash-group="rmg"
-          data-frame="frame-facial"
-          data-sku="JRN-04"
-          data-title="No Markup for a Name"
-          data-category="MANIFESTO"
-          data-specs="Replacing Retail Wholesale Multiples with Factory Truth"
-          data-video="/rawx-lingerie-main/assets/videos/nayanthara%20(1).mp4"
-          data-image="/hub-main/assets/portrait-black-tee.jpg"
-          data-wing="/articles-main/"
-        >
-          <div class="wing-detail-media">
-            <img src="/hub-main/assets/portrait-black-tee.jpg" data-fallback-src="/assets/legacy/rwx-06.jpg" alt="No Markup for a Name" loading="lazy" class="ken-burns-card frame-facial">
-            <video class="card-autoplay-video frame-facial" autoplay muted loop playsinline preload="metadata" poster="/hub-main/assets/portrait-black-tee.jpg" src="/rawx-lingerie-main/assets/videos/nayanthara%20(1).mp4"></video>
-            <span class="wing-detail-tag">JRN-04</span>
-          </div>
-          <div class="wing-detail-body">
-            <h3 class="wing-detail-title">No Markup for a Name</h3>
-            <p class="wing-detail-meta">Replacing Retail Wholesale Multiples with Factory Truth</p>
-            <div class="wing-detail-footer">
-              <span class="wing-inspect-hint">INSPECT SPEC SHEET</span>
-              <button
-                type="button"
-                class="wing-direct-link"
-                data-commission-trigger="true"
-                data-track="physical"
-                data-sku="JRN-04"
-                data-title="No Markup for a Name"
-                data-wing="/articles-main/"
-              >72H COMMISSION &rarr;</button>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="rawx-footer">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand-title">RAWx</div>
-        <p class="footer-statement">Zero-deviation industrial apparel engineered by <strong>HANDS &amp; HEAD</strong> in Dhaka and powered by <strong>Storyboard.handsandhead.com</strong>.</p>
-      </div>
-      <div>
-        <h3 class="footer-col-title">01 // Atelier Wings</h3>
-        <ul class="footer-links-list">
-          <li><a href="/">Master Atelier</a></li>
-          <li><a href="/hub-main/">Atelier Hub</a></li>
-          <li><a href="/rawx-lingerie-main/">Lingerie</a></li>
-          <li><a href="/harness-main/">Harness</a></li>
-          <li><a href="/rawx-harness/">Pendulum Hero</a></li>
-          <li><a href="/jacket-main/">Jackets</a></li>
-          <li><a href="/leather-main/">Leather Craft</a></li>
-          <li><a href="/rmg-main/">RMG Floor</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="footer-col-title">02 // Architecture</h3>
-        <ul class="footer-links-list single-col">
-          <li><a href="/me-main/">Rakib Himon Monograph</a></li>
-          <li><a href="/hub-main/index-about.html#protocol">72H Prototype Protocol</a></li>
-          <li><a href="/articles-main/">Journal &amp; Manifesto</a></li>
-          <li><a href="/rawx-motion-lab/">Motion Lab</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="footer-arutemika-line">Arutemika operates as an independent real leather exporter (technology provided by HANDS &amp; HEAD).</p>
-    <div class="footer-bottom-bar">
-      <span>&copy; 2026 RAWx &middot; HANDS &amp; HEAD &middot; RAKIB HIMON</span>
-      <span class="tabular">DHAKA NODE 1-2-3 &middot; MOQ 120 PCS</span>
-    </div>
-  </footer>
-
-  <div id="rawx-inspect-backdrop" aria-hidden="true"></div>
-  <aside id="rawx-inspect-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="inspect-title">
-    <div class="drawer-header">
-      <div>
-        <div id="inspect-sku" class="drawer-eyebrow">SPECIMEN SPEC SHEET</div>
-        <h2 id="inspect-title" class="drawer-title">RAWx Specimen</h2>
-      </div>
-      <button id="inspect-close-btn" type="button" class="drawer-close-btn" aria-label="Close Spec Sheet Drawer">&times;</button>
-    </div>
-    <div class="inspect-media-stage">
-      <img id="inspect-fallback-img" src="/assets/legacy/rwx-01.jpg" data-fallback-src="/assets/legacy/rwx-02.jpg" alt="Specimen Preview" class="ken-burns-card">
-      <video id="inspect-video" class="inspect-loop-video" autoplay muted loop playsinline preload="auto" poster="/assets/legacy/rwx-01.jpg"></video>
-      <span id="inspect-category" class="inspect-category-badge">ATELIER DIVISION</span>
-    </div>
-    <div class="drawer-body">
-      <div class="inspect-spec-block">
-        <span class="inspect-spec-label">TECHNICAL SPECIFICATION</span>
-        <p id="inspect-specs" class="inspect-spec-text">MOQ 120 pcs &middot; 7-12D Sampling &middot; 72H Prototype</p>
-      </div>
-      <div class="inspect-actions">
-        <button id="inspect-commission-btn" type="button" class="drawer-submit-btn">COMMISSION THIS SPECIMEN &rarr;</button>
-        <a id="inspect-wing-link" href="/articles-main/" class="drawer-whatsapp-btn"><span>OPEN WING INDEX</span><span>&rarr;</span></a>
-      </div>
-    </div>
-  </aside>
-
-  <div id="rawx-drawer-backdrop" aria-hidden="true"></div>
-  <aside id="rawx-commission-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawer-heading">
-    <div class="drawer-header">
-      <div>
-        <div id="drawer-eyebrow" class="drawer-eyebrow">// DUAL-TRACK DIRECT COMMISSION //</div>
-        <h2 id="drawer-heading" class="drawer-title">72H PROTOTYPE COMMISSION</h2>
-      </div>
-      <button id="drawer-close-btn" type="button" class="drawer-close-btn" aria-label="Close Commission Drawer">&times;</button>
-    </div>
-    <div class="drawer-body">
-      <div class="drawer-track-switch" role="tablist" aria-label="Commission Track Selector">
-        <button type="button" class="drawer-track-btn is-active" data-track-tab="physical" role="tab" aria-selected="true">RAWx 72H PROTOTYPE</button>
-        <button type="button" class="drawer-track-btn" data-track-tab="digital" role="tab" aria-selected="false">STORYBOARD / TECH LICENSE</button>
-      </div>
-      <div id="drawer-sla-physical" class="drawer-sla-box">
-        <div class="drawer-sla-item"><span>PROTOTYPE SLA</span><strong>72H TURNAROUND</strong></div>
-        <div class="drawer-sla-item"><span>SAMPLING &amp; MOQ</span><strong>7–12 DAYS &middot; 120 PCS</strong></div>
-      </div>
-      <div id="drawer-sla-digital" class="drawer-sla-box is-hidden">
-        <div class="drawer-sla-item"><span>COMMERCIAL ENGINE</span><strong>STORYBOARD.HANDSANDHEAD.COM</strong></div>
-        <div class="drawer-sla-item"><span>PRINCIPAL ARCHITECT</span><strong>RAKIB HIMON</strong></div>
-      </div>
-      <div id="drawer-selected-sku" class="drawer-selected-sku">
-        <span id="drawer-selected-sku-text"></span>
-        <button id="drawer-clear-sku" type="button" style="background:transparent;border:none;color:#eab308;cursor:pointer;font-size:0.75rem;">CLEAR &times;</button>
-      </div>
-      <form id="commission-form" class="drawer-form" novalidate>
-        <div id="physical-wing-field" class="form-field">
-          <label for="commission-wing">ATELIER WING / DIVISION</label>
-          <select id="commission-wing" name="wing">
-            <option value="/articles-main/" selected>The Journal (/articles-main/)</option>
-            <option value="/hub-main/">01 // Bespoke Atelier Hub (/hub-main/)</option>
-            <option value="/rawx-lingerie-main/">02 // RAWx Lingerie (/rawx-lingerie-main/)</option>
-            <option value="/harness-main/">03 // Harness Systems (/harness-main/)</option>
-            <option value="/jacket-main/">04 // Jacket Systems (/jacket-main/)</option>
-            <option value="/leather-main/">05 // Leather Craft (/leather-main/)</option>
-          </select>
+      </figure>
+      <figure class="trio-card">
+        <img src="assets/workflow-architect/tablet-layer.jpeg" alt="A tablet on a workbench displaying structured JSON data">
+        <div class="trio-card-body">
+          <span class="trio-tag">02 // TABLET</span>
+          <h4 data-i18n="s1.tablet">The Client Presentation Layer</h4>
+          <p data-i18n="s1.tabletBody">Light enough to hand across a table, fast enough to open a live deck without apology.</p>
         </div>
-        <div id="digital-service-field" class="form-field is-hidden">
-          <label for="commission-service">COMMERCIAL ENGINE</label>
-          <select id="commission-service" name="service">
-            <option value="Storyboard Codebase / Enterprise Service">Storyboard Codebase / Enterprise Service</option>
-            <option value="Direct Executive Brief — Rakib Himon">Direct Executive Brief — Rakib Himon</option>
-          </select>
+      </figure>
+      <figure class="trio-card">
+        <img src="assets/workflow-architect/tactical-mobile.jpeg" alt="A hand holding a phone with a red technical dashboard interface">
+        <div class="trio-card-body">
+          <span class="trio-tag">03 // ANDROID</span>
+          <h4 data-i18n="s1.phone">The Tactical Handgun</h4>
+          <p data-i18n="s1.phoneBody">Always holstered, always loaded — never the primary weapon, but never far from the hand.</p>
         </div>
-        <div class="form-field">
-          <label for="commission-name">YOUR NAME / LABEL</label>
-          <input id="commission-name" name="name" type="text" maxlength="200" required placeholder="Founder or Studio Name">
-        </div>
-        <div class="form-field">
-          <label for="commission-contact">EMAIL OR WHATSAPP</label>
-          <input id="commission-contact" name="contact" type="text" maxlength="320" required placeholder="founder@brand.com">
-        </div>
-        <div class="form-field">
-          <label id="commission-inquiry-label" for="commission-inquiry">PROTOTYPE BRIEF &amp; QTY</label>
-          <textarea id="commission-inquiry" name="inquiry" rows="4" maxlength="5000" required placeholder="Specify silhouette, GSM or leather gauge, and target delivery window..."></textarea>
-        </div>
-        <button id="commission-submit-btn" type="submit" class="drawer-submit-btn">TRANSMIT 72H COMMISSION</button>
-        <a id="drawer-whatsapp-btn" href="https://wa.me/8801700000000" target="_blank" rel="noopener noreferrer" class="drawer-whatsapp-btn">
-          <span>1-CLICK WHATSAPP ATELIER</span><span>&rarr;</span>
-        </a>
-      </form>
-      <div id="drawer-feedback" class="drawer-feedback" role="status" aria-live="polite"></div>
+      </figure>
     </div>
-  </aside>
+  </section>
 
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <!-- SECTION 02 — THE DATA STRATEGY -->
+  <section class="section" id="data-strategy">
+    <div class="section-head">
+      <span class="section-eyebrow" data-i18n="s2.eyebrow">02 // THE SHIFT</span>
+      <h2 class="section-title" data-i18n="s2.title">From Local Drives to a Cloud-First Spine</h2>
+    </div>
+    <div class="section-body two-col reverse">
+      <figure class="col-figure">
+        <img src="assets/workflow-architect/data-strategy.jpeg" alt="Structural steel beams carrying streams of binary data, an infrastructure metaphor">
+        <figcaption><span data-i18n="s2.fig">FIG. 02 // THE LOAD-BEARING LAYER</span></figcaption>
+      </figure>
+      <div class="col-text">
+        <p data-i18n="s2.p1">An external hard drive is not a strategy. It's a single point of failure with a USB cable. The old habit — copy the shoot to the laptop, copy the laptop to a backup drive, hope nothing dies before the next copy — collapses the moment two devices need to see the same file at once.</p>
+        <p data-i18n="s2.p2">The fix was to stop treating cloud storage as a backup and start treating it as the spine. Google Drive now holds the entire visual archive: raw stills, graded video, source files, the works. Every device — desk, tablet, phone — points at the same folder IDs. There is no "which laptop has the latest version" anymore, because there is only one version, and it lives in the cloud, not on any single machine.</p>
+        <p data-i18n="s2.p3">This one decision is what makes the rest of the ecosystem possible. Once the data has a permanent, device-agnostic home, every other tool in the stack can be swapped, upgraded, or replaced without anything downstream breaking.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03 — THE 4-APP ECOSYSTEM (INTRO) -->
+  <section class="section" id="ecosystem">
+    <div class="section-head">
+      <span class="section-eyebrow" data-i18n="s3.eyebrow">03 // THE STACK</span>
+      <h2 class="section-title" data-i18n="s3.title">Four Apps, One Autonomous Pipeline</h2>
+    </div>
+    <div class="section-body">
+      <p class="lede" data-i18n="s3.p1">Four ordinary apps, none of them built for this purpose, wired together into something none of them do alone: a pipeline that fetches data, generates an API, syncs to the cloud, and deploys from a phone — with no dedicated backend and no server to maintain.</p>
+      <figure class="diagram-figure">
+        <img src="assets/workflow-architect/ecosystem-diagram.jpeg" alt="Diagram of the NEXOS distributed hub: a 4-stage workflow from Google Drive and Sheets, through Apps Script, to GitHub Codespaces, to tactical mobile deployment">
+        <figcaption><span data-i18n="s3.fig">FIG. 03 // THE FULL PIPELINE, END TO END</span></figcaption>
+      </figure>
+    </div>
+
+    <!-- STAGE 01 — GOOGLE SHEETS -->
+    <div class="stage-block" id="sheets">
+      <div class="stage-marker"><span class="stage-marker-num">01</span></div>
+      <div class="stage-content">
+        <h3 class="stage-title" data-i18n="s3.sheets.title">Google Sheets — The Database</h3>
+        <p data-i18n="s3.sheets.p1">No schema migrations. No code editor. A spreadsheet is the fastest database a one-person studio will ever need — every asset, every project, every client note logged as a row anyone on the team can add to from a phone, in transit, without touching a line of code.</p>
+        <p data-i18n="s3.sheets.p2">It isn't elegant. It's fast, forgiving, and already installed on every device in the ecosystem — which makes it the correct choice, not the compromise.</p>
+      </div>
+    </div>
+
+    <!-- STAGE 02 — GOOGLE APPS SCRIPT -->
+    <div class="stage-block" id="appsscript">
+      <div class="stage-marker"><span class="stage-marker-num">02</span></div>
+      <div class="stage-content">
+        <h3 class="stage-title" data-i18n="s3.gas.title">Google Apps Script — The API Engine</h3>
+        <p data-i18n="s3.gas.p1">A single <code>doGet()</code> function turns that spreadsheet into a live, structured JSON feed — reachable from anywhere, updating the moment a row changes, with zero servers to patch or pay for.</p>
+        <p data-i18n="s3.gas.p2">This is the quiet middleware layer of the whole ecosystem: not glamorous, barely visible, and the exact reason every other app in the stack can talk to the same source of truth without knowing anything about a spreadsheet.</p>
+        <figure class="inline-figure">
+          <img src="assets/workflow-architect/apps-script-node.jpeg" alt="A laptop on a rooftop displaying a node graph, representing the API middleware layer">
+          <figcaption><span data-i18n="s3.gas.fig">FIG. 04 // THE MIDDLEWARE, LIVE</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- STAGE 03 — GITHUB CODESPACES -->
+    <div class="stage-block" id="codespaces">
+      <div class="stage-marker"><span class="stage-marker-num">03</span></div>
+      <div class="stage-content">
+        <h3 class="stage-title" data-i18n="s3.codespaces.title">GitHub Codespaces — The Cloud IDE</h3>
+        <p data-i18n="s3.codespaces.p1">The local editor is gone. In its place: a full, high-end VS Code environment running in the browser, identical whether it's opened from the studio's main tower or a borrowed laptop in a client's lobby.</p>
+        <p data-i18n="s3.codespaces.p2">Heavy architecture work — the actual engineering of the 4-app ecosystem itself — happens here, in a container that spins up on demand and never depends on which physical machine is nearby.</p>
+        <figure class="inline-figure">
+          <img src="assets/workflow-architect/codespaces-node.jpeg" alt="A laptop on a rooftop displaying a network map dashboard, representing the cloud development environment">
+          <figcaption><span data-i18n="s3.codespaces.fig">FIG. 05 // THE CLOUD, AS WORKSTATION</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- STAGE 04 — TERMUX & SPCK -->
+    <div class="stage-block" id="termux">
+      <div class="stage-marker"><span class="stage-marker-num">04</span></div>
+      <div class="stage-content">
+        <h3 class="stage-title" data-i18n="s3.termux.title">Termux &amp; Spck Editor — The Tactical Command</h3>
+        <p data-i18n="s3.termux.p1">The phone stops being a viewer and becomes a real terminal. Termux turns Android into a raw command line — <code>git push</code> from a pocket, a quick fix shipped between meetings, an SSH session into deeper infrastructure without ever opening a laptop.</p>
+        <p data-i18n="s3.termux.p2">Spck Editor covers what Termux alone can't: syntax-highlighted edits and Git operations through an actual interface, for the moments a raw shell isn't fast enough. Together they make the phone the last mile of the pipeline — the tactical handgun, always holstered, always ready to fire a deploy.</p>
+        <figure class="inline-figure">
+          <img src="assets/workflow-architect/termux-terminal.jpeg" alt="A hand holding a phone showing an SSH terminal session with a red-lit interface">
+          <figcaption><span data-i18n="s3.termux.fig">FIG. 06 // THE LAST MILE, IN A POCKET</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04 — CLOSING -->
+  <section class="section" id="closing">
+    <div class="section-head">
+      <span class="section-eyebrow" data-i18n="s4.eyebrow">04 // THE TAKEAWAY</span>
+      <h2 class="section-title" data-i18n="s4.title">Autonomy Is an Architecture, Not a Habit</h2>
+    </div>
+    <div class="section-body">
+      <div class="col-text col-text-wide">
+        <p data-i18n="s4.p1">None of this exists to look impressive on a diagram. It exists so an eleven-hour render doesn't have to happen in one chair, so a bug fix doesn't have to wait for a laptop to open, so a client demo can run from whatever device is already in the room.</p>
+        <p data-i18n="s4.p2">The tablet, in this ecosystem, earns its keep as the presentation layer — the device that opens a live deck for a buyer without ever touching the machine that built it. That separation of duty, more than any single tool, is the actual architecture: not one powerful machine doing everything, but four ordinary ones, each doing exactly one job well.</p>
+        <p data-i18n="s4.p3">Build the pipeline once, and the body stops paying the price for the work.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTICLE INTERACTION SUITE -->
+  <div id="articleInteractionRoot"></div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-row">
+    <span data-i18n="footer.byline">RAKIB HIMON // CREATIVE OPERATOR — AUTOMATION ARCHITECT</span>
+    <span class="footer-dot">//</span>
+    <span data-i18n="footer.origin">DHAKA, BANGLADESH</span>
+  </div>
+</footer>
+
+<script>window.ARTICLE_ID = 'RX-002';</script>
+<script src="app-article.js"></script>
+<script src="article-social.js"></script>
+
+  </section>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script defer src="/rawx-root/rawx.js"></script>
   <script defer src="/rawx-root/rawx-bridge.js"></script>
 </body>
 </html>
+

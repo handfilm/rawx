@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -28,6 +28,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="/rawx-root/hyper-engine.js?v=20261210"></script>
   <link rel="stylesheet" href="/rawx-root/rawx.css">
+
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="rawx-grain" aria-hidden="true"></div>
@@ -155,300 +157,224 @@
         </div>
       </div>
     </section>
+  <!-- FULL FUNCTIONAL WING APP MOUNTED DIRECTLY BELOW HERO -->
+  <section id="rawx-wing-live-app" style="position:relative;z-index:5;width:100%;min-height:100vh;background:#0a0a0a;">
 
 
-    <section id="wing-specimens" class="wings-detail-section">
-      <div class="section-header-strip">
-        <div>
-          <div class="section-index-eyebrow"><span>SPECIMEN INDEX //</span><span>/leather-main/</span></div>
-          <h2 class="section-heading">ATELIER <span class="section-heading-serif">Specimens</span></h2>
+<div class="sys-strip">
+  <span class="sys-item">RAWX_APPAREL // EXPORT_HOUSE</span>
+  <span class="sys-item sys-item-right" id="sysClock">--:--:--</span>
+</div>
+
+<nav class="nav">
+  <a class="nav-brand" href="index.html">
+    <span class="nav-brand-main">RAWX APPAREL &amp; LEATHER</span>
+    <span class="nav-brand-sub" data-i18n="nav.role">DHAKA EXPORT HOUSE</span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" data-i18n="nav.home">HOME</a>
+    <a href="products.html" data-i18n="nav.products">PRODUCTS</a>
+    <a href="capabilities.html" data-i18n="nav.capabilities">CAPABILITIES</a>
+    <a href="contact.html" data-i18n="nav.contact">CONTACT</a>
+  </div>
+  <div class="nav-right">
+    <span class="nav-sig" data-i18n="nav.sig">SIG: FULL-PACKAGE</span>
+    <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+      <span class="lt-en active" data-lang-btn="en">EN</span>
+      <span class="lt-sep">//</span>
+      <span class="lt-bn" data-lang-btn="bn">BN</span>
+    </button>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+
+
+<main class="main">
+
+  <section class="section" id="problem">
+    <div class="section-head">
+      <span class="section-eyebrow" data-i18n="home.s1.eyebrow">01 // THE PROBLEM</span>
+      <h2 class="section-title" data-i18n="home.s1.title">Most Sourcing Offices Sell You a Factory. Few Are One.</h2>
+    </div>
+    <div class="section-body two-col">
+      <div class="col-text">
+        <p data-i18n="home.s1.p1">Three signatures sit between your inbox and the cutting table — an agent, a sub-contractor, a factory neither of you has actually walked into. By the time a sample photo lands, the costing has already drifted and the season has moved on.</p>
+        <p data-i18n="home.s1.p2">RAWx collapses that chain. One line of accountability, from tech pack to container — no intermediary between your spec sheet and the machine that builds it.</p>
+      </div>
+      <figure class="col-figure">
+        <div class="diagram-box" style="border:1px solid var(--stitch);background:var(--surface);padding:18px;">
+          <svg viewBox="0 0 300 220" width="100%">
+            <rect x="10" y="10" width="280" height="200" fill="none" stroke="#35343a"/>
+            <path d="M150 30 c-30 0 -40 20 -40 35 c0 12 8 18 8 30 h64 c0 -12 8 -18 8 -30 c0 -15 -10 -35 -40 -35z" fill="none" stroke="#4cc9f0" stroke-width="1.6"/>
+            <path d="M78 95 l-30 60 20 15 30 -45 M222 95 l30 60 -20 15 -30 -45" fill="none" stroke="#4cc9f0" stroke-width="1.6"/>
+            <path d="M95 100 l0 100 110 0 0 -100" fill="none" stroke="#4cc9f0" stroke-width="1.6"/>
+            <path d="M95 100 h110 M95 130 h110 M95 160 h110 M95 190 h110" stroke="#c17a3b" stroke-dasharray="3 4" opacity=".7"/>
+            <text x="20" y="205" fill="#948d80" font-family="JetBrains Mono" font-size="9">LOT 224 — GRADED S/M/L/XL</text>
+          </svg>
         </div>
-        <button type="button" class="section-shuffle-btn" data-shuffle-target="wings" aria-label="Shuffle Wing Specimens">
-          <span>SHUFFLE</span><span aria-hidden="true">&#8635;</span>
-        </button>
-      </div>
-
-      <div id="wing-detail-grid" class="wing-detail-grid">
-
-        <article
-          class="wing-detail-card"
-          data-inspect-trigger="true"
-          data-flash-group="leather"
-          data-frame="frame-hip"
-          data-sku="LTH-701"
-          data-title="Architectural Weekender"
-          data-category="FULL-GRAIN BAG"
-          data-specs="2.0mm Veg-Tan Cowhide · Zero PU · 6 SPI Stitch"
-          data-video="/rawx-lingerie-main/assets/videos/generated_video%20(28).mp4"
-          data-image="/rawx-leather-main/assets/hero/slide-1.jpg"
-          data-wing="/leather-main/"
-        >
-          <div class="wing-detail-media">
-            <img src="/rawx-leather-main/assets/hero/slide-1.jpg" data-fallback-src="/assets/legacy/rwx-08.jpg" alt="Architectural Weekender" loading="lazy" class="ken-burns-card frame-hip">
-            <video class="card-autoplay-video frame-hip" autoplay muted loop playsinline preload="metadata" poster="/rawx-leather-main/assets/hero/slide-1.jpg" src="/rawx-lingerie-main/assets/videos/generated_video%20(28).mp4"></video>
-            <span class="wing-detail-tag">LTH-701</span>
-          </div>
-          <div class="wing-detail-body">
-            <h3 class="wing-detail-title">Architectural Weekender</h3>
-            <p class="wing-detail-meta">2.0mm Veg-Tan Cowhide · Zero PU · 6 SPI Stitch</p>
-            <div class="wing-detail-footer">
-              <span class="wing-inspect-hint">INSPECT SPEC SHEET</span>
-              <button
-                type="button"
-                class="wing-direct-link"
-                data-commission-trigger="true"
-                data-track="physical"
-                data-sku="LTH-701"
-                data-title="Architectural Weekender"
-                data-wing="/leather-main/"
-              >72H COMMISSION &rarr;</button>
-            </div>
-          </div>
-        </article>
-
-        <article
-          class="wing-detail-card"
-          data-inspect-trigger="true"
-          data-flash-group="leather"
-          data-frame="frame-facial"
-          data-sku="LTH-702"
-          data-title="Structured Box Tote"
-          data-category="CARRY SYSTEM"
-          data-specs="Skived Calfskin Edges · Cast Brass Feet · MOQ 120"
-          data-video="/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(2).mp4"
-          data-image="/rawx-leather-main/assets/categories/bag.jpg"
-          data-wing="/leather-main/"
-        >
-          <div class="wing-detail-media">
-            <img src="/rawx-leather-main/assets/categories/bag.jpg" data-fallback-src="/assets/legacy/rwx-09.jpg" alt="Structured Box Tote" loading="lazy" class="ken-burns-card frame-facial">
-            <video class="card-autoplay-video frame-facial" autoplay muted loop playsinline preload="metadata" poster="/rawx-leather-main/assets/categories/bag.jpg" src="/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(2).mp4"></video>
-            <span class="wing-detail-tag">LTH-702</span>
-          </div>
-          <div class="wing-detail-body">
-            <h3 class="wing-detail-title">Structured Box Tote</h3>
-            <p class="wing-detail-meta">Skived Calfskin Edges · Cast Brass Feet · MOQ 120</p>
-            <div class="wing-detail-footer">
-              <span class="wing-inspect-hint">INSPECT SPEC SHEET</span>
-              <button
-                type="button"
-                class="wing-direct-link"
-                data-commission-trigger="true"
-                data-track="physical"
-                data-sku="LTH-702"
-                data-title="Structured Box Tote"
-                data-wing="/leather-main/"
-              >72H COMMISSION &rarr;</button>
-            </div>
-          </div>
-        </article>
-
-        <article
-          class="wing-detail-card"
-          data-inspect-trigger="true"
-          data-flash-group="leather"
-          data-frame="frame-hip"
-          data-sku="LTH-703"
-          data-title="Edge-Burnished Hide Belt"
-          data-category="SLG &amp; HARDWARE"
-          data-specs="3.8mm Bridle Strap · Solid Alloy Buckle · 72H SLA"
-          data-video="/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(5).mp4"
-          data-image="/rawx-leather-main/assets/categories/belt.jpg"
-          data-wing="/leather-main/"
-        >
-          <div class="wing-detail-media">
-            <img src="/rawx-leather-main/assets/categories/belt.jpg" data-fallback-src="/assets/legacy/rwx-02.jpg" alt="Edge-Burnished Hide Belt" loading="lazy" class="ken-burns-card frame-hip">
-            <video class="card-autoplay-video frame-hip" autoplay muted loop playsinline preload="metadata" poster="/rawx-leather-main/assets/categories/belt.jpg" src="/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(5).mp4"></video>
-            <span class="wing-detail-tag">LTH-703</span>
-          </div>
-          <div class="wing-detail-body">
-            <h3 class="wing-detail-title">Edge-Burnished Hide Belt</h3>
-            <p class="wing-detail-meta">3.8mm Bridle Strap · Solid Alloy Buckle · 72H SLA</p>
-            <div class="wing-detail-footer">
-              <span class="wing-inspect-hint">INSPECT SPEC SHEET</span>
-              <button
-                type="button"
-                class="wing-direct-link"
-                data-commission-trigger="true"
-                data-track="physical"
-                data-sku="LTH-703"
-                data-title="Edge-Burnished Hide Belt"
-                data-wing="/leather-main/"
-              >72H COMMISSION &rarr;</button>
-            </div>
-          </div>
-        </article>
-
-        <article
-          class="wing-detail-card"
-          data-inspect-trigger="true"
-          data-flash-group="leather"
-          data-frame="frame-facial"
-          data-sku="LTH-704"
-          data-title="Blackout Hide Bracelet"
-          data-category="BRACELET HARDWARE"
-          data-specs="Veg-Tan Calf + 316L Clasp · Hand-Creased Edge"
-          data-video="/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(7).mp4"
-          data-image="/bracelets-main/assets/new/blackout-ctbx062.png"
-          data-wing="/leather-main/"
-        >
-          <div class="wing-detail-media">
-            <img src="/bracelets-main/assets/new/blackout-ctbx062.png" data-fallback-src="/assets/legacy/rwx-03.jpg" alt="Blackout Hide Bracelet" loading="lazy" class="ken-burns-card frame-facial">
-            <video class="card-autoplay-video frame-facial" autoplay muted loop playsinline preload="metadata" poster="/bracelets-main/assets/new/blackout-ctbx062.png" src="/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(7).mp4"></video>
-            <span class="wing-detail-tag">LTH-704</span>
-          </div>
-          <div class="wing-detail-body">
-            <h3 class="wing-detail-title">Blackout Hide Bracelet</h3>
-            <p class="wing-detail-meta">Veg-Tan Calf + 316L Clasp · Hand-Creased Edge</p>
-            <div class="wing-detail-footer">
-              <span class="wing-inspect-hint">INSPECT SPEC SHEET</span>
-              <button
-                type="button"
-                class="wing-direct-link"
-                data-commission-trigger="true"
-                data-track="physical"
-                data-sku="LTH-704"
-                data-title="Blackout Hide Bracelet"
-                data-wing="/leather-main/"
-              >72H COMMISSION &rarr;</button>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="rawx-footer">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand-title">RAWx</div>
-        <p class="footer-statement">Zero-deviation industrial apparel engineered by <strong>HANDS &amp; HEAD</strong> in Dhaka and powered by <strong>Storyboard.handsandhead.com</strong>.</p>
-      </div>
-      <div>
-        <h3 class="footer-col-title">01 // Atelier Wings</h3>
-        <ul class="footer-links-list">
-          <li><a href="/">Master Atelier</a></li>
-          <li><a href="/hub-main/">Atelier Hub</a></li>
-          <li><a href="/rawx-lingerie-main/">Lingerie</a></li>
-          <li><a href="/harness-main/">Harness</a></li>
-          <li><a href="/rawx-harness/">Pendulum Hero</a></li>
-          <li><a href="/jacket-main/">Jackets</a></li>
-          <li><a href="/leather-main/">Leather Craft</a></li>
-          <li><a href="/rmg-main/">RMG Floor</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="footer-col-title">02 // Architecture</h3>
-        <ul class="footer-links-list single-col">
-          <li><a href="/me-main/">Rakib Himon Monograph</a></li>
-          <li><a href="/hub-main/index-about.html#protocol">72H Prototype Protocol</a></li>
-          <li><a href="/articles-main/">Journal &amp; Manifesto</a></li>
-          <li><a href="/rawx-motion-lab/">Motion Lab</a></li>
-        </ul>
-      </div>
+        <figcaption><span data-i18n="home.s1.fig">FIG. 01 // CUTTING FLOOR, LOT 224</span></figcaption>
+      </figure>
     </div>
-    <p class="footer-arutemika-line">Arutemika operates as an independent real leather exporter (technology provided by HANDS &amp; HEAD).</p>
-    <div class="footer-bottom-bar">
-      <span>&copy; 2026 RAWx &middot; HANDS &amp; HEAD &middot; RAKIB HIMON</span>
-      <span class="tabular">DHAKA NODE 1-2-3 &middot; MOQ 120 PCS</span>
-    </div>
-  </footer>
 
-  <div id="rawx-inspect-backdrop" aria-hidden="true"></div>
-  <aside id="rawx-inspect-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="inspect-title">
-    <div class="drawer-header">
-      <div>
-        <div id="inspect-sku" class="drawer-eyebrow">SPECIMEN SPEC SHEET</div>
-        <h2 id="inspect-title" class="drawer-title">RAWx Specimen</h2>
-      </div>
-      <button id="inspect-close-btn" type="button" class="drawer-close-btn" aria-label="Close Spec Sheet Drawer">&times;</button>
-    </div>
-    <div class="inspect-media-stage">
-      <img id="inspect-fallback-img" src="/assets/legacy/rwx-01.jpg" data-fallback-src="/assets/legacy/rwx-02.jpg" alt="Specimen Preview" class="ken-burns-card">
-      <video id="inspect-video" class="inspect-loop-video" autoplay muted loop playsinline preload="auto" poster="/assets/legacy/rwx-01.jpg"></video>
-      <span id="inspect-category" class="inspect-category-badge">ATELIER DIVISION</span>
-    </div>
-    <div class="drawer-body">
-      <div class="inspect-spec-block">
-        <span class="inspect-spec-label">TECHNICAL SPECIFICATION</span>
-        <p id="inspect-specs" class="inspect-spec-text">MOQ 120 pcs &middot; 7-12D Sampling &middot; 72H Prototype</p>
-      </div>
-      <div class="inspect-actions">
-        <button id="inspect-commission-btn" type="button" class="drawer-submit-btn">COMMISSION THIS SPECIMEN &rarr;</button>
-        <a id="inspect-wing-link" href="/leather-main/" class="drawer-whatsapp-btn"><span>OPEN WING INDEX</span><span>&rarr;</span></a>
-      </div>
-    </div>
-  </aside>
-
-  <div id="rawx-drawer-backdrop" aria-hidden="true"></div>
-  <aside id="rawx-commission-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawer-heading">
-    <div class="drawer-header">
-      <div>
-        <div id="drawer-eyebrow" class="drawer-eyebrow">// DUAL-TRACK DIRECT COMMISSION //</div>
-        <h2 id="drawer-heading" class="drawer-title">72H PROTOTYPE COMMISSION</h2>
-      </div>
-      <button id="drawer-close-btn" type="button" class="drawer-close-btn" aria-label="Close Commission Drawer">&times;</button>
-    </div>
-    <div class="drawer-body">
-      <div class="drawer-track-switch" role="tablist" aria-label="Commission Track Selector">
-        <button type="button" class="drawer-track-btn is-active" data-track-tab="physical" role="tab" aria-selected="true">RAWx 72H PROTOTYPE</button>
-        <button type="button" class="drawer-track-btn" data-track-tab="digital" role="tab" aria-selected="false">STORYBOARD / TECH LICENSE</button>
-      </div>
-      <div id="drawer-sla-physical" class="drawer-sla-box">
-        <div class="drawer-sla-item"><span>PROTOTYPE SLA</span><strong>72H TURNAROUND</strong></div>
-        <div class="drawer-sla-item"><span>SAMPLING &amp; MOQ</span><strong>7–12 DAYS &middot; 120 PCS</strong></div>
-      </div>
-      <div id="drawer-sla-digital" class="drawer-sla-box is-hidden">
-        <div class="drawer-sla-item"><span>COMMERCIAL ENGINE</span><strong>STORYBOARD.HANDSANDHEAD.COM</strong></div>
-        <div class="drawer-sla-item"><span>PRINCIPAL ARCHITECT</span><strong>RAKIB HIMON</strong></div>
-      </div>
-      <div id="drawer-selected-sku" class="drawer-selected-sku">
-        <span id="drawer-selected-sku-text"></span>
-        <button id="drawer-clear-sku" type="button" style="background:transparent;border:none;color:#eab308;cursor:pointer;font-size:0.75rem;">CLEAR &times;</button>
-      </div>
-      <form id="commission-form" class="drawer-form" novalidate>
-        <div id="physical-wing-field" class="form-field">
-          <label for="commission-wing">ATELIER WING / DIVISION</label>
-          <select id="commission-wing" name="wing">
-            <option value="/leather-main/" selected>Leather Craft (/leather-main/)</option>
-            <option value="/hub-main/">01 // Bespoke Atelier Hub (/hub-main/)</option>
-            <option value="/rawx-lingerie-main/">02 // RAWx Lingerie (/rawx-lingerie-main/)</option>
-            <option value="/harness-main/">03 // Harness Systems (/harness-main/)</option>
-            <option value="/jacket-main/">04 // Jacket Systems (/jacket-main/)</option>
-            <option value="/leather-main/">05 // Leather Craft (/leather-main/)</option>
-          </select>
+    <div class="trio-lede" data-i18n="home.trio.lede">Two divisions. One line of command.</div>
+    <div class="trio-grid">
+      <div class="trio-card">
+        <div class="trio-card-body">
+          <span class="trio-tag" data-i18n="home.trio.01.tag">01 // APPAREL</span>
+          <h4 data-i18n="home.trio.01.title">Cut &amp; Sew, Full Package</h4>
+          <p data-i18n="home.trio.01.body">Wovens, knits, and outerwear, built to spec and graded to destination-market standard before they ever reach a container.</p>
         </div>
-        <div id="digital-service-field" class="form-field is-hidden">
-          <label for="commission-service">COMMERCIAL ENGINE</label>
-          <select id="commission-service" name="service">
-            <option value="Storyboard Codebase / Enterprise Service">Storyboard Codebase / Enterprise Service</option>
-            <option value="Direct Executive Brief — Rakib Himon">Direct Executive Brief — Rakib Himon</option>
-          </select>
+      </div>
+      <div class="trio-card">
+        <div class="trio-photo">
+          <img src="assets/messenger-bag.jpg" alt="Full-grain leather messenger bag on concrete plinth" data-tag="FIG // LEATHER WORKSHOP">
         </div>
-        <div class="form-field">
-          <label for="commission-name">YOUR NAME / LABEL</label>
-          <input id="commission-name" name="name" type="text" maxlength="200" required placeholder="Founder or Studio Name">
+        <div class="trio-card-body">
+          <span class="trio-tag" data-i18n="home.trio.02.tag">02 // LEATHER GOODS</span>
+          <h4 data-i18n="home.trio.02.title">Tannery to Trim</h4>
+          <p data-i18n="home.trio.02.body">Bags, wallets, belts, and small leather goods — hides sourced through vetted tanneries, cut and finished in-house.</p>
         </div>
-        <div class="form-field">
-          <label for="commission-contact">EMAIL OR WHATSAPP</label>
-          <input id="commission-contact" name="contact" type="text" maxlength="320" required placeholder="founder@brand.com">
+      </div>
+      <div class="trio-card">
+        <div class="trio-photo">
+          <img src="assets/wallet-corner-macro.jpg" alt="Macro detail of stitched leather corner under inspection light" data-tag="FIG // FINAL INSPECTION">
         </div>
-        <div class="form-field">
-          <label id="commission-inquiry-label" for="commission-inquiry">PROTOTYPE BRIEF &amp; QTY</label>
-          <textarea id="commission-inquiry" name="inquiry" rows="4" maxlength="5000" required placeholder="Specify silhouette, GSM or leather gauge, and target delivery window..."></textarea>
+        <div class="trio-card-body">
+          <span class="trio-tag" data-i18n="home.trio.03.tag">03 // QC &amp; COMPLIANCE</span>
+          <h4 data-i18n="home.trio.03.title">Inspected Before It Ships</h4>
+          <p data-i18n="home.trio.03.body">In-line and final inspection against AQL 2.5, documented and photographed on every shipment, every time.</p>
         </div>
-        <button id="commission-submit-btn" type="submit" class="drawer-submit-btn">TRANSMIT 72H COMMISSION</button>
-        <a id="drawer-whatsapp-btn" href="https://wa.me/8801700000000" target="_blank" rel="noopener noreferrer" class="drawer-whatsapp-btn">
-          <span>1-CLICK WHATSAPP ATELIER</span><span>&rarr;</span>
-        </a>
-      </form>
-      <div id="drawer-feedback" class="drawer-feedback" role="status" aria-live="polite"></div>
+      </div>
     </div>
-  </aside>
+  </section>
 
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <section class="section" id="shift">
+    <div class="section-head">
+      <span class="section-eyebrow" data-i18n="home.s2.eyebrow">02 // THE SHIFT</span>
+      <h2 class="section-title" data-i18n="home.s2.title">From Agent-Managed Sourcing to a Direct Line</h2>
+    </div>
+    <div class="section-body two-col reverse">
+      <figure class="col-figure">
+        <div class="diagram-box" style="border:1px solid var(--stitch);background:var(--surface);padding:18px;">
+          <svg viewBox="0 0 300 220" width="100%">
+            <rect x="10" y="10" width="280" height="200" fill="none" stroke="#35343a"/>
+            <path d="M60 180 q10 -110 100 -130 q70 -16 100 30 q18 30 -14 58 q-56 46 -150 42 q-40 -2 -36 0z" fill="none" stroke="#c17a3b" stroke-width="1.8"/>
+            <path d="M90 160 q60 -80 130 -100 M110 130 q50 -50 100 -70" stroke="#c17a3b" stroke-dasharray="3 5" opacity=".7"/>
+            <text x="20" y="205" fill="#948d80" font-family="JetBrains Mono" font-size="9">HIDE GRADE — A/B/C, HAND-SORTED</text>
+          </svg>
+        </div>
+        <figcaption><span data-i18n="home.s2.fig">FIG. 02 // RAW HIDE, GRADED BY HAND</span></figcaption>
+      </figure>
+      <div class="col-text">
+        <p data-i18n="home.s2.p1">A WhatsApp number and an agent's word is not a supply chain. It's a single point of failure with a commission attached — and it collapses the moment a buyer needs a straight answer on where their order actually stands.</p>
+        <p data-i18n="home.s2.p2">The fix was to put the buyer directly in the file: a shared tech pack, a shared production tracker, one point of contact who actually stands on the factory floor.</p>
+        <p data-i18n="home.s2.p3">Once that line is direct, every date on the production calendar gets easier to trust — because there's no one left to blame it on.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pipeline">
+    <div class="section-head">
+      <span class="section-eyebrow" data-i18n="home.s3.eyebrow">03 // THE PIPELINE</span>
+      <h2 class="section-title" data-i18n="home.s3.title">Four Stages, One Production Line</h2>
+    </div>
+    <p class="lede" data-i18n="home.s3.p1">Every order moves through the same four stages, in the same order, tracked against the same calendar — from a spec sheet in your inbox to a container leaving Chattogram port.</p>
+
+    <div class="stage-block">
+      <div class="stage-marker"><span class="stage-marker-num">01</span></div>
+      <div class="stage-content">
+        <h3 class="stage-title" data-i18n="home.stage.01.title">Tech Pack &amp; Costing</h3>
+        <p data-i18n="home.stage.01.p1">Send a spec sheet, a reference sample, or a rough sketch. RAWx returns a full bill of materials and a landed costing within five working days.</p>
+      </div>
+    </div>
+    <div class="stage-block">
+      <div class="stage-marker"><span class="stage-marker-num">02</span></div>
+      <div class="stage-content">
+        <h3 class="stage-title" data-i18n="home.stage.02.title">Sample Development</h3>
+        <p data-i18n="home.stage.02.p1">Proto, fit, and pre-production sample rounds — each round photographed and logged against the original spec until every measurement is signed off.</p>
+      </div>
+    </div>
+    <div class="stage-block">
+      <div class="stage-marker"><span class="stage-marker-num">03</span></div>
+      <div class="stage-content">
+        <h3 class="stage-title" data-i18n="home.stage.03.title">Bulk Production</h3>
+        <p data-i18n="home.stage.03.p1">Cutting, sewing or leather assembly, washing, and finishing run against a fixed daily output target, visible on the same tracker the buyer sees.</p>
+      </div>
+    </div>
+    <div class="stage-block">
+      <div class="stage-marker"><span class="stage-marker-num">04</span></div>
+      <div class="stage-content">
+        <h3 class="stage-title" data-i18n="home.stage.04.title">QC, Pack &amp; Export</h3>
+        <p data-i18n="home.stage.04.p1">Final AQL inspection, compliant packing, and full export documentation — container loaded and booked against the confirmed shipment date.</p>
+      </div>
+    </div>
+
+    <div class="stat-strip" style="margin-top:36px;">
+      <div class="stat"><div class="stat-num">12</div><div class="stat-label" data-i18n="home.stat1.label">SEWING LINES</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-label" data-i18n="home.stat2.label">WORKING DAYS TO COSTING</div></div>
+      <div class="stat"><div class="stat-num">AQL 2.5</div><div class="stat-label" data-i18n="home.stat3.label">FINAL INSPECTION STANDARD</div></div>
+      <div class="stat"><div class="stat-num">18</div><div class="stat-label" data-i18n="home.stat4.label">EXPORT MARKETS</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="craft">
+    <div class="section-head">
+      <span class="section-eyebrow">05 // SIGNATURE CRAFT</span>
+      <h2 class="section-title">Off the Cutting Table, Onto the Shelf</h2>
+    </div>
+    <p class="lede">A sample of what leaves the leather workshop before it ever reaches a container — hand-cut, edge-painted, and photographed under a single hard light, the same light every unit is inspected under.</p>
+    <div class="gallery-strip">
+      <div class="gallery-item">
+        <div class="fig-photo"><img src="assets/wallet-bifold-closed.jpg" alt="Full-grain bifold wallet, closed, on raw concrete" data-tag="LTH-02 // BIFOLD WALLET"></div>
+        <div class="gallery-cap">LTH-02 // BIFOLD WALLET</div>
+      </div>
+      <div class="gallery-item">
+        <div class="fig-photo"><img src="assets/belt-rolled.jpg" alt="Rolled leather belt with brass buckle hardware" data-tag="LTH-03 // DRESS BELT"></div>
+        <div class="gallery-cap">LTH-03 // DRESS BELT</div>
+      </div>
+      <div class="gallery-item">
+        <div class="fig-photo"><img src="assets/glasses-case.jpg" alt="Leather glasses case with snap closure" data-tag="LTH-04 // GLASSES CASE"></div>
+        <div class="gallery-cap">LTH-04 // GLASSES CASE</div>
+      </div>
+      <div class="gallery-item">
+        <div class="fig-photo"><img src="assets/phone-sleeve.jpg" alt="Leather phone sleeve with device inside" data-tag="LTH-02 // DEVICE SLEEVE"></div>
+        <div class="gallery-cap">LTH-02 // DEVICE SLEEVE</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="closing">
+    <div class="section-head">
+      <span class="section-eyebrow" data-i18n="home.s4.eyebrow">04 // THE TAKEAWAY</span>
+      <h2 class="section-title" data-i18n="home.s4.title">One Factory, Two Product Lines, No Middlemen</h2>
+    </div>
+    <div class="cta-band">
+      <div class="cta-title" data-i18n="home.cta.title">Send Us a Tech Pack</div>
+      <p class="cta-sub" data-i18n="home.cta.sub">Costing back in five working days. No agent in between.</p>
+      <a class="btn" href="contact.html" data-i18n="home.cta.btn">REQUEST A QUOTE</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-row">
+    <span data-i18n="footer.byline">RAWX APPAREL &amp; LEATHER // FULL-PACKAGE MANUFACTURER</span>
+    <span class="footer-dot">//</span>
+    <span data-i18n="footer.origin">DHAKA, BANGLADESH</span>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+
+  </section>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script defer src="/rawx-root/rawx.js"></script>
   <script defer src="/rawx-root/rawx-bridge.js"></script>
 </body>
 </html>
+
