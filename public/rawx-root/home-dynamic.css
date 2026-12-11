@@ -1,0 +1,174 @@
+﻿/* RAWx x RAWskin — Home Ultra-Dynamic Stage: Slides Intact, More Sections, Lesser Text, Card Media Shuffle */
+.rawx-home-extra-band {
+  position: relative;
+  width: 100%;
+  min-height: 360px;
+  padding: 2.3rem clamp(1.1rem, 4vw, 3.5rem);
+  background: #050507;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(225, 29, 72, 0.25);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  isolation: isolate;
+  box-sizing: border-box;
+  content-visibility: auto;
+  contain-intrinsic-size: 360px;
+}
+
+.rawx-home-extra-vid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  opacity: 0.44;
+  z-index: -3;
+  filter: contrast(1.2) saturate(1.22);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.rawx-home-extra-band:hover .rawx-home-extra-vid {
+  opacity: 0.86;
+  transform: scale(1.07);
+}
+
+.rawx-home-extra-scan {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(120deg, transparent 30%, rgba(225, 29, 72, 0.14) 48%, rgba(234, 179, 8, 0.12) 52%, transparent 70%),
+    radial-gradient(circle at 80% 30%, rgba(234, 179, 8, 0.16), transparent 45%);
+  animation: rawxHomeScanGlide 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes rawxHomeScanGlide {
+  0% { transform: translateX(-14%); }
+  100% { transform: translateX(14%); }
+}
+
+.rawx-home-extra-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #facc15;
+}
+
+.rawx-home-extra-arch {
+  color: rgba(244, 244, 245, 0.45);
+  font-size: 0.6rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.rawx-home-extra-band:hover .rawx-home-extra-arch {
+  color: #fde047;
+  transform: translateX(3px);
+}
+
+.rawx-home-extra-title {
+  margin: 0.6rem 0;
+  font-family: 'Syne', 'Plus Jakarta Sans', Impact, sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.1rem, 5.4vw, 4.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #ffffff;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.25s ease;
+}
+
+.rawx-home-extra-band:hover .rawx-home-extra-title {
+  transform: translateX(10px) scale(1.025);
+  letter-spacing: -0.01em;
+}
+
+.rawx-home-extra-title em {
+  font-style: italic;
+  color: #facc15;
+}
+
+.rawx-home-extra-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .rawx-home-extra-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.rawx-home-mini-card {
+  position: relative;
+  height: 82px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #09090d;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+}
+
+.rawx-home-mini-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: #facc15;
+}
+
+.rawx-home-mini-card img,
+.rawx-home-mini-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  opacity: 0.84;
+  transition: transform 0.35s ease, opacity 0.25s ease;
+}
+
+.rawx-home-mini-card:hover img,
+.rawx-home-mini-card:hover video {
+  opacity: 1;
+  transform: scale(1.09);
+}
+
+/* Super-dynamic motion on all non-slide cards */
+[data-rawx-card-dynamic] {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease !important;
+  will-change: transform;
+}
+
+[data-rawx-card-dynamic]:hover {
+  transform: translateY(-5px) scale(1.02) !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 18px rgba(225, 29, 72, 0.25) !important;
+}
+
+[data-rawx-card-dynamic] img,
+[data-rawx-card-dynamic] video {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease !important;
+}
+
+[data-rawx-card-dynamic]:hover img,
+[data-rawx-card-dynamic]:hover video {
+  transform: scale(1.07) !important;
+  filter: contrast(1.12) saturate(1.15) !important;
+}
+
+/* Keep prose/text lean on cards while preserving buttons and headings */
+[data-rawx-card-dynamic] p {
+  max-height: 2.8em;
+  overflow: hidden;
+  transition: max-height 0.25s ease, color 0.2s ease;
+}
+
+[data-rawx-card-dynamic]:hover p {
+  max-height: 4.2em;
+  color: #f4f4f5;
+}
