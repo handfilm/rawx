@@ -1,4 +1,4 @@
-﻿/* RAWx Cinema Video-Hub & Volumetric Lighting Engine v5 (Non-Destructive) */
+﻿/* RAWx Cinema Video-Hub & Volumetric Lighting Engine v6 (Non-Destructive) */
 .rawx-cine-band {
   --mx: 50%;
   --my: 40%;
@@ -72,7 +72,6 @@
   filter: contrast(1.06) saturate(1.15);
 }
 
-/* Interactive Cursor Spotlight */
 .rawx-cine-spotlight {
   position: absolute;
   inset: 0;
@@ -90,7 +89,6 @@
   background: radial-gradient(520px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.24), rgba(225, 29, 72, 0.10) 40%, transparent 72%);
 }
 
-/* Volumetric Ambient Orbs */
 .rawx-cine-lights {
   position: absolute;
   inset: -25%;
@@ -174,12 +172,18 @@
 .rawx-cine-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.38rem 0.8rem;
+  gap: 0.55rem;
+  padding: 0.38rem 0.85rem;
   background: rgba(12, 12, 16, 0.82);
   border: 1px solid rgba(225, 29, 72, 0.55);
   color: #f4f4f5;
   backdrop-filter: blur(10px);
+}
+
+.rawx-cine-timecode {
+  color: #eab308;
+  font-weight: 600;
+  margin-left: 0.35rem;
 }
 
 .rawx-cine-dot {
@@ -405,4 +409,45 @@
   width: 56px;
   background: #eab308;
   box-shadow: 0 0 8px rgba(234, 179, 8, 0.75);
+}
+
+/* Slide-Over Spec & Routing Drawer */
+#rawx-cine-drawer {
+  position: fixed;
+  top: 0;
+  right: -440px;
+  width: min(420px, 94vw);
+  height: 100vh;
+  z-index: 1000000;
+  background: #09090c;
+  border-left: 1px solid rgba(234, 179, 8, 0.35);
+  color: #f4f4f5;
+  padding: 1.75rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: right 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.85);
+}
+
+#rawx-cine-drawer.is-open {
+  right: 0;
+}
+
+.rawx-cine-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 1rem;
+}
+
+.rawx-cine-spec-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
 }

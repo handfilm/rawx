@@ -1,6 +1,6 @@
 ﻿(function () {
-  if (window.__RAWX_CINEMA_HUB_V5__) return;
-  window.__RAWX_CINEMA_HUB_V5__ = true;
+  if (window.__RAWX_CINEMA_HUB_V6__) return;
+  window.__RAWX_CINEMA_HUB_V6__ = true;
 
   let audioCtx = null;
   let droneGain = null;
@@ -42,6 +42,37 @@
         b.textContent = audioPlaying ? "SYNTH ON ▮▮" : "SYNTH AUDIO";
       });
     } catch (e) {}
+  }
+
+  // Ensure slide-over Spec Drawer exists once on page
+  function ensureSpecDrawer() {
+    let drawer = document.getElementById("rawx-cine-drawer");
+    if (drawer) return drawer;
+
+    drawer = document.createElement("aside");
+    drawer.id = "rawx-cine-drawer";
+    drawer.setAttribute("aria-label", "Channel Production Specification");
+    drawer.innerHTML = `
+      <div>
+        <div class="rawx-cine-drawer-head">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.15em;color:#eab308;">RAWx // SPEC TELEMETRY</span>
+          <button type="button" class="rawx-cine-hud-btn" id="rawx-cine-drawer-close">CLOSE ✕</button>
+        </div>
+        <h3 id="rawx-drawer-title" style="margin:1.25rem 0 0.5rem;font-family:'Syne',sans-serif;font-size:1.5rem;text-transform:uppercase;">CHANNEL SPEC</h3>
+        <p id="rawx-drawer-sub" style="font-size:0.9rem;color:#a1a1aa;line-height:1.5;margin:0 0 1.25rem;"></p>
+        <div class="rawx-cine-spec-row"><span style="color:#71717a;">MINIMUM ORDER</span><strong>MOQ 120 PCS</strong></div>
+        <div class="rawx-cine-spec-row"><span style="color:#71717a;">PROTOTYPE SLA</span><strong style="color:#eab308;">72H TURNAROUND</strong></div>
+        <div class="rawx-cine-spec-row"><span style="color:#71717a;">SAMPLING WINDOW</span><strong>7–12 DAYS</strong></div>
+        <div class="rawx-cine-spec-row"><span style="color:#71717a;">FABRIC MILLING</span><strong style="color:#e11d48;">1,000M IN 3 DAYS</strong></div>
+        <div class="rawx-cine-spec-row"><span style="color:#71717a;">TOLERANCE</span><strong>±1.2MM CALIBRATED</strong></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.65rem;">
+        <a id="rawx-drawer-go" href="/hub-main/index-b2b.html" class="rawx-cine-btn rawx-cine-btn--accent" style="text-align:center;padding:0.8rem;">LAUNCH DOMAIN PORTAL →</a>
+      </div>
+    `;
+    document.body.appendChild(drawer);
+    drawer.querySelector("#rawx-cine-drawer-close").addEventListener("click", () => drawer.classList.remove("is-open"));
+    return drawer;
   }
 
   const CHANNEL_LIBRARY = {
@@ -100,6 +131,8 @@
     return CHANNEL_LIBRARY.default;
   }
 
+  const bandControllers = [];
+
   function createCinemaBand(id, startIndex, compact) {
     const REELS = detectChannel();
     let idx = startIndex % REELS.length;
@@ -123,7 +156,11 @@
       <div class="rawx-cine-grid-overlay" aria-hidden="true"></div>
 
       <div class="rawx-cine-top">
-        <span class="rawx-cine-pill"><span class="rawx-cine-dot"></span><span data-cine-tag>${REELS[idx].tag}</span></span>
+        <span class="rawx-cine-pill">
+          <span class="rawx-cine-dot"></span>
+          <span data-cine-tag>${REELS[idx].tag}</span>
+          <span class="rawx-cine-timecode" data-cine-time>00:00</span>
+        </span>
         <div class="rawx-cine-hud" role="group" aria-label="Lighting, Speed, Audio and Theater Controls">
           <button type="button" class="rawx-cine-hud-btn is-on" data-light-mode="crimson">CRIMSON</button>
           <button type="button" class="rawx-cine-hud-btn" data-light-mode="gold">GOLD</button>
@@ -159,6 +196,8 @@
             <button type="button" class="rawx-cine-btn" data-cine-prev>← PREV</button>
             <button type="button" class="rawx-cine-btn" data-cine-next>NEXT →</button>
             <button type="button" class="rawx-cine-btn" data-cine-shuffle>SHUFFLE ↻</button>
+            <button type="button" class="rawx-cine-btn" data-cine-sync>SYNC ALL</button>
+            <button type="button" class="rawx-cine-btn" data-cine-spec>SPEC SHEET</button>
             <a href="${REELS[idx].link}" class="rawx-cine-btn rawx-cine-btn--accent" data-cine-cta>${REELS[idx].cta}</a>
           </div>
           <div class="rawx-cine-progress" data-cine-dots>
@@ -169,12 +208,22 @@
     `;
 
     const videoEl = section.querySelector(".rawx-cine-video");
+    const timeEl = section.querySelector("[data-cine-time]");
     const tagEl = section.querySelector("[data-cine-tag]");
     const titleEl = section.querySelector("[data-cine-title]");
     const subEl = section.querySelector("[data-cine-sub]");
     const ctaEl = section.querySelector("[data-cine-cta]");
     const dots = section.querySelectorAll("[data-cine-dot]");
     const tabs = section.querySelectorAll("[data-cine-tab]");
+
+    if (videoEl && timeEl) {
+      videoEl.addEventListener("timeupdate", () => {
+        const sec = Math.floor(videoEl.currentTime || 0);
+        const m = String(Math.floor(sec / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
+        timeEl.textContent = `${m}:${s}`;
+      });
+    }
 
     function applyRate() {
       if (videoEl) videoEl.playbackRate = currentRate;
@@ -212,6 +261,9 @@
       tabs.forEach((t, i) => t.classList.toggle("is-active", i === idx));
     }
 
+    const ctrl = { render, getIndex: () => idx };
+    bandControllers.push(ctrl);
+
     section.querySelector("[data-cine-prev]").addEventListener("click", () => render(idx - 1));
     section.querySelector("[data-cine-next]").addEventListener("click", () => render(idx + 1));
     section.querySelector("[data-cine-shuffle]").addEventListener("click", () => {
@@ -220,6 +272,19 @@
         while (pick === idx) pick = Math.floor(Math.random() * REELS.length);
         render(pick);
       }
+    });
+
+    section.querySelector("[data-cine-sync]").addEventListener("click", () => {
+      bandControllers.forEach((c) => c.render(idx));
+    });
+
+    section.querySelector("[data-cine-spec]").addEventListener("click", () => {
+      const drawer = ensureSpecDrawer();
+      const item = REELS[idx];
+      drawer.querySelector("#rawx-drawer-title").innerHTML = item.title;
+      drawer.querySelector("#rawx-drawer-sub").textContent = item.sub;
+      drawer.querySelector("#rawx-drawer-go").setAttribute("href", item.link);
+      drawer.classList.add("is-open");
     });
 
     dots.forEach((d, i) => d.addEventListener("click", () => render(i)));
@@ -235,7 +300,6 @@
       if (e.key === "ArrowRight") render(idx + 1);
     });
 
-    // Playback Speed Cycle (1.0x -> 1.5x -> 0.75x)
     const speedBtn = section.querySelector("[data-speed-cycle]");
     const rates = [1.0, 1.5, 0.75];
     let rIdx = 0;
@@ -249,7 +313,6 @@
       });
     }
 
-    // Auto-Rotation Toggle
     const autoBtn = section.querySelector("[data-auto-toggle]");
     if (autoBtn) {
       autoBtn.addEventListener("click", () => {
@@ -294,12 +357,14 @@
     }
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && section.classList.contains("is-theater")) {
+      if (e.key === "Escape") {
         section.classList.remove("is-theater");
         if (theaterBtn) {
           theaterBtn.classList.remove("is-on");
           theaterBtn.textContent = "THEATER ⛶";
         }
+        const drawer = document.getElementById("rawx-cine-drawer");
+        if (drawer) drawer.classList.remove("is-open");
       }
     });
 
