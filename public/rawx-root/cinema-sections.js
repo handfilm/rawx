@@ -1,6 +1,6 @@
 ﻿(function () {
-  if (window.__RAWX_CINEMA_HUB_V9__) return;
-  window.__RAWX_CINEMA_HUB_V9__ = true;
+  if (window.__RAWX_CINEMA_HUB_V10__) return;
+  window.__RAWX_CINEMA_HUB_V10__ = true;
 
   let audioCtx = null;
   let droneGain = null;
@@ -166,6 +166,8 @@
     const nextPeer = REELS[(idx + 1) % REELS.length];
     let autoRotate = true;
     let currentRate = 1.0;
+    let loopStart = null;
+    let loopEnd = null;
 
     const section = document.createElement("section");
     section.id = id;
@@ -191,10 +193,11 @@
           <span class="rawx-cine-timecode" data-cine-idx-label>[0${idx + 1}/0${REELS.length}]</span>
           <span class="rawx-cine-timecode" data-cine-time>00:00</span>
         </span>
-        <div class="rawx-cine-hud" role="group" aria-label="Lighting, Split, Speed, Audio and Theater Controls">
+        <div class="rawx-cine-hud" role="group" aria-label="Lighting, Lux, Speed, Audio and Theater Controls">
           <button type="button" class="rawx-cine-hud-btn is-on" data-light-mode="crimson">CRIMSON</button>
           <button type="button" class="rawx-cine-hud-btn" data-light-mode="gold">GOLD</button>
           <button type="button" class="rawx-cine-hud-btn" data-light-mode="cyber">CYBER</button>
+          <button type="button" class="rawx-cine-hud-btn" data-lux-cycle>LUX 100%</button>
           <button type="button" class="rawx-cine-hud-btn" data-clear-toggle>CLEAR</button>
           <button type="button" class="rawx-cine-hud-btn" data-split-toggle>SPLIT ◫</button>
           <button type="button" class="rawx-cine-hud-btn" data-speed-cycle>1.0X</button>
@@ -231,6 +234,7 @@
             <button type="button" class="rawx-cine-btn" data-cine-prev>← PREV</button>
             <button type="button" class="rawx-cine-btn" data-cine-next>NEXT →</button>
             <button type="button" class="rawx-cine-btn" data-cine-shuffle>SHUFFLE ↻</button>
+            <button type="button" class="rawx-cine-btn" data-cine-ab>LOOP A-B</button>
             <button type="button" class="rawx-cine-btn ${pinnedIdx === idx ? "is-on" : ""}" data-cine-pin>${pinnedIdx === idx ? "PINNED ★" : "PIN REEL ☆"}</button>
             <button type="button" class="rawx-cine-btn" data-cine-snap>SNAP PNG</button>
             <button type="button" class="rawx-cine-btn" data-cine-sync>SYNC ALL</button>
@@ -255,12 +259,16 @@
     const subEl = section.querySelector("[data-cine-sub]");
     const ctaEl = section.querySelector("[data-cine-cta]");
     const pinBtn = section.querySelector("[data-cine-pin]");
+    const abBtn = section.querySelector("[data-cine-ab]");
     const dots = section.querySelectorAll("[data-cine-dot]");
     const tabs = section.querySelectorAll("[data-cine-tab]");
 
     if (videoEl) {
       videoEl.addEventListener("timeupdate", () => {
         const cur = videoEl.currentTime || 0;
+        if (loopStart !== null && loopEnd !== null && cur >= loopEnd) {
+          videoEl.currentTime = loopStart;
+        }
         const dur = videoEl.duration || 1;
         if (timeEl) {
           const sec = Math.floor(cur);
@@ -270,6 +278,27 @@
         }
         if (scrubFill && dur > 0) {
           scrubFill.style.width = Math.min(100, Math.max(0, (cur / dur) * 100)).toFixed(1) + "%";
+        }
+      });
+    }
+
+    if (abBtn && videoEl) {
+      abBtn.addEventListener("click", () => {
+        if (loopStart === null) {
+          loopStart = videoEl.currentTime || 0;
+          abBtn.textContent = `SET B (${loopStart.toFixed(1)}s)`;
+          abBtn.classList.add("is-on");
+          showToast(`LOOP POINT A SET AT ${loopStart.toFixed(1)}s`);
+        } else if (loopEnd === null) {
+          loopEnd = Math.max(loopStart + 0.8, videoEl.currentTime || (loopStart + 3));
+          abBtn.textContent = `LOOP A-B ON ↺`;
+          showToast(`A-B SEGMENT LOOP ACTIVE (${loopStart.toFixed(1)}s - ${loopEnd.toFixed(1)}s)`);
+        } else {
+          loopStart = null;
+          loopEnd = null;
+          abBtn.textContent = "LOOP A-B";
+          abBtn.classList.remove("is-on");
+          showToast("A-B LOOP CLEARED");
         }
       });
     }
@@ -308,6 +337,12 @@
 
     function render(newIdx, silent) {
       idx = (newIdx + REELS.length) % REELS.length;
+      loopStart = null;
+      loopEnd = null;
+      if (abBtn) {
+        abBtn.textContent = "LOOP A-B";
+        abBtn.classList.remove("is-on");
+      }
       const item = REELS[idx];
       const peer = REELS[(idx + 1) % REELS.length];
       if (videoEl && videoEl.getAttribute("src") !== item.video) {
@@ -398,6 +433,24 @@
       });
     }
 
+    // Lux Intensity Cycle (100% -> 135% -> 50%)
+    const luxBtn = section.querySelector("[data-lux-cycle]");
+    const luxSteps = [
+      { val: "1", label: "LUX 100%" },
+      { val: "1.35", label: "LUX 135%" },
+      { val: "0.5", label: "LUX 50%" }
+    ];
+    let lIdx = 0;
+    if (luxBtn) {
+      luxBtn.addEventListener("click", () => {
+        lIdx = (lIdx + 1) % luxSteps.length;
+        section.style.setProperty("--lux", luxSteps[lIdx].val);
+        luxBtn.textContent = luxSteps[lIdx].label;
+        luxBtn.classList.toggle("is-on", lIdx !== 0);
+        showToast(`LIGHT OUTPUT: ${luxSteps[lIdx].label}`);
+      });
+    }
+
     section.querySelector("[data-cine-sync]").addEventListener("click", () => {
       bandControllers.forEach((c) => c.render(idx, true));
       showToast(`ALL BANDS SYNCED TO CHANNEL 0${idx + 1}`);
@@ -420,7 +473,6 @@
       t.addEventListener("mouseleave", () => thumbVid && thumbVid.pause());
     });
 
-    // Hotkeys: ArrowLeft/Right and 1-4 channel jump
     section.addEventListener("keydown", (e) => {
       if (e.key === "ArrowLeft") render(idx - 1);
       if (e.key === "ArrowRight") render(idx + 1);
@@ -503,7 +555,7 @@
     });
 
     setInterval(() => {
-      if (!document.hidden && autoRotate) render(idx + 1, true);
+      if (!document.hidden && autoRotate && loopStart === null) render(idx + 1, true);
     }, 9500);
 
     return section;
