@@ -1,10 +1,24 @@
 ﻿(function () {
-  if (window.__RAWX_CINEMA_HUB_V8__) return;
-  window.__RAWX_CINEMA_HUB_V8__ = true;
+  if (window.__RAWX_CINEMA_HUB_V9__) return;
+  window.__RAWX_CINEMA_HUB_V9__ = true;
 
   let audioCtx = null;
   let droneGain = null;
   let audioPlaying = false;
+  let toastTimer = null;
+
+  function showToast(msg) {
+    let toast = document.getElementById("rawx-cine-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "rawx-cine-toast";
+      document.body.appendChild(toast);
+    }
+    toast.textContent = "RAWx // " + msg;
+    toast.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2200);
+  }
 
   function toggleAmbientSynth() {
     try {
@@ -41,6 +55,7 @@
         b.classList.toggle("is-on", audioPlaying);
         b.textContent = audioPlaying ? "SYNTH ON ▮▮" : "SYNTH AUDIO";
       });
+      showToast(audioPlaying ? "AMBIENT SYNTH ENGAGED" : "AMBIENT SYNTH MUTED");
     } catch (e) {}
   }
 
@@ -78,6 +93,7 @@
       const text = `${t} | MOQ 120 pcs | 72H Prototype | 1,000m/3d | ${u}`;
       if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
       e.target.textContent = "COPIED ✓";
+      showToast("SPEC & PORTAL LINK COPIED");
       setTimeout(() => { e.target.textContent = "COPY SPEC & LINK"; }, 1800);
     });
     return drawer;
@@ -290,7 +306,7 @@
       }
     }
 
-    function render(newIdx) {
+    function render(newIdx, silent) {
       idx = (newIdx + REELS.length) % REELS.length;
       const item = REELS[idx];
       const peer = REELS[(idx + 1) % REELS.length];
@@ -319,6 +335,7 @@
       dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
       tabs.forEach((t, i) => t.classList.toggle("is-active", i === idx));
       syncPinState();
+      if (!silent) showToast(`CHANNEL 0${idx + 1} // ${item.short}`);
     }
 
     const ctrl = { render, getIndex: () => idx };
@@ -339,14 +356,15 @@
         const saved = parseInt(localStorage.getItem(pinKey) || "", 10);
         if (saved === idx) {
           localStorage.removeItem(pinKey);
+          showToast("REEL UNPINNED");
         } else {
           localStorage.setItem(pinKey, String(idx));
+          showToast(`PINNED CHANNEL 0${idx + 1}`);
         }
-        bandControllers.forEach((c) => c.render(c.getIndex()));
+        bandControllers.forEach((c) => c.render(c.getIndex(), true));
       });
     }
 
-    // 1-Click Frame Snapshot PNG
     const snapBtn = section.querySelector("[data-cine-snap]");
     if (snapBtn && videoEl) {
       snapBtn.addEventListener("click", () => {
@@ -361,6 +379,7 @@
           a.href = canvas.toDataURL("image/png");
           a.click();
           snapBtn.textContent = "SAVED ✓";
+          showToast(`FRAME SNAPSHOT SAVED: rawx-ch0${idx + 1}-frame.png`);
           setTimeout(() => { snapBtn.textContent = "SNAP PNG"; }, 1600);
         } catch (err) {
           snapBtn.textContent = "LOCKED";
@@ -369,18 +388,19 @@
       });
     }
 
-    // Split Comparison Toggle
     const splitBtn = section.querySelector("[data-split-toggle]");
     if (splitBtn) {
       splitBtn.addEventListener("click", () => {
         const isSplit = section.classList.toggle("is-split");
         splitBtn.classList.toggle("is-on", isSplit);
         if (isSplit && dualVideoEl) dualVideoEl.play().catch(() => {});
+        showToast(isSplit ? "DUAL-REEL SPLIT VIEW ON" : "DUAL-REEL SPLIT VIEW OFF");
       });
     }
 
     section.querySelector("[data-cine-sync]").addEventListener("click", () => {
-      bandControllers.forEach((c) => c.render(idx));
+      bandControllers.forEach((c) => c.render(idx, true));
+      showToast(`ALL BANDS SYNCED TO CHANNEL 0${idx + 1}`);
     });
 
     section.querySelector("[data-cine-spec]").addEventListener("click", () => {
@@ -400,9 +420,12 @@
       t.addEventListener("mouseleave", () => thumbVid && thumbVid.pause());
     });
 
+    // Hotkeys: ArrowLeft/Right and 1-4 channel jump
     section.addEventListener("keydown", (e) => {
       if (e.key === "ArrowLeft") render(idx - 1);
       if (e.key === "ArrowRight") render(idx + 1);
+      const num = parseInt(e.key, 10);
+      if (num >= 1 && num <= REELS.length) render(num - 1);
     });
 
     const speedBtn = section.querySelector("[data-speed-cycle]");
@@ -413,8 +436,10 @@
         rIdx = (rIdx + 1) % rates.length;
         currentRate = rates[rIdx];
         applyRate();
-        speedBtn.textContent = currentRate.toFixed(2).replace(/\.00$/, ".0") + "X";
+        const label = currentRate.toFixed(2).replace(/\.00$/, ".0") + "X";
+        speedBtn.textContent = label;
         speedBtn.classList.toggle("is-on", currentRate !== 1.0);
+        showToast(`PLAYBACK RATE: ${label}`);
       });
     }
 
@@ -424,6 +449,7 @@
         autoRotate = !autoRotate;
         autoBtn.classList.toggle("is-on", autoRotate);
         autoBtn.textContent = autoRotate ? "AUTO" : "PAUSED";
+        showToast(autoRotate ? "AUTO-ROTATION RESUMED" : "AUTO-ROTATION PAUSED");
       });
     }
 
@@ -436,6 +462,7 @@
         lightBtns.forEach((b) => b.classList.toggle("is-on", b === btn));
         const clearBtn = section.querySelector("[data-clear-toggle]");
         if (clearBtn) clearBtn.classList.remove("is-on");
+        showToast(`VOLUMETRIC LIGHTING: ${mode.toUpperCase()}`);
       });
     });
 
@@ -444,6 +471,7 @@
       clearBtn.addEventListener("click", () => {
         const isClear = section.classList.toggle("is-clear-mode");
         clearBtn.classList.toggle("is-on", isClear);
+        showToast(isClear ? "CINEMA CLEAR (88% VIDEO)" : "LIGHTING OVERLAY RESTORED");
       });
     }
 
@@ -458,6 +486,7 @@
         const isTheater = section.classList.toggle("is-theater");
         theaterBtn.classList.toggle("is-on", isTheater);
         theaterBtn.textContent = isTheater ? "EXIT THEATER ✕" : "THEATER ⛶";
+        showToast(isTheater ? "FULLSCREEN THEATER MODE (ESC TO EXIT)" : "THEATER MODE EXITED");
       });
     }
 
@@ -474,7 +503,7 @@
     });
 
     setInterval(() => {
-      if (!document.hidden && autoRotate) render(idx + 1);
+      if (!document.hidden && autoRotate) render(idx + 1, true);
     }, 9500);
 
     return section;

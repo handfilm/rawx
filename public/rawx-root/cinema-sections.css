@@ -1,4 +1,4 @@
-﻿/* RAWx Cinema Video-Hub & Volumetric Lighting Engine v8 (Non-Destructive) */
+﻿/* RAWx Cinema Video-Hub & Volumetric Lighting Engine v9 (Non-Destructive) */
 .rawx-cine-band {
   --mx: 50%;
   --my: 40%;
@@ -125,7 +125,7 @@
     radial-gradient(circle at 18% 28%, rgba(225, 29, 72, 0.26), transparent 44%),
     radial-gradient(circle at 82% 72%, rgba(234, 179, 8, 0.18), transparent 48%),
     radial-gradient(circle at 50% 50%, rgba(8, 8, 10, 0.35), rgba(6, 6, 8, 0.90));
-  animation: rawxLightDrift 13s ease-in-out infinite alternate;
+  animation: rawxLightDrift 12s ease-in-out infinite alternate;
 }
 
 .rawx-cine-band[data-light="gold"] .rawx-cine-lights {
@@ -173,7 +173,7 @@
 
 @keyframes rawxLightDrift {
   0%   { transform: translate3d(-3%, -2%, 0) scale(1); }
-  50%  { transform: translate3d(3%, 2%, 0) scale(1.06); }
+  50%  { transform: translate3d(3%, 2%, 0) scale(1.07); }
   100% { transform: translate3d(-1%, 3%, 0) scale(1.02); }
 }
 
@@ -496,4 +496,30 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.76rem;
+}
+
+/* Telemetry Toast HUD */
+#rawx-cine-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 1000001;
+  padding: 0.65rem 1rem;
+  background: rgba(10, 10, 14, 0.92);
+  border: 1px solid rgba(234, 179, 8, 0.55);
+  color: #f4f4f5;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(10px);
+}
+
+#rawx-cine-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
