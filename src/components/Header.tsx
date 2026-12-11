@@ -28,6 +28,7 @@ interface HeaderProps {
   onSelectVertical?: (vertical: CategoryVerticalId) => void;
   onOpenCapsule?: () => void;
   onSelectDualMode?: (mode: DualMode) => void;
+  onOpenPrototype?: () => void;
 }
 
 type MegaMenuKey = 'atelier' | 'b2b' | 'handfilm' | null;
@@ -323,10 +324,10 @@ export function Header({
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleModeJump('PLAYFUL')}
+                    onClick={() => handleModeJump('CANDY')}
                     className="border border-[#2c2c30] bg-[#0a0a0a] px-3 py-2 font-mono-hud text-[10px] tracking-[0.14em] text-[#f4f4f4] hover:border-[#e11d48] cursor-pointer"
                   >
-                    MODE: PLAYFUL
+                    MODE: CANDY
                   </button>
                 </div>
               </div>
@@ -671,3 +672,4 @@ export function Header({
     </header>
   );
 }
+

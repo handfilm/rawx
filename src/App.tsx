@@ -328,11 +328,7 @@ export function App() {
         />
       </main>
 
-      <Footer onNavigate={scrollToSection}
-        categories={CATEGORY_CARDS}
-        onSelectVertical={setSelectedVertical}
-        onOpenCapsule={() => setCapsuleOpen(true)}
-        onSelectDualMode={setDualMode} />
+      <Footer onNavigate={scrollToSection} />
 
       <ProductDrawer
         product={activeProduct}
@@ -364,4 +360,5 @@ export function App() {
 }
 
 export default App;
+
 
