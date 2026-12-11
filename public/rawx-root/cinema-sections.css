@@ -1,4 +1,4 @@
-﻿/* RAWx Living Movie Theater Engine v18  Low Text, More Graphics, Animations & Smart Media Healer */
+﻿/* RAWx Living Movie Theater Engine v19 — Low Text, More Graphics, Animations & Smart Media Healer */
 .rawx-cine-band {
   --mx: 50%;
   --my: 40%;
@@ -91,7 +91,38 @@
   transform: scale(1.08);
 }
 
-/* Animated Light-Sweep Bar & Reticle Ring */
+/* Cinema Corner Framing & Animated Pulse Line */
+.rawx-cine-frame-corners {
+  position: absolute;
+  inset: 14px;
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.rawx-cine-pulse-line {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-bottom: 0.7rem;
+}
+
+.rawx-cine-pulse-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, #e11d48, #eab308, transparent);
+  animation: rawxLineGlide 4.8s ease-in-out infinite;
+}
+
+@keyframes rawxLineGlide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(380%); }
+}
+
 .rawx-cine-sweep {
   position: absolute;
   inset: 0;

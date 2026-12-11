@@ -1,6 +1,6 @@
 ﻿(function () {
-  if (window.__RAWX_THEATER_ENGINE_V18__) return;
-  window.__RAWX_THEATER_ENGINE_V18__ = true;
+  if (window.__RAWX_THEATER_ENGINE_V19__) return;
+  window.__RAWX_THEATER_ENGINE_V19__ = true;
 
   let MEDIA_POOL = { images: [], videos: [] };
   let toastTimer = null;
@@ -64,7 +64,7 @@
       if (host && !host.dataset.rawxHoverBound) {
         host.dataset.rawxHoverBound = "1";
         const label = img.alt || img.getAttribute("src")?.split("/").pop() || "RAWx SPECIMEN";
-        host.setAttribute("title", `RAWx // ${decodeURIComponent(label)}  MOQ 120  72H`);
+        host.setAttribute("title", `RAWx // ${decodeURIComponent(label)} · MOQ 120 · 72H`);
       }
     });
 
@@ -98,8 +98,8 @@
   const CHANNELS = [
     { tag: "RAWx // REEL 01", title: "SHADOW &amp; <em>TENSION</em>", specs: ["MOQ 120", "72H SAMPLE", "ULTRASONIC"], link: "/rawx-lingerie-main/" },
     { tag: "RAWx // REEL 02", title: "HIDE &amp; <em>316L STEEL</em>", specs: ["FULL-GRAIN", "316L STEEL", "ATELIER"], link: "/harness-main/" },
-    { tag: "RAWx // REEL 03", title: "MOTION <em>LAB</em>", specs: ["1.2MM", "1,000M / 3D", "CINEMA"], link: "/rawx-motion-lab/" },
-    { tag: "RAWx // REEL 04", title: "DHAKA <em>DIRECT</em>", specs: ["2,400+ SKUS", "712D LAB", "ZERO MARKUP"], link: "/hub-main/index-b2b.html" }
+    { tag: "RAWx // REEL 03", title: "MOTION <em>LAB</em>", specs: ["±1.2MM", "1,000M / 3D", "CINEMA"], link: "/rawx-motion-lab/" },
+    { tag: "RAWx // REEL 04", title: "DHAKA <em>DIRECT</em>", specs: ["2,400+ SKUS", "7–12D LAB", "ZERO MARKUP"], link: "/hub-main/index-b2b.html" }
   ];
 
   function getChannelVideo(index) {
@@ -140,6 +140,7 @@
       <div class="rawx-cine-spotlight" aria-hidden="true"></div>
       <div class="rawx-cine-lights" aria-hidden="true"></div>
       <div class="rawx-cine-sweep" aria-hidden="true"></div>
+      <div class="rawx-cine-frame-corners" aria-hidden="true"></div>
       <svg class="rawx-cine-gfx-ring" viewBox="0 0 200 200" aria-hidden="true">
         <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(225,29,72,0.35)" stroke-width="1" stroke-dasharray="6 6"/>
         <circle cx="100" cy="100" r="72" fill="none" stroke="rgba(234,179,8,0.25)" stroke-width="0.8" stroke-dasharray="2 8"/>
@@ -160,7 +161,7 @@
           <button type="button" class="rawx-cine-hud-btn" data-split>SPLIT</button>
           <button type="button" class="rawx-cine-hud-btn" data-speed>1.0X</button>
           <button type="button" class="rawx-cine-hud-btn" data-auto-pool>AUTO-POOL</button>
-          <button type="button" class="rawx-cine-hud-btn" data-theater>THEATER </button>
+          <button type="button" class="rawx-cine-hud-btn" data-theater>THEATER ⛶</button>
         </div>
       </div>
 
@@ -172,6 +173,7 @@
       </div>
 
       <div class="rawx-cine-reveal-zone">
+        <div class="rawx-cine-pulse-line" aria-hidden="true"></div>
         ${imgPool.length > 0 ? `<div class="rawx-cine-pool-strip" data-pool-strip>${poolThumbs}</div>` : ""}
 
         <div class="rawx-cine-scrubber" data-scrubber>
@@ -180,10 +182,10 @@
 
         <div class="rawx-cine-bottom">
           <div class="rawx-cine-controls">
-            <button type="button" class="rawx-cine-btn" data-prev> PREV</button>
-            <button type="button" class="rawx-cine-btn" data-next>NEXT </button>
-            <button type="button" class="rawx-cine-btn" data-shuffle-media>SHUFFLE </button>
-            <a href="${cur.link}" class="rawx-cine-btn rawx-cine-btn--accent" data-cta>OPEN </a>
+            <button type="button" class="rawx-cine-btn" data-prev>← PREV</button>
+            <button type="button" class="rawx-cine-btn" data-next>NEXT →</button>
+            <button type="button" class="rawx-cine-btn" data-shuffle-media>SHUFFLE ↻</button>
+            <a href="${cur.link}" class="rawx-cine-btn rawx-cine-btn--accent" data-cta>OPEN →</a>
           </div>
           <div class="rawx-cine-progress">
             ${CHANNELS.map((_, i) => `<span class="rawx-cine-bar ${i === idx ? "is-active" : ""}" data-dot="${i}"></span>`).join("")}
@@ -325,13 +327,13 @@
     if (theaterBtn) theaterBtn.addEventListener("click", () => {
       const on = section.classList.toggle("is-theater");
       theaterBtn.classList.toggle("is-on", on);
-      theaterBtn.textContent = on ? "EXIT " : "THEATER ";
+      theaterBtn.textContent = on ? "EXIT ✕" : "THEATER ⛶";
     });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         section.classList.remove("is-theater");
-        if (theaterBtn) { theaterBtn.classList.remove("is-on"); theaterBtn.textContent = "THEATER "; }
+        if (theaterBtn) { theaterBtn.classList.remove("is-on"); theaterBtn.textContent = "THEATER ⛶"; }
       }
     });
 
@@ -374,7 +376,6 @@
     clearStuckLoaders();
   }
 
-  // Watch DOM changes so newly rendered cards/images are healed immediately
   const observer = new MutationObserver(() => {
     healBrokenMedia();
   });
