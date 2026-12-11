@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — RAWx Apparel &amp; Leather</title>
+<meta name="description" content="Request a quote from RAWx Apparel & Leather. Send a spec sheet or reference sample — costing returns within five working days.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sys-strip">
+  <span class="sys-item">RAWX_APPAREL // CHANNEL_OPEN</span>
+  <span class="sys-item sys-item-right" id="sysClock">--:--:--</span>
+</div>
+
+<nav class="nav">
+  <a class="nav-brand" href="index.html">
+    <span class="nav-brand-main">RAWX APPAREL &amp; LEATHER</span>
+    <span class="nav-brand-sub" data-i18n="nav.role">DHAKA EXPORT HOUSE</span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html" data-i18n="nav.home">HOME</a>
+    <a href="products.html" data-i18n="nav.products">PRODUCTS</a>
+    <a href="capabilities.html" data-i18n="nav.capabilities">CAPABILITIES</a>
+    <a href="contact.html" data-i18n="nav.contact">CONTACT</a>
+  </div>
+  <div class="nav-right">
+    <span class="nav-sig" data-i18n="nav.sig">SIG: FULL-PACKAGE</span>
+    <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+      <span class="lt-en active" data-lang-btn="en">EN</span>
+      <span class="lt-sep">//</span>
+      <span class="lt-bn" data-lang-btn="bn">BN</span>
+    </button>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero hero-sub">
+  <div class="hero-media">
+    <img class="hero-photo" src="assets/tote-strap-detail.jpg" alt="Leather tote handle and stitching detail on concrete">
+    <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;opacity:.5">
+      <defs>
+        <pattern id="grid4" width="28" height="28" patternUnits="userSpaceOnUse">
+          <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#2a2a30" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="800" height="400" fill="url(#grid4)"/>
+      <g stroke="#4cc9f0" stroke-width="1.4" fill="none" opacity=".55">
+        <rect x="330" y="120" width="220" height="140" rx="4"/>
+        <path d="M330 150 h220 M355 120 v140" stroke-dasharray="3 4"/>
+        <path d="M370 200 h50 M370 215 h80 M370 230 h60"/>
+      </g>
+    </svg>
+    <div class="hero-scanline"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow" data-i18n="contact.hero.eyebrow">CHANNEL OPEN // RAWX APPAREL &amp; LEATHER</div>
+    <h1 class="hero-title" data-i18n="contact.hero.title">REQUEST A QUOTE</h1>
+    <p class="hero-subtitle" data-i18n="contact.hero.subtitle">Send a spec sheet, a reference sample, or a rough idea. Costing comes back in five working days.</p>
+  </div>
+  <div class="hero-corner tl"></div>
+  <div class="hero-corner tr"></div>
+  <div class="hero-corner bl"></div>
+  <div class="hero-corner br"></div>
+</header>
+
+<main class="main">
+
+  <section class="section" id="inquiry">
+    <div class="section-body two-col" style="align-items:start;">
+      <div>
+        <div class="section-eyebrow" data-i18n="contact.form.title" style="margin-bottom:18px;display:block;">PRODUCTION INQUIRY FORM</div>
+        <form id="rfqForm">
+          <div class="form-grid">
+            <div>
+              <label data-i18n="contact.form.company">COMPANY NAME</label>
+              <input type="text" required>
+            </div>
+            <div>
+              <label data-i18n="contact.form.person">CONTACT PERSON</label>
+              <input type="text" required>
+            </div>
+            <div>
+              <label data-i18n="contact.form.email">EMAIL</label>
+              <input type="email" required>
+            </div>
+            <div>
+              <label data-i18n="contact.form.phone">PHONE / WHATSAPP</label>
+              <input type="tel">
+            </div>
+            <div>
+              <label data-i18n="contact.form.interest">PRODUCT INTEREST</label>
+              <select>
+                <option>Apparel</option>
+                <option>Leather Goods</option>
+                <option>Both</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="contact.form.moq">ESTIMATED ORDER VOLUME</label>
+              <input type="text" placeholder="e.g. 2,000 pcs">
+            </div>
+            <div class="full">
+              <label data-i18n="contact.form.message">SPEC / MESSAGE</label>
+              <textarea rows="5"></textarea>
+            </div>
+            <div class="full">
+              <button type="submit" class="btn" data-i18n="contact.form.submit" style="border:1px solid var(--hide);cursor:pointer;">SEND INQUIRY</button>
+              <p id="rfqStatus" style="font-family:var(--f-mono);font-size:11px;color:var(--blueprint);margin-top:14px;display:none;" data-i18n="contact.form.sent"></p>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div>
+        <div class="fig-photo" style="margin-bottom:20px;"><img src="assets/wallet-long-tan.jpg" alt="Long tan leather wallet, sample from the finishing line" data-tag="FIG // FINISHING LINE SAMPLE"></div>
+        <div class="section-eyebrow" data-i18n="contact.info.title" style="margin-bottom:18px;display:block;">DIRECT LINES</div>
+        <div class="spec-card" style="margin-bottom:16px;">
+          <span class="spec-code" data-i18n="contact.info.addr.label">FACTORY &amp; HEAD OFFICE</span>
+          <p class="spec-body" style="margin-top:8px;margin-bottom:0;" data-i18n="contact.info.addr.value">Export Processing Zone Road, Dhaka, Bangladesh</p>
+        </div>
+        <div class="spec-card" style="margin-bottom:16px;">
+          <span class="spec-code" data-i18n="contact.info.email.label">EMAIL</span>
+          <p class="spec-body" style="margin-top:8px;margin-bottom:0;">sourcing@rawxapparel.example</p>
+        </div>
+        <div class="spec-card" style="margin-bottom:16px;">
+          <span class="spec-code" data-i18n="contact.info.whatsapp.label">WHATSAPP</span>
+          <p class="spec-body" style="margin-top:8px;margin-bottom:0;">+880 1XXX-XXXXXX</p>
+        </div>
+        <div class="spec-card">
+          <span class="spec-code" data-i18n="contact.info.hours.label">RESPONSE TIME</span>
+          <p class="spec-body" style="margin-top:8px;margin-bottom:0;" data-i18n="contact.info.hours.value">Within 1 business day, Sun–Thu</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-row">
+    <span data-i18n="footer.byline">RAWX APPAREL &amp; LEATHER // FULL-PACKAGE MANUFACTURER</span>
+    <span class="footer-dot">//</span>
+    <span data-i18n="footer.origin">DHAKA, BANGLADESH</span>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+<script>
+  document.getElementById('rfqForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('rfqStatus').style.display = 'block';
+    this.reset();
+  });
+</script>
+</body>
+</html>

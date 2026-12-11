@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>RAWx — WHOLESALE SOURCING DESK</title>
+<meta name="description" content="RAWx — verified wholesale catalogue. MOQ 120 pcs. Request a quote." />
+<link rel="stylesheet" href="/styles.css" />
+<script src="/rawx-root/hyper-engine.js?v=20261210"></script>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="/">RAWx<span class="blink">_</span></a>
+  <nav class="nav">
+    <span id="source" class="pill" data-source="loading">CONNECTING</span>
+    <a href="#inquiry">REQUEST QUOTE</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero">
+    <h1>WHOLESALE<br />SOURCING DESK</h1>
+    <p class="lede">
+      Verified lines, live from the desk. MOQ 120 pcs. Sampling in 7&ndash;12 days.
+      Every inquiry lands in the queue and gets a human reply.
+    </p>
+    <dl class="stats">
+      <div><dt>LINES</dt><dd id="statLines">&mdash;</dd></div>
+      <div><dt>CATEGORIES</dt><dd id="statCats">&mdash;</dd></div>
+      <div><dt>MOQ</dt><dd>120</dd></div>
+      <div><dt>SOURCE</dt><dd id="statSource">&mdash;</dd></div>
+    </dl>
+  </section>
+
+  <section class="catalogue" aria-labelledby="catHead">
+    <div class="section-head">
+      <h2 id="catHead">CATALOGUE</h2>
+      <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
+    </div>
+
+    <div id="grid" class="grid" aria-live="polite" aria-busy="true"></div>
+
+    <div id="empty" class="empty" hidden>
+      <h3>NO LINES YET</h3>
+      <p>The catalogue is empty. Products published through <code>POST /api/products</code> appear here automatically.</p>
+    </div>
+  </section>
+
+  <section id="inquiry" class="inquiry" aria-labelledby="inqHead">
+    <div class="section-head">
+      <h2 id="inqHead">REQUEST A QUOTE</h2>
+      <p class="hint">Name, a way to reach you, and what you need. That is all.</p>
+    </div>
+
+    <form id="leadForm" class="form" novalidate>
+      <div class="field">
+        <label for="name">NAME / COMPANY</label>
+        <input id="name" name="name" type="text" autocomplete="organization" maxlength="200" required />
+      </div>
+      <div class="field">
+        <label for="contact">EMAIL OR WHATSAPP</label>
+        <input id="contact" name="contact" type="text" autocomplete="email" maxlength="320" required />
+      </div>
+      <div class="field">
+        <label for="inquiry">INQUIRY</label>
+        <textarea id="inquiry" name="inquiry" rows="5" maxlength="5000" required
+          placeholder="Category, quantity in pcs, target FOB, destination port."></textarea>
+      </div>
+      <div class="form-foot">
+        <button id="submitBtn" class="btn" type="submit">SEND INQUIRY</button>
+        <p id="formMsg" class="msg" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>RAWx / HANDSANDHEAD</span>
+  <span id="count" class="count"></span>
+</footer>
+
+<script src="/app.js"></script>
+<script src="/rawx-root/home-nav-fix.js?v=20261210-smartbar"></script>
+</body>
+</html>
+
+
+
