@@ -1,13 +1,12 @@
 ﻿(function () {
-  if (window.__RAWX_CINEMA_HUB_V4__) return;
-  window.__RAWX_CINEMA_HUB_V4__ = true;
+  if (window.__RAWX_CINEMA_HUB_V5__) return;
+  window.__RAWX_CINEMA_HUB_V5__ = true;
 
-  // Zero-dependency Web Audio API Atelier Synth Drone
   let audioCtx = null;
   let droneGain = null;
   let audioPlaying = false;
 
-  function toggleAmbientSynth(btn) {
+  function toggleAmbientSynth() {
     try {
       if (!audioCtx) {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -18,9 +17,9 @@
         droneGain = audioCtx.createGain();
 
         osc1.type = "sawtooth";
-        osc1.frequency.value = 55; // A1 Deep Sub
+        osc1.frequency.value = 55;
         osc2.type = "triangle";
-        osc2.frequency.value = 82.41; // E2 Fifth Harmonic
+        osc2.frequency.value = 82.41;
 
         filter.type = "lowpass";
         filter.frequency.value = 180;
@@ -104,6 +103,9 @@
   function createCinemaBand(id, startIndex, compact) {
     const REELS = detectChannel();
     let idx = startIndex % REELS.length;
+    let autoRotate = true;
+    let currentRate = 1.0;
+
     const section = document.createElement("section");
     section.id = id;
     section.className = "rawx-cine-band" + (compact ? " rawx-cine-band--compact" : "");
@@ -122,11 +124,13 @@
 
       <div class="rawx-cine-top">
         <span class="rawx-cine-pill"><span class="rawx-cine-dot"></span><span data-cine-tag>${REELS[idx].tag}</span></span>
-        <div class="rawx-cine-hud" role="group" aria-label="Lighting, Audio and Theater Controls">
+        <div class="rawx-cine-hud" role="group" aria-label="Lighting, Speed, Audio and Theater Controls">
           <button type="button" class="rawx-cine-hud-btn is-on" data-light-mode="crimson">CRIMSON</button>
           <button type="button" class="rawx-cine-hud-btn" data-light-mode="gold">GOLD</button>
           <button type="button" class="rawx-cine-hud-btn" data-light-mode="cyber">CYBER</button>
           <button type="button" class="rawx-cine-hud-btn" data-clear-toggle>CLEAR</button>
+          <button type="button" class="rawx-cine-hud-btn" data-speed-cycle>1.0X</button>
+          <button type="button" class="rawx-cine-hud-btn is-on" data-auto-toggle>AUTO</button>
           <button type="button" class="rawx-cine-hud-btn" data-synth-toggle>SYNTH AUDIO</button>
           <button type="button" class="rawx-cine-hud-btn" data-theater-toggle>THEATER ⛶</button>
         </div>
@@ -154,6 +158,7 @@
           <div class="rawx-cine-controls">
             <button type="button" class="rawx-cine-btn" data-cine-prev>← PREV</button>
             <button type="button" class="rawx-cine-btn" data-cine-next>NEXT →</button>
+            <button type="button" class="rawx-cine-btn" data-cine-shuffle>SHUFFLE ↻</button>
             <a href="${REELS[idx].link}" class="rawx-cine-btn rawx-cine-btn--accent" data-cine-cta>${REELS[idx].cta}</a>
           </div>
           <div class="rawx-cine-progress" data-cine-dots>
@@ -171,7 +176,10 @@
     const dots = section.querySelectorAll("[data-cine-dot]");
     const tabs = section.querySelectorAll("[data-cine-tab]");
 
-    // Cursor-tracking spotlight
+    function applyRate() {
+      if (videoEl) videoEl.playbackRate = currentRate;
+    }
+
     section.addEventListener("mousemove", (e) => {
       const rect = section.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -187,9 +195,11 @@
         videoEl.classList.add("is-switching");
         setTimeout(() => {
           videoEl.setAttribute("src", item.video);
-          videoEl.play().catch(() => {});
+          videoEl.play().then(applyRate).catch(() => {});
           videoEl.classList.remove("is-switching");
         }, 180);
+      } else {
+        applyRate();
       }
       if (tagEl) tagEl.textContent = item.tag;
       if (titleEl) titleEl.innerHTML = item.title;
@@ -204,6 +214,14 @@
 
     section.querySelector("[data-cine-prev]").addEventListener("click", () => render(idx - 1));
     section.querySelector("[data-cine-next]").addEventListener("click", () => render(idx + 1));
+    section.querySelector("[data-cine-shuffle]").addEventListener("click", () => {
+      if (REELS.length > 1) {
+        let pick = idx;
+        while (pick === idx) pick = Math.floor(Math.random() * REELS.length);
+        render(pick);
+      }
+    });
+
     dots.forEach((d, i) => d.addEventListener("click", () => render(i)));
     tabs.forEach((t, i) => {
       t.addEventListener("click", () => render(i));
@@ -212,11 +230,34 @@
       t.addEventListener("mouseleave", () => thumbVid && thumbVid.pause());
     });
 
-    // Keyboard Left/Right arrows when focused or hovered
     section.addEventListener("keydown", (e) => {
       if (e.key === "ArrowLeft") render(idx - 1);
       if (e.key === "ArrowRight") render(idx + 1);
     });
+
+    // Playback Speed Cycle (1.0x -> 1.5x -> 0.75x)
+    const speedBtn = section.querySelector("[data-speed-cycle]");
+    const rates = [1.0, 1.5, 0.75];
+    let rIdx = 0;
+    if (speedBtn) {
+      speedBtn.addEventListener("click", () => {
+        rIdx = (rIdx + 1) % rates.length;
+        currentRate = rates[rIdx];
+        applyRate();
+        speedBtn.textContent = currentRate.toFixed(2).replace(/\.00$/, ".0") + "X";
+        speedBtn.classList.toggle("is-on", currentRate !== 1.0);
+      });
+    }
+
+    // Auto-Rotation Toggle
+    const autoBtn = section.querySelector("[data-auto-toggle]");
+    if (autoBtn) {
+      autoBtn.addEventListener("click", () => {
+        autoRotate = !autoRotate;
+        autoBtn.classList.toggle("is-on", autoRotate);
+        autoBtn.textContent = autoRotate ? "AUTO" : "PAUSED";
+      });
+    }
 
     const lightBtns = section.querySelectorAll("[data-light-mode]");
     lightBtns.forEach((btn) => {
@@ -240,7 +281,7 @@
 
     const synthBtn = section.querySelector("[data-synth-toggle]");
     if (synthBtn) {
-      synthBtn.addEventListener("click", () => toggleAmbientSynth(synthBtn));
+      synthBtn.addEventListener("click", () => toggleAmbientSynth());
     }
 
     const theaterBtn = section.querySelector("[data-theater-toggle]");
@@ -263,7 +304,7 @@
     });
 
     setInterval(() => {
-      if (!document.hidden) render(idx + 1);
+      if (!document.hidden && autoRotate) render(idx + 1);
     }, 9500);
 
     return section;

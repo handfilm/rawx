@@ -1,4 +1,4 @@
-﻿/* RAWx Cinema Video-Hub & Volumetric Lighting Engine v4 (Non-Destructive) */
+﻿/* RAWx Cinema Video-Hub & Volumetric Lighting Engine v5 (Non-Destructive) */
 .rawx-cine-band {
   --mx: 50%;
   --my: 40%;
@@ -259,7 +259,6 @@
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
 }
 
-/* 4-Channel Video Filmstrip Deck */
 .rawx-cine-deck {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -368,6 +367,12 @@
 .rawx-cine-btn:hover {
   border-color: #eab308;
   color: #eab308;
+}
+
+.rawx-cine-btn.is-on {
+  border-color: #eab308;
+  color: #eab308;
+  background: rgba(234, 179, 8, 0.14);
 }
 
 .rawx-cine-btn--accent {
