@@ -1,6 +1,6 @@
 ﻿(function () {
-  if (window.__RAWX_CINEMA_HUB_V10__) return;
-  window.__RAWX_CINEMA_HUB_V10__ = true;
+  if (window.__RAWX_CINEMA_HUB_V11__) return;
+  window.__RAWX_CINEMA_HUB_V11__ = true;
 
   let audioCtx = null;
   let droneGain = null;
@@ -190,6 +190,7 @@
         <span class="rawx-cine-pill">
           <span class="rawx-cine-dot"></span>
           <span data-cine-tag>${REELS[idx].tag}</span>
+          <span class="rawx-cine-vu" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
           <span class="rawx-cine-timecode" data-cine-idx-label>[0${idx + 1}/0${REELS.length}]</span>
           <span class="rawx-cine-timecode" data-cine-time>00:00</span>
         </span>
@@ -203,6 +204,7 @@
           <button type="button" class="rawx-cine-hud-btn" data-speed-cycle>1.0X</button>
           <button type="button" class="rawx-cine-hud-btn is-on" data-auto-toggle>AUTO</button>
           <button type="button" class="rawx-cine-hud-btn" data-synth-toggle>SYNTH AUDIO</button>
+          <button type="button" class="rawx-cine-hud-btn" data-pip-toggle>PIP ⧉</button>
           <button type="button" class="rawx-cine-hud-btn" data-theater-toggle>THEATER ⛶</button>
         </div>
       </div>
@@ -433,7 +435,6 @@
       });
     }
 
-    // Lux Intensity Cycle (100% -> 135% -> 50%)
     const luxBtn = section.querySelector("[data-lux-cycle]");
     const luxSteps = [
       { val: "1", label: "LUX 100%" },
@@ -530,6 +531,28 @@
     const synthBtn = section.querySelector("[data-synth-toggle]");
     if (synthBtn) {
       synthBtn.addEventListener("click", () => toggleAmbientSynth());
+    }
+
+    // Floating Picture-in-Picture Toggle
+    const pipBtn = section.querySelector("[data-pip-toggle]");
+    if (pipBtn && videoEl) {
+      pipBtn.addEventListener("click", async () => {
+        try {
+          if (document.pictureInPictureElement) {
+            await document.exitPictureInPicture();
+            pipBtn.classList.remove("is-on");
+            showToast("PIP WINDOW CLOSED");
+          } else if (videoEl.requestPictureInPicture) {
+            await videoEl.requestPictureInPicture();
+            pipBtn.classList.add("is-on");
+            showToast("FLOATING PIP PLAYER ACTIVE");
+          } else {
+            showToast("PIP NOT SUPPORTED IN BROWSER");
+          }
+        } catch (err) {
+          showToast("PIP UNAVAILABLE ON CURRENT FRAME");
+        }
+      });
     }
 
     const theaterBtn = section.querySelector("[data-theater-toggle]");
