@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAWx — STORY // 20 Imaginative Acts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;800;900&family=Syne:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/rawx-root/cinema-sections.css" />
+  <link rel="stylesheet" href="/rawx-root/rawskin-titles.css" />
+  <link rel="stylesheet" href="/rawx-root/responsive-clean.css" />
+  <link rel="stylesheet" href="/rawx-root/hover-motion-fast.css" />
+  <link rel="stylesheet" href="/rawx-root/story-page.css" />
+</head>
+<body style="margin:0;background:#050507;color:#f4f4f5;font-family:'Plus Jakarta Sans',sans-serif;">
+  <div class="rawx-story-top-blink-wrap">
+    <button type="button" class="rawx-story-blink-btn" id="rawx-story-blink-trigger">
+      <span class="rawx-story-blink-dot"></span>
+      <span>20 STORY ACTS // JUMP &amp; SHUFFLE</span>
+    </button>
+    <span class="rawx-story-brand-right">RAWx · RAWSKIN · ARCH // RAKIB HIMON</span>
+  </div>
+
+  <main id="rawx-story-20-container"></main>
+
+  <script>
+    (function () {
+      const ACTS = [
+        { name: "Naina", item: "Extreme Lingerie", title: "NAINA // BARE <em>HEAT</em>", line: "Quiet room, heavy stares—her desire breaks the silence before a word is spoken." },
+        { name: "Zoya", item: "Thong", title: "ZOYA // MIDNIGHT <em>CUT</em>", line: "High-cut tension and dark hair—owning every curve when the room feels too tight." },
+        { name: "Hania", item: "Harness", title: "HANIA // STRAP &amp; <em>LUST</em>", line: "Straps pulled tight over warm brown skin—fantasy and control colliding in public." },
+        { name: "Brishti", item: "Garter", title: "BRISHTI // THIGH <em>PULSE</em>", line: "Rain-heavy air and a garter line—turning an awkward pause into pure attraction." },
+        { name: "Zara", item: "T-shirt", title: "ZARA // SECOND-SKIN <em>TEE</em>", line: "Simple tee, unmistakable curves—eye contact that refuses to stay polite." },
+        { name: "Purnima", item: "Leather Flats & Bags", title: "PURNIMA // HIDE &amp; <em>ARRIVAL</em>", line: "Soft leather flats and a structured bag—stepping into the night with zero apology." },
+        { name: "Ananya", item: "Extreme Lingerie", title: "ANANYA // VELVET <em>CRAVING</em>", line: "Expressive eyes in dim light—wanting what isn't supposed to be said out loud." },
+        { name: "Aaradhya", item: "Thong", title: "AARADHYA // RAW <em>EDGE</em>", line: "Bold silhouette against an awkward crowd—heat rising beneath calm posture." },
+        { name: "Diya", item: "Harness", title: "DIYA // BOUND <em>FANTASY</em>", line: "Architectural straps framing curvy lines—every glance feels charged." },
+        { name: "Kavya", item: "Garter", title: "KAVYA // TENSION <em>LINE</em>", line: "Garter tension along deep brown curves—turning hesitation into magnetic pull." },
+        { name: "Meera", item: "T-shirt", title: "MEERA // UNFILTERED <em>FIT</em>", line: "Clinging knit and dark hair—raw reality in a room full of whispers." },
+        { name: "Riya", item: "Leather Flats & Bags", title: "RIYA // MIDNIGHT <em>WALK</em>", line: "Leather bag in hand, slow steps—commanding attention without asking for it." },
+        { name: "Tara", item: "Extreme Lingerie", title: "TARA // BARE <em>PROMISE</em>", line: "Lace and skin under warm glow—intimate desire cutting through awkwardness." },
+        { name: "Ayeza", item: "Thong", title: "AYEZA // HIGH <em>VOLTAGE</em>", line: "Sharp thong cut and deep eyes—unapologetic sensuality across every age." },
+        { name: "Mahira", item: "Harness", title: "MAHIRA // DARK <em>COMMAND</em>", line: "Harness geometry over rich curves—fantasy turned into physical presence." },
+        { name: "Sajal", item: "Garter", title: "SAJAL // SILENT <em>HUNGER</em>", line: "Garter clips and breathless poise—turning a tense moment into desire." },
+        { name: "Sana", item: "T-shirt", title: "SANA // RAW <em>BODY</em>", line: "Soft tee over bold curves—natural heat that changes the air around her." },
+        { name: "Yumna", item: "Leather Flats & Bags", title: "YUMNA // NIGHT <em>CLAIM</em>", line: "Supple leather flats and bag—owning the awkward edge with quiet fire." },
+        { name: "Zainab", item: "Extreme Lingerie", title: "ZAINAB // NO <em>SHAME</em>", line: "Extreme lingerie and kohl gaze—desire claimed without a single excuse." },
+        { name: "Mim", item: "Harness & Garter", title: "MIM // FINAL <em>SURRENDER</em>", line: "Harness and garter together—raw South Asian curves in full spotlight." }
+      ];
+
+      let pool = { videos: [], images: [] };
+      let currentAct = 0;
+
+      function pickVid(i) {
+        if (Array.isArray(pool.videos) && pool.videos.length > 0) {
+          return pool.videos[i % pool.videos.length];
+        }
+        return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
+      }
+
+      function render20Acts() {
+        const host = document.getElementById("rawx-story-20-container");
+        if (!host) return;
+        host.innerHTML = ACTS.map((act, idx) => {
+          const num = String(idx + 1).padStart(2, "0");
+          const vid = pickVid(idx);
+          return `
+            <section id="story-act-${num}" class="rawx-story-act" data-act-index="${idx}">
+              <video class="rawx-story-vid" autoplay muted loop playsinline preload="metadata" src="${vid}"></video>
+              <div class="rawx-story-veil" aria-hidden="true"></div>
+              <div class="rawx-story-meta-top">
+                <span>ACT ${num} / 20 · ${act.name.toUpperCase()} · ${act.item.toUpperCase()}</span>
+                <span class="rawx-story-arch">RAWx · ARCH // RAKIB HIMON</span>
+              </div>
+              <h2 class="rawx-story-hero-title">${act.title}</h2>
+              <p class="rawx-story-hover-whisper">${act.line}</p>
+              <div class="rawx-story-bottom-bar">
+                <span class="rawx-story-tag-pill">RAWSKIN // ${act.item.toUpperCase()}</span>
+                <button type="button" class="rawx-story-action-btn" data-shuffle-act="${idx}">SHUFFLE REEL ↻</button>
+              </div>
+            </section>
+          `;
+        }).join("");
+
+        host.querySelectorAll("[data-shuffle-act]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const actIdx = Number(btn.getAttribute("data-shuffle-act"));
+            const sec = host.querySelector(`[data-act-index="${actIdx}"]`);
+            const v = sec ? sec.querySelector("video") : null;
+            if (v && Array.isArray(pool.videos) && pool.videos.length > 0) {
+              v.src = pool.videos[Math.floor(Math.random() * pool.videos.length)];
+              v.play().catch(() => {});
+            }
+          });
+        });
+
+        const blinkBtn = document.getElementById("rawx-story-blink-trigger");
+        if (blinkBtn && !blinkBtn.dataset.bound) {
+          blinkBtn.dataset.bound = "1";
+          blinkBtn.addEventListener("click", () => {
+            currentAct = (currentAct + 1) % ACTS.length;
+            const target = document.getElementById("story-act-" + String(currentAct + 1).padStart(2, "0"));
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+              const v = target.querySelector("video");
+              if (v && Array.isArray(pool.videos) && pool.videos.length > 0) {
+                v.src = pool.videos[Math.floor(Math.random() * pool.videos.length)];
+                v.play().catch(() => {});
+              }
+            }
+          });
+        }
+      }
+
+      fetch("/rawx-root/media-manifest.json?v=" + Date.now())
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => { if (data) pool = data; })
+        .catch(() => {})
+        .finally(render20Acts);
+    })();
+  </script>
+  <script defer src="/rawx-root/cinema-sections.js"></script>
+  <script defer src="/rawx-root/rawskin-titles.js"></script>
+  <script defer src="/rawx-root/responsive-clean.js"></script>
+  <script defer src="/rawx-root/hover-motion-fast.js"></script>
+</body>
+</html>
