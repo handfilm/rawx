@@ -1,0 +1,270 @@
+﻿/* RAWx x RAWskin — 1770 Vault Maximum Playback Cinema Panel (Zero Layout/UI Breakage) */
+.rawx-vault-1770 {
+  position: relative;
+  width: 100%;
+  min-height: 520px;
+  margin: 0;
+  padding: 2.6rem clamp(1.25rem, 4vw, 3.5rem);
+  background: #050507;
+  border-top: 1px solid rgba(225, 29, 72, 0.35);
+  border-bottom: 1px solid rgba(234, 179, 8, 0.3);
+  color: #f4f4f5;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  isolation: isolate;
+  box-sizing: border-box;
+  content-visibility: auto;
+  contain-intrinsic-size: 520px;
+}
+
+.rawx-vault-1770.is-theater {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 999999 !important;
+  border: none !important;
+  content-visibility: visible;
+}
+
+.rawx-vault-stage {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  display: grid;
+  grid-template-columns: 1fr;
+  background: #050507;
+}
+
+.rawx-vault-1770.is-split .rawx-vault-stage {
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.rawx-vault-vid {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  opacity: 0.56;
+  filter: contrast(1.18) saturate(1.18);
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+
+.rawx-vault-1770:hover .rawx-vault-vid,
+.rawx-vault-1770.is-theater .rawx-vault-vid {
+  opacity: 0.9;
+}
+
+.rawx-vault-vid-b {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  opacity: 0.52;
+  border-left: 1px solid rgba(234, 179, 8, 0.5);
+}
+
+.rawx-vault-1770.is-split .rawx-vault-vid-b {
+  display: block;
+}
+
+.rawx-vault-glow {
+  position: absolute;
+  inset: -20%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(225, 29, 72, 0.25), transparent 46%),
+    radial-gradient(circle at 80% 70%, rgba(234, 179, 8, 0.18), transparent 48%),
+    linear-gradient(180deg, rgba(5, 5, 7, 0.55), rgba(5, 5, 7, 0.78));
+}
+
+.rawx-vault-1770[data-mood="gold"] .rawx-vault-glow {
+  background:
+    radial-gradient(circle at 22% 30%, rgba(234, 179, 8, 0.28), transparent 46%),
+    radial-gradient(circle at 78% 70%, rgba(225, 29, 72, 0.16), transparent 48%),
+    linear-gradient(180deg, rgba(5, 5, 7, 0.52), rgba(5, 5, 7, 0.78));
+}
+
+.rawx-vault-1770[data-mood="cyber"] .rawx-vault-glow {
+  background:
+    radial-gradient(circle at 22% 30%, rgba(56, 189, 248, 0.25), transparent 46%),
+    radial-gradient(circle at 78% 70%, rgba(225, 29, 72, 0.2), transparent 48%),
+    linear-gradient(180deg, rgba(5, 5, 7, 0.54), rgba(5, 5, 7, 0.78));
+}
+
+.rawx-vault-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.rawx-vault-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  background: rgba(10, 10, 14, 0.82);
+  border: 1px solid rgba(225, 29, 72, 0.6);
+  color: #facc15;
+  font-weight: 700;
+}
+
+.rawx-vault-arch {
+  color: rgba(244, 244, 245, 0.48);
+  font-size: 0.62rem;
+  margin-left: 0.5rem;
+}
+
+.rawx-vault-moods {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.rawx-vault-chip-btn {
+  cursor: pointer;
+  padding: 0.28rem 0.58rem;
+  background: rgba(12, 12, 16, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #d4d4d8;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all 0.18s ease;
+}
+
+.rawx-vault-chip-btn:hover,
+.rawx-vault-chip-btn.is-on {
+  border-color: #facc15;
+  color: #facc15;
+  background: rgba(234, 179, 8, 0.15);
+}
+
+.rawx-vault-head {
+  margin: 1rem 0;
+}
+
+.rawx-vault-title {
+  margin: 0;
+  font-family: 'Syne', 'Plus Jakarta Sans', Impact, sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.6rem, 6.2vw, 5.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 12px 38px rgba(0, 0, 0, 0.82);
+  transition: transform 0.25s cubic-bezier(0.19, 1, 0.22, 1), letter-spacing 0.25s ease;
+}
+
+.rawx-vault-1770:hover .rawx-vault-title {
+  transform: translateX(8px);
+  letter-spacing: -0.015em;
+}
+
+.rawx-vault-title em {
+  font-style: italic;
+  color: #facc15;
+}
+
+.rawx-vault-meta-hover {
+  margin-top: 0.65rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: #facc15;
+  opacity: 0.35;
+  transform: translateY(4px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.rawx-vault-1770:hover .rawx-vault-meta-hover {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rawx-vault-deck {
+  background: rgba(8, 8, 12, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.85rem 1rem;
+  backdrop-filter: blur(10px);
+}
+
+.rawx-vault-timeline {
+  position: relative;
+  width: 100%;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  margin-bottom: 0.8rem;
+  overflow: hidden;
+}
+
+.rawx-vault-timeline-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #e11d48, #facc15);
+}
+
+.rawx-vault-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+
+.rawx-vault-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.rawx-vault-btn {
+  cursor: pointer;
+  padding: 0.44rem 0.74rem;
+  background: rgba(16, 16, 22, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f4f4f5;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all 0.18s ease;
+}
+
+.rawx-vault-btn:hover,
+.rawx-vault-btn.is-on {
+  border-color: #facc15;
+  color: #facc15;
+}
+
+.rawx-vault-btn--play {
+  background: #e11d48;
+  border-color: #e11d48;
+  color: #ffffff;
+}
+
+.rawx-vault-readout {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  color: #a1a1aa;
+}
+
+.rawx-vault-readout strong {
+  color: #facc15;
+}
