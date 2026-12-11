@@ -1,4 +1,4 @@
-﻿/* RAWx Living Movie Theater Engine v19 — Low Text, More Graphics, Animations & Smart Media Healer */
+﻿/* RAWx Living Movie Theater Engine v21 — Fast Load, Video-Heavy & Minimal Photo Footprint */
 .rawx-cine-band {
   --mx: 50%;
   --my: 40%;
@@ -17,12 +17,15 @@
   justify-content: space-between;
   isolation: isolate;
   box-sizing: border-box;
-  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  content-visibility: auto;
+  contain-intrinsic-size: 550px;
+  transition: transform 0.35s ease, border-color 0.35s ease;
 }
 
 .rawx-cine-band--compact {
   min-height: 440px;
   padding: 2.6rem clamp(1.25rem, 4vw, 4rem);
+  contain-intrinsic-size: 440px;
 }
 
 .rawx-cine-band.is-theater {
@@ -34,10 +37,7 @@
   z-index: 999999 !important;
   padding: clamp(1.5rem, 4vw, 3.25rem) !important;
   border: none !important;
-}
-
-.rawx-cine-band.is-theater .rawx-cine-video {
-  opacity: 0.86;
+  content-visibility: visible;
 }
 
 .rawx-cine-video-wrap {
@@ -60,9 +60,9 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 22%;
-  opacity: 0.36;
-  filter: contrast(1.18) saturate(1.14);
-  transition: opacity 0.6s ease, transform 8s ease, filter 0.6s ease;
+  opacity: 0.42;
+  filter: contrast(1.18) saturate(1.15);
+  transition: opacity 0.5s ease, transform 7s ease, filter 0.5s ease;
   transform: scale(1.03);
 }
 
@@ -72,7 +72,7 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 22%;
-  opacity: 0.38;
+  opacity: 0.44;
   border-left: 1px solid rgba(234, 179, 8, 0.45);
 }
 
@@ -87,17 +87,38 @@
 .rawx-cine-band:hover .rawx-cine-video,
 .rawx-cine-band.is-clear-mode .rawx-cine-video,
 .rawx-cine-band.is-theater .rawx-cine-video {
-  opacity: 0.86;
+  opacity: 0.88;
   transform: scale(1.08);
 }
 
-/* Cinema Corner Framing & Animated Pulse Line */
 .rawx-cine-frame-corners {
   position: absolute;
   inset: 14px;
   z-index: -1;
   pointer-events: none;
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.rawx-cine-frame-corners::before,
+.rawx-cine-frame-corners::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgba(234, 179, 8, 0.55);
+  border-style: solid;
+}
+
+.rawx-cine-frame-corners::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+.rawx-cine-frame-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
 }
 
 .rawx-cine-pulse-line {
@@ -106,7 +127,7 @@
   height: 2px;
   background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.65rem;
 }
 
 .rawx-cine-pulse-line::after {
@@ -370,16 +391,18 @@
   background: linear-gradient(90deg, #e11d48, #eab308);
 }
 
+/* Video-first 2-card frame strip (More videos, less photos) */
 .rawx-cine-pool-strip {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.8rem;
+  max-width: 520px;
 }
 
 .rawx-cine-pool-card {
   position: relative;
-  height: 76px;
+  height: 60px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(10, 10, 14, 0.82);
@@ -396,17 +419,17 @@
 }
 
 .rawx-cine-pool-card:hover img {
-  transform: scale(1.1);
+  transform: scale(1.08);
   opacity: 1;
 }
 
 .rawx-cine-pool-cap {
   position: absolute;
   inset: auto 0 0 0;
-  padding: 0.18rem 0.45rem;
+  padding: 0.16rem 0.42rem;
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.56rem;
+  font-size: 0.54rem;
   letter-spacing: 0.08em;
   color: #eab308;
   white-space: nowrap;

@@ -1,6 +1,6 @@
 ﻿(function () {
-  if (window.__RAWX_THEATER_ENGINE_V19__) return;
-  window.__RAWX_THEATER_ENGINE_V19__ = true;
+  if (window.__RAWX_THEATER_ENGINE_V21__) return;
+  window.__RAWX_THEATER_ENGINE_V21__ = true;
 
   let MEDIA_POOL = { images: [], videos: [] };
   let toastTimer = null;
@@ -30,7 +30,7 @@
     t.textContent = "RAWx // " + msg;
     t.classList.add("is-visible");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove("is-visible"), 1900);
+    toastTimer = setTimeout(() => t.classList.remove("is-visible"), 1800);
   }
 
   function getDomainPool(arr) {
@@ -40,7 +40,7 @@
     const matchedKey = keywords.find((k) => p.includes(k));
     if (!matchedKey) return arr;
     const filtered = arr.filter((item) => item.toLowerCase().includes(matchedKey));
-    return filtered.length >= 4 ? filtered : arr;
+    return filtered.length >= 2 ? filtered : arr;
   }
 
   function pickRandom(arr, fallback) {
@@ -49,10 +49,13 @@
     return pool[Math.floor(Math.random() * pool.length)];
   }
 
-  function healBrokenMedia() {
+  // Speed optimization: lazy-load offscreen media & heal broken ones cleanly
+  function optimizeAndHealMedia() {
     const imgs = Array.from(document.querySelectorAll("img"));
     imgs.forEach((img) => {
       if (img.closest(".rawx-cine-band")) return;
+      if (!img.hasAttribute("loading")) img.setAttribute("loading", "lazy");
+      img.setAttribute("decoding", "async");
       const isBroken = !img.getAttribute("src") || (img.complete && img.naturalWidth === 0);
       if (isBroken && MEDIA_POOL.images.length > 0) {
         const replacement = pickRandom(MEDIA_POOL.images, "");
@@ -60,24 +63,17 @@
           img.setAttribute("src", replacement);
         }
       }
-      const host = img.closest("article, .card, .product-card, figure, div") || img.parentElement;
-      if (host && !host.dataset.rawxHoverBound) {
-        host.dataset.rawxHoverBound = "1";
-        const label = img.alt || img.getAttribute("src")?.split("/").pop() || "RAWx SPECIMEN";
-        host.setAttribute("title", `RAWx // ${decodeURIComponent(label)} · MOQ 120 · 72H`);
-      }
     });
 
     const vids = Array.from(document.querySelectorAll("video"));
     vids.forEach((v) => {
-      if (v.closest(".rawx-cine-band")) return;
-      if (!v.getAttribute("poster") && MEDIA_POOL.images.length > 0) {
-        v.setAttribute("poster", pickRandom(MEDIA_POOL.images, ""));
-      }
-      if (v.networkState === 3 && MEDIA_POOL.videos.length > 0 && !v.dataset.rawxVidHealed) {
-        v.dataset.rawxVidHealed = "1";
-        v.setAttribute("src", pickRandom(MEDIA_POOL.videos, v.getAttribute("src")));
-        v.play().catch(() => {});
+      if (!v.closest(".rawx-cine-band")) {
+        if (!v.getAttribute("preload")) v.setAttribute("preload", "metadata");
+        if (v.networkState === 3 && MEDIA_POOL.videos.length > 0 && !v.dataset.rawxVidHealed) {
+          v.dataset.rawxVidHealed = "1";
+          v.setAttribute("src", pickRandom(MEDIA_POOL.videos, v.getAttribute("src")));
+          v.play().catch(() => {});
+        }
       }
     });
   }
@@ -108,6 +104,24 @@
     return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
   }
 
+  const bandObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const band = entry.target;
+        const v1 = band.querySelector(".rawx-cine-video");
+        const v2 = band.querySelector(".rawx-cine-video-dual");
+        if (entry.isIntersecting) {
+          if (v1 && v1.paused) v1.play().catch(() => {});
+          if (v2 && band.classList.contains("is-split") && v2.paused) v2.play().catch(() => {});
+        } else {
+          if (v1 && !v1.paused && !band.classList.contains("is-theater")) v1.pause();
+          if (v2 && !v2.paused) v2.pause();
+        }
+      });
+    },
+    { rootMargin: "160px 0px", threshold: 0.05 }
+  );
+
   function createTheaterBand(id, startIdx, compact) {
     let idx = startIdx % CHANNELS.length;
     let autoRotate = true;
@@ -123,19 +137,19 @@
     const cur = CHANNELS[idx];
     const vidSrc = getChannelVideo(idx);
     const peerVidSrc = getChannelVideo(idx + 1);
-    const posterSrc = pickRandom(MEDIA_POOL.images, "");
     const imgPool = getDomainPool(MEDIA_POOL.images);
 
-    const poolThumbs = [0, 1, 2, 3].map((k) => {
-      const src = imgPool[(idx * 11 + k * 17) % Math.max(1, imgPool.length)] || "";
+    // Keep photo strip minimal (2 compact frames) so videos lead each section
+    const poolThumbs = [0, 1].map((k) => {
+      const src = imgPool[(idx * 13 + k * 29) % Math.max(1, imgPool.length)] || "";
       const name = decodeURIComponent(src.split("/").pop() || `FRAME-0${k + 1}`);
-      return `<div class="rawx-cine-pool-card" data-pool-img="${src}"><img src="${src}" alt="${name}"><span class="rawx-cine-pool-cap">${name}</span></div>`;
+      return `<div class="rawx-cine-pool-card" data-pool-img="${src}"><img loading="lazy" decoding="async" src="${src}" alt="${name}"><span class="rawx-cine-pool-cap">${name}</span></div>`;
     }).join("");
 
     section.innerHTML = `
       <div class="rawx-cine-video-wrap">
-        <video class="rawx-cine-video" autoplay muted loop playsinline preload="metadata" ${posterSrc ? `poster="${posterSrc}"` : ""} src="${vidSrc}"></video>
-        <video class="rawx-cine-video-dual" autoplay muted loop playsinline preload="metadata" src="${peerVidSrc}"></video>
+        <video class="rawx-cine-video" autoplay muted loop playsinline preload="metadata" src="${vidSrc}"></video>
+        <video class="rawx-cine-video-dual" autoplay muted loop playsinline preload="none" src="${peerVidSrc}"></video>
       </div>
       <div class="rawx-cine-spotlight" aria-hidden="true"></div>
       <div class="rawx-cine-lights" aria-hidden="true"></div>
@@ -144,8 +158,6 @@
       <svg class="rawx-cine-gfx-ring" viewBox="0 0 200 200" aria-hidden="true">
         <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(225,29,72,0.35)" stroke-width="1" stroke-dasharray="6 6"/>
         <circle cx="100" cy="100" r="72" fill="none" stroke="rgba(234,179,8,0.25)" stroke-width="0.8" stroke-dasharray="2 8"/>
-        <line x1="100" y1="0" x2="100" y2="24" stroke="rgba(234,179,8,0.5)" stroke-width="1.2"/>
-        <line x1="100" y1="176" x2="100" y2="200" stroke="rgba(234,179,8,0.5)" stroke-width="1.2"/>
       </svg>
 
       <div class="rawx-cine-top">
@@ -208,14 +220,14 @@
       const r = section.getBoundingClientRect();
       section.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 100).toFixed(1) + "%");
       section.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
-    });
+    }, { passive: true });
 
     if (vid && scrubFill) {
       vid.addEventListener("timeupdate", () => {
         const c = vid.currentTime || 0;
         const d = vid.duration || 1;
         if (d > 0) scrubFill.style.width = ((c / d) * 100).toFixed(1) + "%";
-      });
+      }, { passive: true });
     }
 
     if (scrub && vid) {
@@ -229,10 +241,10 @@
       const strip = section.querySelector("[data-pool-strip]");
       const pool = getDomainPool(MEDIA_POOL.images);
       if (!strip || pool.length === 0) return;
-      strip.innerHTML = [0, 1, 2, 3].map(() => {
+      strip.innerHTML = [0, 1].map(() => {
         const src = pickRandom(pool, "");
         const name = decodeURIComponent(src.split("/").pop() || "FRAME");
-        return `<div class="rawx-cine-pool-card" data-pool-img="${src}"><img src="${src}" alt="${name}"><span class="rawx-cine-pool-cap">${name}</span></div>`;
+        return `<div class="rawx-cine-pool-card" data-pool-img="${src}"><img loading="lazy" decoding="async" src="${src}" alt="${name}"><span class="rawx-cine-pool-cap">${name}</span></div>`;
       }).join("");
       strip.querySelectorAll("[data-pool-img]").forEach((card) => {
         card.addEventListener("click", () => {
@@ -254,14 +266,14 @@
       if (vid && vid.getAttribute("src") !== targetSrc) {
         vid.classList.add("is-switching");
         setTimeout(() => {
-          if (MEDIA_POOL.images.length > 0) vid.setAttribute("poster", pickRandom(MEDIA_POOL.images, ""));
           vid.setAttribute("src", targetSrc);
           vid.playbackRate = currentRate;
           vid.play().catch(() => {});
           vid.classList.remove("is-switching");
-        }, 160);
+        }, 140);
       }
-      if (dualVid) {
+      if (dualVid && section.classList.contains("is-split")) {
+        dualVid.setAttribute("preload", "metadata");
         dualVid.setAttribute("src", getChannelVideo(idx + 1));
         dualVid.play().catch(() => {});
       }
@@ -280,8 +292,8 @@
       const randVid = pickRandom(MEDIA_POOL.videos, getChannelVideo(idx + 1));
       render(idx + 1, randVid);
       refreshPoolStrip();
-      healBrokenMedia();
-      showToast("SHUFFLED & HEALED");
+      optimizeAndHealMedia();
+      showToast("VIDEO & POOL SHUFFLED");
     });
 
     const autoPoolBtn = section.querySelector("[data-auto-pool]");
@@ -310,7 +322,13 @@
 
     const splitBtn = section.querySelector("[data-split]");
     if (splitBtn) splitBtn.addEventListener("click", () => {
-      splitBtn.classList.toggle("is-on", section.classList.toggle("is-split"));
+      const on = section.classList.toggle("is-split");
+      splitBtn.classList.toggle("is-on", on);
+      if (on && dualVid) {
+        dualVid.setAttribute("preload", "metadata");
+        dualVid.setAttribute("src", getChannelVideo(idx + 1));
+        dualVid.play().catch(() => {});
+      }
     });
 
     const speedBtn = section.querySelector("[data-speed]");
@@ -339,8 +357,9 @@
 
     setInterval(() => {
       if (!document.hidden && autoRotate) render(idx + 1);
-    }, 10000);
+    }, 9500);
 
+    bandObserver.observe(section);
     return section;
   }
 
@@ -372,12 +391,12 @@
       else body.appendChild(botBand);
     }
 
-    healBrokenMedia();
+    optimizeAndHealMedia();
     clearStuckLoaders();
   }
 
   const observer = new MutationObserver(() => {
-    healBrokenMedia();
+    optimizeAndHealMedia();
   });
 
   fetch("/rawx-root/media-manifest.json?v=" + Date.now())
@@ -391,8 +410,8 @@
       if (document.body) {
         observer.observe(document.body, { childList: true, subtree: true });
       }
-      setTimeout(mountAll, 300);
-      setTimeout(clearStuckLoaders, 2200);
-      setInterval(healBrokenMedia, 3500);
+      setTimeout(mountAll, 200);
+      setTimeout(clearStuckLoaders, 1800);
+      setInterval(optimizeAndHealMedia, 4000);
     });
 })();
