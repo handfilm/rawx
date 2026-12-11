@@ -1,6 +1,6 @@
 ﻿(function () {
-  if (window.__RAWX_THEATER_ENGINE_V15_1__) return;
-  window.__RAWX_THEATER_ENGINE_V15_1__ = true;
+  if (window.__RAWX_THEATER_ENGINE_V16__) return;
+  window.__RAWX_THEATER_ENGINE_V16__ = true;
 
   let MEDIA_POOL = { images: [], videos: [] };
   let toastTimer = null;
@@ -27,10 +27,10 @@
       t.id = "rawx-cine-toast";
       document.body.appendChild(t);
     }
-    t.textContent = "RAWx THEATER // " + msg;
+    t.textContent = "RAWx // " + msg;
     t.classList.add("is-visible");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove("is-visible"), 2000);
+    toastTimer = setTimeout(() => t.classList.remove("is-visible"), 1900);
   }
 
   function pickRandom(arr, fallback) {
@@ -53,7 +53,7 @@
       if (host && !host.dataset.rawxHoverBound) {
         host.dataset.rawxHoverBound = "1";
         const label = img.alt || img.getAttribute("src")?.split("/").pop() || "RAWx SPECIMEN";
-        host.setAttribute("title", `RAWx // ${decodeURIComponent(label)}  MOQ 120  72H`);
+        host.setAttribute("title", `RAWx // ${decodeURIComponent(label)} · MOQ 120 · 72H`);
       }
     });
 
@@ -85,10 +85,10 @@
   }, true);
 
   const CHANNELS = [
-    { short: "SHADOW & TENSION", tag: "RAWx THEATER // CH-01", title: "SHADOW &amp; <em>TENSION</em>", sub: "1,778 live intimate specs  Ultrasonic edge bonding  MOQ 120 pcs  72H prototype.", link: "/rawx-lingerie-main/" },
-    { short: "HIDE & 316L STEEL", tag: "RAWx THEATER // CH-02", title: "HIDE &amp; <em>316L STEEL</em>", sub: "Full-grain vegetable-tanned leather & surgical 316L hardware  Direct Dhaka atelier.", link: "/harness-main/" },
-    { short: "KINETIC MOTION LAB", tag: "RAWx THEATER // CH-03", title: "MOTION <em>ARCHIVE</em>", sub: "High-speed garment & cinema reels  1.2mm tolerance  1,000m mill sprint in 3 days.", link: "/rawx-motion-lab/" },
-    { short: "GLOBAL B2B EXPORT", tag: "RAWx THEATER // CH-04", title: "DHAKA <em>DIRECT B2B</em>", sub: "2,400+ verified export SKUs  Zero middleman markup  712 day sample dispatch.", link: "/hub-main/index-b2b.html" }
+    { tag: "RAWx // REEL 01", title: "SHADOW &amp; <em>TENSION</em>", specs: ["MOQ 120", "72H SAMPLE", "ULTRASONIC"], link: "/rawx-lingerie-main/" },
+    { tag: "RAWx // REEL 02", title: "HIDE &amp; <em>316L STEEL</em>", specs: ["FULL-GRAIN", "316L STEEL", "ATELIER"], link: "/harness-main/" },
+    { tag: "RAWx // REEL 03", title: "MOTION <em>LAB</em>", specs: ["±1.2MM", "1,000M / 3D", "CINEMA"], link: "/rawx-motion-lab/" },
+    { tag: "RAWx // REEL 04", title: "DHAKA <em>DIRECT</em>", specs: ["2,400+ SKUS", "7–12D LAB", "ZERO MARKUP"], link: "/hub-main/index-b2b.html" }
   ];
 
   function getChannelVideo(index) {
@@ -108,7 +108,6 @@
     section.id = id;
     section.className = "rawx-cine-band" + (compact ? " rawx-cine-band--compact" : "");
     section.setAttribute("data-light", "crimson");
-    section.setAttribute("data-grade", "noir");
     section.setAttribute("tabindex", "0");
 
     const cur = CHANNELS[idx];
@@ -117,8 +116,8 @@
     const posterSrc = pickRandom(MEDIA_POOL.images, "");
 
     const poolThumbs = [0, 1, 2, 3].map((k) => {
-      const src = MEDIA_POOL.images[(idx * 7 + k * 13) % Math.max(1, MEDIA_POOL.images.length)] || "";
-      const name = decodeURIComponent(src.split("/").pop() || `SPEC-${k + 1}`);
+      const src = MEDIA_POOL.images[(idx * 11 + k * 17) % Math.max(1, MEDIA_POOL.images.length)] || "";
+      const name = decodeURIComponent(src.split("/").pop() || `FRAME-0${k + 1}`);
       return `<div class="rawx-cine-pool-card" data-pool-img="${src}"><img src="${src}" alt="${name}"><span class="rawx-cine-pool-cap">${name}</span></div>`;
     }).join("");
 
@@ -129,16 +128,17 @@
       </div>
       <div class="rawx-cine-spotlight" aria-hidden="true"></div>
       <div class="rawx-cine-lights" aria-hidden="true"></div>
-      <div class="rawx-cine-beam" aria-hidden="true"></div>
+      <svg class="rawx-cine-gfx-ring" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="92" fill="none" stroke="rgba(225,29,72,0.35)" stroke-width="1" stroke-dasharray="6 6"/>
+        <circle cx="100" cy="100" r="72" fill="none" stroke="rgba(234,179,8,0.25)" stroke-width="0.8" stroke-dasharray="2 8"/>
+        <line x1="100" y1="0" x2="100" y2="24" stroke="rgba(234,179,8,0.5)" stroke-width="1.2"/>
+        <line x1="100" y1="176" x2="100" y2="200" stroke="rgba(234,179,8,0.5)" stroke-width="1.2"/>
+      </svg>
 
       <div class="rawx-cine-top">
-        <div class="rawx-cine-brand-group">
-          <span class="rawx-cine-pill">
-            <span class="rawx-cine-dot"></span>
-            <span data-cine-tag>${cur.tag}</span>
-            <span class="rawx-cine-timecode" data-cine-time>00:00</span>
-          </span>
-          <span class="rawx-cine-subtle-creator">ARCH // RAKIB HIMON</span>
+        <div class="rawx-cine-brand-cluster">
+          <span class="rawx-cine-pill"><span class="rawx-cine-dot"></span><span data-cine-tag>${cur.tag}</span></span>
+          <span class="rawx-cine-arch-mark">ARCH // RAKIB HIMON</span>
         </div>
         <div class="rawx-cine-hud">
           <button type="button" class="rawx-cine-hud-btn is-on" data-light="crimson">CRIMSON</button>
@@ -148,18 +148,15 @@
           <button type="button" class="rawx-cine-hud-btn" data-split>SPLIT</button>
           <button type="button" class="rawx-cine-hud-btn" data-speed>1.0X</button>
           <button type="button" class="rawx-cine-hud-btn" data-auto-pool>AUTO-POOL</button>
-          <button type="button" class="rawx-cine-hud-btn" data-theater>THEATER </button>
+          <button type="button" class="rawx-cine-hud-btn" data-theater>THEATER ⛶</button>
         </div>
       </div>
 
       <div class="rawx-cine-center">
         <h2 class="rawx-cine-title" data-cine-title>${cur.title}</h2>
-        <div class="rawx-cine-hover-meta">
-          <span class="rawx-cine-spec-chip">MOQ 120 PCS</span>
-          <span class="rawx-cine-spec-chip">72H PROTOTYPE</span>
-          <span class="rawx-cine-spec-chip">1,000M / 3 DAYS</span>
+        <div class="rawx-cine-hover-meta" data-cine-specs>
+          ${cur.specs.map((s) => `<span class="rawx-cine-spec-chip">${s}</span>`).join("")}
         </div>
-        <p class="rawx-cine-sub" data-cine-sub>${cur.sub}</p>
       </div>
 
       <div class="rawx-cine-reveal-zone">
@@ -169,27 +166,12 @@
           <div class="rawx-cine-scrubber-fill" data-scrub-fill></div>
         </div>
 
-        <div class="rawx-cine-deck">
-          ${CHANNELS.map((c, i) => {
-            const thumbImg = MEDIA_POOL.images[i % Math.max(1, MEDIA_POOL.images.length)] || "";
-            return `
-              <button type="button" class="rawx-cine-tab ${i === idx ? "is-active" : ""}" data-tab="${i}">
-                ${thumbImg ? `<img class="rawx-cine-thumb" src="${thumbImg}" alt="">` : ""}
-                <div style="min-width:0;flex:1;">
-                  <span class="rawx-cine-tab-num">REEL 0${i + 1}</span>
-                  <span class="rawx-cine-tab-name">${c.short}</span>
-                </div>
-              </button>
-            `;
-          }).join("")}
-        </div>
-
         <div class="rawx-cine-bottom">
           <div class="rawx-cine-controls">
-            <button type="button" class="rawx-cine-btn" data-prev> PREV</button>
-            <button type="button" class="rawx-cine-btn" data-next>NEXT </button>
-            <button type="button" class="rawx-cine-btn" data-shuffle-media>SHUFFLE POOL </button>
-            <a href="${cur.link}" class="rawx-cine-btn rawx-cine-btn--accent" data-cta>OPEN WING </a>
+            <button type="button" class="rawx-cine-btn" data-prev>← PREV</button>
+            <button type="button" class="rawx-cine-btn" data-next>NEXT →</button>
+            <button type="button" class="rawx-cine-btn" data-shuffle-media>SHUFFLE ↻</button>
+            <a href="${cur.link}" class="rawx-cine-btn rawx-cine-btn--accent" data-cta>OPEN →</a>
           </div>
           <div class="rawx-cine-progress">
             ${CHANNELS.map((_, i) => `<span class="rawx-cine-bar ${i === idx ? "is-active" : ""}" data-dot="${i}"></span>`).join("")}
@@ -200,14 +182,12 @@
 
     const vid = section.querySelector(".rawx-cine-video");
     const dualVid = section.querySelector(".rawx-cine-video-dual");
-    const timeEl = section.querySelector("[data-cine-time]");
     const scrub = section.querySelector("[data-scrubber]");
     const scrubFill = section.querySelector("[data-scrub-fill]");
     const titleEl = section.querySelector("[data-cine-title]");
-    const subEl = section.querySelector("[data-cine-sub]");
+    const specsEl = section.querySelector("[data-cine-specs]");
     const tagEl = section.querySelector("[data-cine-tag]");
     const ctaEl = section.querySelector("[data-cta]");
-    const tabs = section.querySelectorAll("[data-tab]");
     const dots = section.querySelectorAll("[data-dot]");
 
     section.addEventListener("mousemove", (e) => {
@@ -216,15 +196,11 @@
       section.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
     });
 
-    if (vid) {
+    if (vid && scrubFill) {
       vid.addEventListener("timeupdate", () => {
         const c = vid.currentTime || 0;
         const d = vid.duration || 1;
-        if (timeEl) {
-          const s = Math.floor(c);
-          timeEl.textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
-        }
-        if (scrubFill && d > 0) scrubFill.style.width = ((c / d) * 100).toFixed(1) + "%";
+        if (d > 0) scrubFill.style.width = ((c / d) * 100).toFixed(1) + "%";
       });
     }
 
@@ -240,19 +216,19 @@
       if (!strip || MEDIA_POOL.images.length === 0) return;
       strip.innerHTML = [0, 1, 2, 3].map(() => {
         const src = pickRandom(MEDIA_POOL.images, "");
-        const name = decodeURIComponent(src.split("/").pop() || "SPECIMEN");
+        const name = decodeURIComponent(src.split("/").pop() || "FRAME");
         return `<div class="rawx-cine-pool-card" data-pool-img="${src}"><img src="${src}" alt="${name}"><span class="rawx-cine-pool-cap">${name}</span></div>`;
       }).join("");
       strip.querySelectorAll("[data-pool-img]").forEach((card) => {
         card.addEventListener("click", () => {
-          showToast("SELECTED ASSET: " + card.querySelector(".rawx-cine-pool-cap").textContent);
+          showToast(card.querySelector(".rawx-cine-pool-cap").textContent);
         });
       });
     }
 
     section.querySelectorAll("[data-pool-img]").forEach((card) => {
       card.addEventListener("click", () => {
-        showToast("SELECTED ASSET: " + card.querySelector(".rawx-cine-pool-cap").textContent);
+        showToast(card.querySelector(".rawx-cine-pool-cap").textContent);
       });
     });
 
@@ -277,9 +253,8 @@
       }
       if (tagEl) tagEl.textContent = item.tag;
       if (titleEl) titleEl.innerHTML = item.title;
-      if (subEl) subEl.textContent = item.sub;
+      if (specsEl) specsEl.innerHTML = item.specs.map((s) => `<span class="rawx-cine-spec-chip">${s}</span>`).join("");
       if (ctaEl) ctaEl.setAttribute("href", item.link);
-      tabs.forEach((t, i) => t.classList.toggle("is-active", i === idx));
       dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
       if (autoPool) refreshPoolStrip();
     }
@@ -292,7 +267,7 @@
       render(idx + 1, randVid);
       refreshPoolStrip();
       healBrokenMedia();
-      showToast("SHUFFLED ASSETS & HEALED BROKEN LINKS");
+      showToast("SHUFFLED & HEALED");
     });
 
     const autoPoolBtn = section.querySelector("[data-auto-pool]");
@@ -300,11 +275,9 @@
       autoPoolBtn.addEventListener("click", () => {
         autoPool = !autoPool;
         autoPoolBtn.classList.toggle("is-on", autoPool);
-        showToast(autoPool ? "AUTO-POOL SHUFFLE ON" : "AUTO-POOL SHUFFLE OFF");
       });
     }
 
-    tabs.forEach((t, i) => t.addEventListener("click", () => render(i)));
     dots.forEach((d, i) => d.addEventListener("click", () => render(i)));
 
     const lightBtns = section.querySelectorAll("[data-light]");
@@ -340,13 +313,13 @@
     if (theaterBtn) theaterBtn.addEventListener("click", () => {
       const on = section.classList.toggle("is-theater");
       theaterBtn.classList.toggle("is-on", on);
-      theaterBtn.textContent = on ? "EXIT " : "THEATER ";
+      theaterBtn.textContent = on ? "EXIT ✕" : "THEATER ⛶";
     });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         section.classList.remove("is-theater");
-        if (theaterBtn) { theaterBtn.classList.remove("is-on"); theaterBtn.textContent = "THEATER "; }
+        if (theaterBtn) { theaterBtn.classList.remove("is-on"); theaterBtn.textContent = "THEATER ⛶"; }
       }
     });
 
