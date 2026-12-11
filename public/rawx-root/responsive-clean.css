@@ -1,0 +1,89 @@
+﻿/* RAWx x RAWskin — Unified Clean Responsive Scale & Zero-Anomaly Guard (Mobile + PC) */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.rawx-cine-band,
+.rawx-vault-1770 {
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* Mobile & Tablet Responsive Scale Refinement */
+@media (max-width: 768px) {
+  .rawx-cine-band {
+    min-height: 410px !important;
+    padding: 1.5rem 1rem !important;
+  }
+
+  .rawx-cine-band--compact {
+    min-height: 360px !important;
+    padding: 1.35rem 1rem !important;
+  }
+
+  .rawx-cine-band .rawx-cine-title,
+  .rawx-cine-title,
+  .rawx-vault-title {
+    font-size: clamp(1.85rem, 8.2vw, 3.1rem) !important;
+    line-height: 0.96 !important;
+    letter-spacing: -0.02em !important;
+    word-break: break-word;
+  }
+
+  .rawx-cine-gfx-ring {
+    width: 160px !important;
+    height: 160px !important;
+    margin-top: -80px !important;
+    right: -28px !important;
+    opacity: 0.24 !important;
+  }
+
+  .rawx-cine-hud,
+  .rawx-vault-moods {
+    opacity: 1 !important;
+    gap: 0.25rem !important;
+  }
+
+  .rawx-cine-hud-btn,
+  .rawx-vault-chip-btn,
+  .rawx-cine-btn,
+  .rawx-vault-btn {
+    padding: 0.36rem 0.55rem !important;
+    font-size: 0.58rem !important;
+  }
+
+  .rawx-cine-pool-strip {
+    max-width: 100% !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .rawx-vault-1770 {
+    min-height: 400px !important;
+    padding: 1.5rem 1rem !important;
+  }
+}
+
+/* Large Desktop / 4K Responsive Scale Refinement */
+@media (min-width: 1600px) {
+  .rawx-cine-band {
+    padding: 3.75rem clamp(2rem, 5vw, 5.5rem);
+  }
+
+  .rawx-cine-band .rawx-cine-title,
+  .rawx-cine-title {
+    font-size: clamp(3.4rem, 5.5vw, 6.4rem) !important;
+  }
+}
+
+/* Ensure hover details never overflow screen edges */
+[data-rawskin-detail] {
+  position: relative;
+}
+
+[data-rawskin-detail]::after {
+  max-width: min(92vw, 680px);
+  left: 0;
+  right: auto;
+}
