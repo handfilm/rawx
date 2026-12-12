@@ -1,0 +1,162 @@
+﻿/* RAWx Root Stories Rail + Rotating Massive Menu — Zero Italics, Low Text, High Contrast */
+* {
+  font-style: normal !important;
+  box-sizing: border-box;
+}
+
+@keyframes rawxRootSpin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.rawx-root-stories-band {
+  width: 100%;
+  max-width: 1480px;
+  margin: 1.5rem auto;
+  padding: clamp(0.9rem, 2.2vw, 1.6rem);
+  background: #07070c;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  position: relative;
+  z-index: 20;
+}
+
+.rawx-root-stories-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.rawx-root-stories-brand {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  background: linear-gradient(95deg, #ffffff 0%, #fda4af 52%, #facc15 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rawx-root-stories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+}
+
+.rawx-root-story-tile {
+  position: relative;
+  min-height: 230px;
+  overflow: hidden;
+  background: #0b0b12;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.95rem;
+  text-decoration: none;
+  color: #ffffff;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.25s ease;
+}
+
+.rawx-root-story-tile:hover {
+  transform: translateY(-4px) scale(1.015);
+  border-color: #facc15;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.8);
+}
+
+.rawx-root-story-tile video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  opacity: 0.52;
+  transition: transform 0.55s ease, opacity 0.3s ease;
+}
+
+.rawx-root-story-tile:hover video {
+  opacity: 0.92;
+  transform: scale(1.06);
+}
+
+.rawx-root-tile-top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  color: #facc15;
+}
+
+.rawx-root-tile-bot {
+  position: relative;
+  z-index: 3;
+}
+
+.rawx-root-tile-title {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: 1.15rem;
+  color: #ffffff;
+  line-height: 1.08;
+}
+
+.rawx-root-tile-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  color: #fda4af;
+  margin-top: 2px;
+}
+
+/* Always-Visible Bottom-Right Rotating Menu Trigger */
+#rawx-g-rot-btn {
+  position: fixed !important;
+  right: 20px !important;
+  bottom: 20px !important;
+  z-index: 99999 !important;
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 999px !important;
+  border: 2px solid #facc15 !important;
+  background: linear-gradient(135deg, #e11d48 0%, #09090e 100%) !important;
+  color: #facc15 !important;
+  box-shadow: 0 0 0 5px rgba(225, 29, 72, 0.32), 0 14px 36px rgba(0, 0, 0, 0.92) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+}
+
+#rawx-g-rot-btn .rawx-g-rot-glyph {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #facc15;
+  display: inline-block;
+  animation: rawxRootSpin 6s linear infinite;
+}
+
+#rawx-g-mega-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99998 !important;
+  background: rgba(5, 5, 8, 0.97) !important;
+  backdrop-filter: blur(18px);
+  padding: clamp(1rem, 3vw, 2.4rem);
+  padding-bottom: 6.5rem;
+  overflow-y: auto;
+  display: none;
+  flex-direction: column;
+  gap: 1.2rem;
+  border-top: 2px solid #facc15;
+}
+
+#rawx-g-mega-overlay.is-open {
+  display: flex !important;
+}
