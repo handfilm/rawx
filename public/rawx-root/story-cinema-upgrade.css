@@ -1,0 +1,298 @@
+﻿/* RAWx Seamless Dark Website Engine — No White Boxes, No Bottom Red Button, Animated Bold Titles & Hover Details */
+* {
+  font-style: normal !important;
+  box-sizing: border-box;
+}
+
+@keyframes rawxHeroTitleGlow {
+  0%   { background-position: 0% 50%; transform: translateY(0px); }
+  50%  { background-position: 100% 50%; transform: translateY(-2px); }
+  100% { background-position: 0% 50%; transform: translateY(0px); }
+}
+
+@keyframes rawxFadeSlideUp {
+  0%   { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* 1. Completely remove bottom-right red rotating button & any duplicate story bars */
+#rawx-g-rot-btn,
+#rawx-rot-menu-btn,
+.rawx-g-rot-btn,
+.rawx-rot-trigger,
+.story-dock,
+#story-dock,
+[class*="story-pill"],
+[id*="story-pill"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Single Clean Minimal Bottom Number Bar (Dark Seamless, No White Box) */
+.rawx-num-story-dock {
+  position: fixed !important;
+  left: 50% !important;
+  bottom: 14px !important;
+  transform: translateX(-50%) !important;
+  z-index: 120 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 5px 8px !important;
+  max-width: calc(100vw - 32px) !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+  border-radius: 999px !important;
+  background: rgba(6, 6, 10, 0.88) !important;
+  backdrop-filter: blur(14px) !important;
+  border: none !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.9) !important;
+}
+
+.rawx-num-story-dock::-webkit-scrollbar { display: none; }
+
+.rawx-num-pill {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: rgba(244, 244, 245, 0.72) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.64rem !important;
+  font-weight: 800 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.rawx-num-pill:hover,
+.rawx-num-pill.is-active {
+  transform: translateY(-2px) scale(1.1);
+  background: #e11d48 !important;
+  color: #ffffff !important;
+}
+
+/* 2. Remove all white/light borders around story cards, sections, and buttons */
+.rawx-ct-card, .rawx-ct-head, .rawx-ct-btn,
+.rawx-or-card, .rawx-or-head, .rawx-or-btn,
+.rawx-tg-node, .rawx-tg-bar, .rawx-tg-btn,
+.rawx-ac-card, .rawx-ac-bar, .rawx-ac-btn,
+.rawx-mge-card, .rawx-mge-head, .rawx-mge-btn,
+.rawx-lb-card, .rawx-lb-blade, .rawx-lb-bar, .rawx-lb-btn, .rawx-lb-spec-box, .rawx-lb-blueprint,
+.rawx-sl-sec, .rawx-sl-bar, .rawx-sl-btn, .rawx-snap-slide, .rawx-cf-item, .rawx-rail-card, .rawx-deck-card, .rawx-wipe-box,
+.rawx-hub-tile, .rawx-hub-bar, .rawx-hub-btn,
+.rawx-ss-pane, .rawx-ss-top, .rawx-ss-btn,
+.rawx-root-stories-band, .rawx-root-story-tile,
+.rawx-story-subbar, .rawx-story-chip {
+  border: none !important;
+  outline: none !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.72) !important;
+}
+
+/* 3. Website-Style Cinematic Hero Section Injected at Top of Story Pages */
+.rawx-web-hero {
+  position: relative;
+  width: 100%;
+  min-height: clamp(360px, 56vh, 640px);
+  background: #050507;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.2rem, 3.5vw, 3rem);
+  margin-bottom: clamp(1.2rem, 2.5vw, 2rem);
+}
+
+.rawx-web-hero video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  opacity: 0.54;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.rawx-web-hero:hover video {
+  opacity: 0.82;
+  transform: scale(1.04);
+}
+
+.rawx-web-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5,5,7,0.45) 0%, rgba(5,5,7,0.2) 45%, rgba(5,5,7,0.96) 100%);
+  pointer-events: none;
+}
+
+.rawx-web-hero-top,
+.rawx-web-hero-body {
+  position: relative;
+  z-index: 4;
+}
+
+.rawx-web-hero-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #facc15;
+  text-transform: uppercase;
+}
+
+/* Fully Animated Bigger Bold Hero Title */
+.rawx-web-hero-title {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 900 !important;
+  font-size: clamp(2.4rem, 6.2vw, 5.4rem) !important;
+  line-height: 0.96 !important;
+  letter-spacing: -0.03em !important;
+  margin: 0.45rem 0 0.65rem 0 !important;
+  background: linear-gradient(95deg, #ffffff 0%, #fda4af 38%, #facc15 72%, #ffffff 100%);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: rawxHeroTitleGlow 6s ease-in-out infinite, rawxFadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle Story Line + Rich Mouse-Over Hover Details */
+.rawx-web-hero-subtle {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(0.88rem, 1.3vw, 1.08rem);
+  font-weight: 500;
+  color: rgba(244, 244, 245, 0.62);
+  max-width: 62ch;
+  transition: color 0.25s ease;
+}
+
+.rawx-web-hero-hover-detail {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(8px);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: #facc15;
+  margin-top: 0;
+  transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, transform 0.28s ease, margin-top 0.28s ease;
+}
+
+.rawx-web-hero:hover .rawx-web-hero-hover-detail {
+  max-height: 90px;
+  opacity: 1;
+  transform: translateY(0);
+  margin-top: 0.65rem;
+}
+
+/* Upgrade All Story Cards: Bigger Bold Animated Titles, Subtle Story, Hover Details */
+.rawx-ct-name, .rawx-or-en, .rawx-tg-en, .rawx-ac-en, .rawx-mge-name, .rawx-lb-title, .rawx-sl-title, .rawx-hub-title {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 900 !important;
+  font-size: clamp(1.55rem, 3.1vw, 2.75rem) !important;
+  line-height: 1.0 !important;
+  letter-spacing: -0.02em !important;
+  background: linear-gradient(95deg, #ffffff 0%, #fda4af 55%, #facc15 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-position 0.4s ease;
+}
+
+article:hover .rawx-ct-name,
+article:hover .rawx-or-en,
+article:hover .rawx-tg-en,
+article:hover .rawx-ac-en,
+article:hover .rawx-mge-name,
+article:hover .rawx-lb-title,
+article:hover .rawx-sl-title,
+article:hover .rawx-hub-title {
+  transform: translateY(-3px) scale(1.02);
+  background-position: 100% 50%;
+}
+
+/* Subtle Story Subtitle + Hover Detail Reveal on Every Card */
+.rawx-ct-tag, .rawx-or-bn, .rawx-or-hi, .rawx-tg-bn, .rawx-tg-hi, .rawx-ac-bn, .rawx-ac-hi, .rawx-mge-tag, .rawx-lb-sub, .rawx-sl-sub, .rawx-hub-sub {
+  opacity: 0.68 !important;
+  transition: opacity 0.25s ease, transform 0.25s ease !important;
+}
+
+article:hover .rawx-ct-tag,
+article:hover .rawx-or-bn,
+article:hover .rawx-or-hi,
+article:hover .rawx-tg-bn,
+article:hover .rawx-tg-hi,
+article:hover .rawx-ac-bn,
+article:hover .rawx-ac-hi,
+article:hover .rawx-mge-tag,
+article:hover .rawx-lb-sub,
+article:hover .rawx-sl-sub,
+article:hover .rawx-hub-sub {
+  opacity: 1 !important;
+  transform: translateY(-2px);
+}
+
+.rawx-card-hover-meta {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(6px);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: #f4f4f5;
+  transition: max-height 0.32s ease, opacity 0.25s ease, transform 0.25s ease, margin-top 0.25s ease;
+}
+
+article:hover .rawx-card-hover-meta {
+  max-height: 60px;
+  opacity: 0.92;
+  transform: translateY(0);
+  margin-top: 6px;
+}
+
+/* Versatile Magazine-Style Dynamic Grid Rhythm Across Story Pages */
+.rawx-ct-chapters, .rawx-or-chapters, .rawx-tg-stream, .rawx-ac-stream, .rawx-mge-chapters {
+  gap: clamp(1.1rem, 2.4vw, 1.9rem) !important;
+}
+
+.rawx-ct-chapters > section:nth-child(odd),
+.rawx-or-chapters > section:nth-child(odd),
+.rawx-tg-stream > section:nth-child(odd),
+.rawx-ac-stream > section:nth-child(odd),
+.rawx-mge-chapters > section:nth-child(odd) {
+  grid-template-columns: 1.55fr 0.85fr !important;
+}
+
+.rawx-ct-chapters > section:nth-child(even),
+.rawx-or-chapters > section:nth-child(even),
+.rawx-tg-stream > section:nth-child(even),
+.rawx-ac-stream > section:nth-child(even),
+.rawx-mge-chapters > section:nth-child(even) {
+  grid-template-columns: 0.85fr 1.55fr !important;
+}
+
+.rawx-ct-chapters > section:nth-child(3n),
+.rawx-or-chapters > section:nth-child(3n),
+.rawx-tg-stream > section:nth-child(3n),
+.rawx-ac-stream > section:nth-child(3n),
+.rawx-mge-chapters > section:nth-child(3n) {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+@media (max-width: 820px) {
+  .rawx-ct-chapters > section,
+  .rawx-or-chapters > section,
+  .rawx-tg-stream > section,
+  .rawx-ac-stream > section,
+  .rawx-mge-chapters > section {
+    grid-template-columns: 1fr !important;
+  }
+}
