@@ -1,0 +1,223 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAWx — Orthodox Raw</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800;900&family=Syne:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/rawx-root/orthodox-raw.css" />
+  <link rel="stylesheet" href="/rawx-root/massive-governor.css" />
+  <link rel="stylesheet" href="/rawx-root/all-pages-vibe.css" />
+</head>
+<body>
+  <div class="rawx-or-shell">
+    <header class="rawx-or-head">
+      <div class="rawx-or-controls">
+        <span class="rawx-or-brand">RAWx</span>
+        <button type="button" id="rawx-or-shuffle" class="rawx-or-btn" title="Shuffle Hub Reels" aria-label="Shuffle Hub Reels">↻</button>
+        <button type="button" id="rawx-or-push" class="rawx-or-btn active" title="Send to Builder" aria-label="Send to Builder">⚡</button>
+        <button type="button" id="rawx-or-export" class="rawx-or-btn" title="Export JSON" aria-label="Export JSON">↓</button>
+      </div>
+      <span class="rawx-or-arch">ARCH // RAKIB HIMON</span>
+    </header>
+
+    <main class="rawx-or-chapters" id="rawx-or-chapters"></main>
+  </div>
+
+  <script>
+    (function () {
+      const ORTHODOX_STORIES = [
+        {
+          code: "ORTHODOX // 01",
+          en: "ORTHODOX RAW",
+          bn: "অর্থোডক্স র",
+          hi: "ऑर्थोडॉक्स रॉ",
+          grid: "grid-cinema",
+          slots: 1,
+          step: 1,
+          glyph: "◈"
+        },
+        {
+          code: "CURVES // 02",
+          en: "RAW SILHOUETTE",
+          bn: "র সিলুয়েট",
+          hi: "रॉ सिल्हूट",
+          grid: "grid-split",
+          slots: 2,
+          step: 200,
+          glyph: "▶"
+        },
+        {
+          code: "THONGS // 03",
+          en: "PURE EDGE CUT",
+          bn: "পিওর এজ কাট",
+          hi: "प्योर एज कट",
+          grid: "grid-trio",
+          slots: 3,
+          step: 30,
+          glyph: "↻"
+        },
+        {
+          code: "GLUTES // 04",
+          en: "SCULPTED FORM",
+          bn: "স্কাল্পটেড ফর্ম",
+          hi: "स्कल्प्टेड फॉर्म",
+          grid: "grid-bento",
+          slots: 2,
+          step: 137,
+          glyph: "⚡"
+        },
+        {
+          code: "EYES // 05",
+          en: "STILL GAZE",
+          bn: "স্টিল গেজ",
+          hi: "स्टिल गेज़",
+          grid: "grid-portrait",
+          slots: 2,
+          step: 89,
+          glyph: "✦"
+        },
+        {
+          code: "SKIN // 06",
+          en: "RAW SKIN VAULT",
+          bn: "র স্কিন ভল্ট",
+          hi: "रॉ स्किन वॉल्ट",
+          grid: "grid-quad",
+          slots: 4,
+          step: 241,
+          glyph: "◎"
+        }
+      ];
+
+      let videos = [];
+      let cursor = 0;
+      let storySnapshot = [];
+
+      function extractHubVideos(manifest) {
+        const list = [];
+        const seen = new Set();
+        function addUrl(u) {
+          if (typeof u === "string" && u.trim() && !seen.has(u.trim())) {
+            seen.add(u.trim());
+            list.push(u.trim());
+          }
+        }
+        if (manifest) {
+          if (Array.isArray(manifest.videos)) manifest.videos.forEach(addUrl);
+          Object.values(manifest).forEach((val) => {
+            if (Array.isArray(val)) {
+              val.forEach((item) => {
+                if (typeof item === "string" && /\.(mp4|webm|mov|m4v)(\?|$)/i.test(item)) addUrl(item);
+                else if (item && typeof item === "object") {
+                  const candidate = item.src || item.url || item.video;
+                  if (typeof candidate === "string") addUrl(candidate);
+                }
+              });
+            }
+          });
+        }
+        return list;
+      }
+
+      function pickHubVid(step) {
+        if (!videos.length) return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
+        cursor = (cursor + step + 19) % videos.length;
+        return videos[cursor];
+      }
+
+      function renderOrthodox() {
+        const host = document.getElementById("rawx-or-chapters");
+        if (!host) return;
+        storySnapshot = [];
+
+        host.innerHTML = ORTHODOX_STORIES.map((st, sIdx) => {
+          const reels = [];
+          for (let i = 0; i < st.slots; i++) {
+            reels.push(pickHubVid(st.step + i * 30));
+          }
+          storySnapshot.push({
+            story: sIdx + 1,
+            code: st.code,
+            titles: { en: st.en, bn: st.bn, hi: st.hi },
+            grid: st.grid,
+            step: st.step,
+            reels
+          });
+
+          const cardsHtml = reels.map((src, slotIdx) => `
+            <article class="rawx-or-card" data-or-step="${st.step + slotIdx * 30}" data-st-idx="${sIdx}" data-slot-idx="${slotIdx}" title="${st.en}">
+              <video autoplay muted loop playsinline preload="metadata" src="${src}"></video>
+              <div class="rawx-or-top">
+                <span>${st.code}</span>
+                <span class="rawx-or-glyph">${st.glyph}</span>
+              </div>
+              <div class="rawx-or-bottom">
+                <div class="rawx-or-en">${st.en}</div>
+                <div class="rawx-or-bn">${st.bn}</div>
+                <div class="rawx-or-hi">${st.hi}</div>
+              </div>
+            </article>
+          `).join("");
+
+          return `<section class="rawx-or-row ${st.grid}">${cardsHtml}</section>`;
+        }).join("");
+
+        host.querySelectorAll(".rawx-or-card").forEach((card) => {
+          card.addEventListener("mouseenter", () => {
+            const v = card.querySelector("video");
+            const step = Number(card.getAttribute("data-or-step") || 30);
+            const sIdx = Number(card.getAttribute("data-st-idx") || 0);
+            const slotIdx = Number(card.getAttribute("data-slot-idx") || 0);
+            if (v && videos.length > 1) {
+              const nextSrc = pickHubVid(step);
+              v.src = nextSrc;
+              v.play().catch(() => {});
+              if (storySnapshot[sIdx] && storySnapshot[sIdx].reels) {
+                storySnapshot[sIdx].reels[slotIdx] = nextSrc;
+              }
+            }
+          });
+        });
+      }
+
+      document.getElementById("rawx-or-shuffle").addEventListener("click", renderOrthodox);
+
+      document.getElementById("rawx-or-push").addEventListener("click", () => {
+        const schema = {
+          engine: "RAWx-Section-OS",
+          story: "ORTHODOX RAW // TRILINGUAL",
+          currency: "USD",
+          sections: storySnapshot.slice(0, 4).map((s, idx) => ({
+            id: "or-" + (idx + 1),
+            type: idx % 2 === 0 ? "hero" : "theater",
+            title: "RAWx // " + s.titles.en,
+            step: s.step
+          }))
+        };
+        try { localStorage.setItem("rawx_active_schema_v1", JSON.stringify(schema)); } catch (e) {}
+        window.location.href = "/store-builder.html";
+      });
+
+      document.getElementById("rawx-or-export").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ brand: "RAWx", mode: "orthodox-raw-trilingual", stories: storySnapshot }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "rawx-orthodox-raw.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      fetch("/rawx-root/media-manifest.json?v=" + Date.now())
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { videos = extractHubVideos(d); })
+        .catch(() => {})
+        .finally(renderOrthodox);
+    })();
+  </script>
+  <script defer src="/rawx-root/massive-governor.js"></script>
+  <script defer src="/rawx-root/all-pages-healer.js"></script>
+</body>
+</html>
