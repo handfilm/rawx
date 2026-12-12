@@ -1,0 +1,418 @@
+﻿/* RAWx Round Story Orbit Button & Fullscreen Super-Interactive Massive Story Panel (Zero Italics) */
+* {
+  font-style: normal !important;
+  box-sizing: border-box;
+}
+
+@keyframes rawxOrbitGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.36), 0 0 26px rgba(225, 29, 72, 0.58), 0 12px 30px rgba(0, 0, 0, 0.92);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(250, 204, 21, 0.32), 0 0 36px rgba(250, 204, 21, 0.48), 0 14px 34px rgba(0, 0, 0, 0.95);
+  }
+}
+
+@keyframes rawxOrbitRingSpin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Remove any broken legacy duplicate triggers/overlays */
+#rawx-g-rot-btn,
+#rawx-rot-menu-btn,
+#rawx-g-mega-overlay {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* Dedicated Round Story Button (Bottom-Right, Always Clickable) */
+#rawx-orbit-story-btn {
+  position: fixed !important;
+  right: 18px !important;
+  bottom: 14px !important;
+  z-index: 2147483647 !important;
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 999px !important;
+  border: 2px solid #facc15 !important;
+  background: radial-gradient(circle at 30% 30%, #fb7185 0%, #e11d48 52%, #881337 100%) !important;
+  color: #ffffff !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  animation: rawxOrbitGlow 3.2s ease-in-out infinite !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+#rawx-orbit-story-btn::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 1.5px dashed rgba(250, 204, 21, 0.82);
+  animation: rawxOrbitRingSpin 9s linear infinite;
+  pointer-events: none;
+}
+
+#rawx-orbit-story-btn:hover {
+  transform: scale(1.12) !important;
+}
+
+#rawx-orbit-story-btn .rawx-orbit-glyph {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #facc15;
+  line-height: 1;
+  transition: transform 0.25s ease, color 0.2s ease;
+}
+
+#rawx-orbit-story-btn.is-open .rawx-orbit-glyph {
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+/* Fullscreen Massive Story Panel (100vw x 100vh) */
+#rawx-massive-story-panel {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 2147483646 !important;
+  background: #050507 !important;
+  padding: clamp(0.85rem, 2.2vw, 1.85rem) !important;
+  padding-bottom: 5.2rem !important;
+  overflow-y: auto !important;
+  flex-direction: column !important;
+  gap: 0.95rem !important;
+}
+
+/* 10-Second Auto-Hide Live Countdown Bar at Very Top */
+.rawx-autohide-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
+.rawx-autohide-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #e11d48 0%, #facc15 100%);
+  transform-origin: left center;
+  transition: width 0.2s linear;
+}
+
+.rawx-msp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rawx-msp-left,
+.rawx-msp-filters,
+.rawx-msp-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rawx-msp-brand {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.35rem, 2.3vw, 1.9rem);
+  letter-spacing: -0.02em;
+  margin-right: 6px;
+  background: linear-gradient(95deg, #ffffff 0%, #fda4af 52%, #facc15 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rawx-msp-arch {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: rgba(244, 244, 245, 0.42);
+}
+
+.rawx-msp-timer-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: #facc15;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.1);
+}
+
+.rawx-msp-pill {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: none !important;
+  background: #11111a;
+  color: #f4f4f5;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.rawx-msp-pill:hover,
+.rawx-msp-pill.is-active {
+  transform: translateY(-1px);
+  background: #e11d48;
+  color: #ffffff;
+}
+
+.rawx-msp-search {
+  height: 30px;
+  width: 150px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0b0b12;
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  outline: none;
+}
+
+.rawx-msp-search:focus {
+  border-color: #facc15;
+}
+
+.rawx-msp-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1.5px solid #facc15 !important;
+  background: #e11d48 !important;
+  color: #ffffff !important;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.rawx-msp-close:hover {
+  transform: scale(1.1);
+  background: #be123c !important;
+}
+
+/* Split Layout: 3-Reel Synchronized Cinema Theater + All Stories 3D Grid */
+.rawx-msp-grid-wrap {
+  display: grid;
+  grid-template-columns: 1.05fr 1.55fr;
+  gap: 1rem;
+  flex: 1;
+}
+
+@media (max-width: 960px) {
+  .rawx-msp-grid-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rawx-msp-theater {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #09090f;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 350px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.85);
+}
+
+.rawx-msp-reels {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1.55fr 0.75fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 3px;
+  background: #050507;
+}
+
+.rawx-msp-reel-slot {
+  position: relative;
+  overflow: hidden;
+  background: #0b0b12;
+}
+
+.rawx-msp-reel-slot.is-primary {
+  grid-row: 1 / span 2;
+}
+
+.rawx-msp-reel-slot video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  opacity: 0.86;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.rawx-msp-theater:hover .rawx-msp-reel-slot video {
+  opacity: 0.98;
+  transform: scale(1.04);
+}
+
+.rawx-msp-theater::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5,5,7,0.48) 0%, rgba(5,5,7,0.06) 45%, rgba(5,5,7,0.95) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rawx-msp-th-top,
+.rawx-msp-th-bot {
+  position: relative;
+  z-index: 4;
+  padding: 1rem;
+}
+
+.rawx-msp-th-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rawx-msp-th-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #facc15;
+}
+
+.rawx-msp-th-title {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.6rem, 2.9vw, 2.55rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  background: linear-gradient(95deg, #ffffff 0%, #fda4af 52%, #facc15 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rawx-msp-th-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  color: rgba(244, 244, 245, 0.78);
+  margin-top: 4px;
+}
+
+.rawx-msp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 0.65rem;
+  align-content: start;
+}
+
+.rawx-msp-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 112px;
+  padding: 0.8rem;
+  border-radius: 8px;
+  background: #0b0b12;
+  text-decoration: none;
+  color: #ffffff;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.72);
+}
+
+.rawx-msp-card video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  opacity: 0.2;
+  transition: opacity 0.3s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+
+.rawx-msp-card:hover video,
+.rawx-msp-card.is-selected video {
+  opacity: 0.72;
+  transform: scale(1.07);
+}
+
+.rawx-msp-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5,5,7,0.28) 0%, rgba(5,5,7,0.92) 100%);
+  pointer-events: none;
+}
+
+.rawx-msp-card.is-selected {
+  box-shadow: 0 0 0 1.5px #facc15, 0 14px 32px rgba(225, 29, 72, 0.38);
+}
+
+.rawx-msp-card-top,
+.rawx-msp-card-bot {
+  position: relative;
+  z-index: 3;
+}
+
+.rawx-msp-card-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: #facc15;
+}
+
+.rawx-msp-card-title {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: 1.02rem;
+  line-height: 1.06;
+  color: #ffffff;
+}
+
+.rawx-msp-card-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  color: #fda4af;
+  margin-top: 2px;
+}
