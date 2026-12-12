@@ -1,0 +1,106 @@
+﻿/* RAWx — Dynamic Reveal Sections & Smooth Motion */
+* {
+  font-style: normal !important;
+  box-sizing: border-box;
+}
+
+.rawx-reveal-band {
+  width: 100%;
+  padding: clamp(1rem, 3vw, 2.4rem);
+  background: #060609;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(250, 204, 21, 0.18);
+  opacity: 0.25;
+  transform: translateY(24px);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rawx-reveal-band.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rawx-reveal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+
+.rawx-reveal-brand {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.05rem, 2vw, 1.45rem);
+  background: linear-gradient(95deg, #ffffff 0%, #fda4af 55%, #facc15 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rawx-reveal-arch {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: rgba(244, 244, 245, 0.4);
+}
+
+.rawx-reveal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(160px, 24vw, 310px), 1fr));
+  gap: clamp(0.55rem, 1.4vw, 1.1rem);
+}
+
+.rawx-reveal-card {
+  position: relative;
+  min-height: clamp(180px, 24vw, 300px);
+  background: #0b0b11;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+}
+
+.rawx-reveal-card:hover {
+  transform: translateY(-4px) scale(1.015);
+  border-color: #facc15;
+}
+
+.rawx-reveal-card video,
+.rawx-reveal-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  opacity: 0.68;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.rawx-reveal-card:hover video,
+.rawx-reveal-card:hover img {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.rawx-reveal-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 15, 0.85);
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  color: #facc15;
+  font-size: 0.72rem;
+  opacity: 0.65;
+  transform: scale(0.9);
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.rawx-reveal-card:hover .rawx-reveal-badge {
+  opacity: 1;
+  transform: scale(1.12) rotate(45deg);
+}
