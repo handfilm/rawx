@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAWx — নীরব অন্তর্জগৎ // Quiet Inner World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;800;900&family=Syne:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/rawx-root/cinema-sections.css" />
+  <link rel="stylesheet" href="/rawx-root/rawskin-titles.css" />
+  <link rel="stylesheet" href="/rawx-root/responsive-clean.css" />
+  <link rel="stylesheet" href="/rawx-root/hover-motion-fast.css" />
+  <link rel="stylesheet" href="/rawx-root/story-page.css" />
+  <link rel="stylesheet" href="/rawx-root/story-button-fix.css" />
+  <link rel="stylesheet" href="/rawx-root/story-nav-next.css" />
+</head>
+<body style="margin:0;background:#050507;color:#f4f4f5;font-family:'Plus Jakarta Sans',sans-serif;">
+  <div class="rawx-story-top-blink-wrap">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;">
+      <button type="button" class="rawx-story-blink-btn" id="rawx-quiet-blink-trigger">
+        <span class="rawx-story-blink-dot"></span>
+        <span>QUIET ACTS // NEXT STILLNESS</span>
+      </button>
+      <a href="/story.html" class="rawx-story-action-btn" style="text-decoration:none;">VOL. 01</a>
+      <a href="/story-two.html" class="rawx-story-action-btn" style="text-decoration:none;">VOL. 02</a>
+      <a href="/story-three.html" class="rawx-story-action-btn" style="text-decoration:none;">VOL. 03</a>
+    </div>
+    <span class="rawx-story-brand-right">RAWx · RAWSKIN · ARCH // RAKIB HIMON</span>
+  </div>
+
+  <main id="rawx-quiet-container"></main>
+
+  <script>
+    (function () {
+      const QUIET_ACTS = [
+        {
+          code: "QUIET 01",
+          title: "সংযত অবয়ব, <em>গভীর নীরবতা</em>",
+          line: "বাইরের শান্ত ও নিয়মতান্ত্রিক উপস্থিতির আড়ালে জমে থাকা না-বলা প্রশ্ন ও নিজস্ব অনুভূতির জগৎ।"
+        },
+        {
+          code: "QUIET 02",
+          title: "চোখের ভাষায় <em>অসমাপ্ত কথা</em>",
+          line: "শব্দহীন মুহূর্তে চোখের স্থির চাহনি—যেখানে সংযম ও ভেতরের টানাপোড়েন একসাথে ধরা পড়ে।"
+        },
+        {
+          code: "QUIET 03",
+          title: "নিজের সীমায় <em>নিজস্বতা</em>",
+          line: "চেনা গণ্ডির ভেতরেও নিজের বিশ্বাস, আবেগ ও আত্মমর্যাদার একান্ত বোঝাপড়া।"
+        },
+        {
+          code: "QUIET 04",
+          title: "মৃদু আলোয় <em>ভেতরের স্পন্দন</em>",
+          line: "কোলাহলহীন পরিবেশে মৃদু ছায়ার ভেতর ধীরে বদলে যাওয়া উপলব্ধি ও প্রশান্ত দৃঢ়তা।"
+        }
+      ];
+
+      let pool = { videos: [], images: [] };
+      let idx = 0;
+
+      function pickVid(i) {
+        if (Array.isArray(pool.videos) && pool.videos.length > 0) {
+          return pool.videos[(i * 4 + 1) % pool.videos.length];
+        }
+        return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
+      }
+
+      function renderQuiet() {
+        const host = document.getElementById("rawx-quiet-container");
+        if (!host) return;
+        host.innerHTML = QUIET_ACTS.map((act, i) => {
+          const num = String(i + 1).padStart(2, "0");
+          return `
+            <section id="quiet-act-${num}" class="rawx-story-act" data-quiet-index="${i}">
+              <video class="rawx-story-vid" autoplay muted loop playsinline preload="metadata" src="${pickVid(i)}"></video>
+              <div class="rawx-story-veil" aria-hidden="true"></div>
+              <div class="rawx-story-meta-top">
+                <span>${act.code} / 04 · INNER STILLNESS</span>
+                <span class="rawx-story-arch">RAWx · ARCH // RAKIB HIMON</span>
+              </div>
+              <h2 class="rawx-story-hero-title">${act.title}</h2>
+              <p class="rawx-story-hover-whisper">${act.line}</p>
+              <div class="rawx-story-bottom-bar">
+                <span class="rawx-story-tag-pill">RAWSKIN // QUIET REALITY</span>
+                <button type="button" class="rawx-story-action-btn" data-shuffle-quiet="${i}">SHUFFLE REEL ↻</button>
+              </div>
+            </section>
+          `;
+        }).join("");
+
+        host.querySelectorAll("[data-shuffle-quiet]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const actIdx = Number(btn.getAttribute("data-shuffle-quiet"));
+            const sec = host.querySelector(`[data-quiet-index="${actIdx}"]`);
+            const v = sec ? sec.querySelector("video") : null;
+            if (v && Array.isArray(pool.videos) && pool.videos.length > 0) {
+              v.src = pool.videos[Math.floor(Math.random() * pool.videos.length)];
+              v.play().catch(() => {});
+            }
+          });
+        });
+
+        const blinkBtn = document.getElementById("rawx-quiet-blink-trigger");
+        if (blinkBtn && !blinkBtn.dataset.bound) {
+          blinkBtn.dataset.bound = "1";
+          blinkBtn.addEventListener("click", () => {
+            idx = (idx + 1) % QUIET_ACTS.length;
+            const target = document.getElementById("quiet-act-" + String(idx + 1).padStart(2, "0"));
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+        }
+      }
+
+      fetch("/rawx-root/media-manifest.json?v=" + Date.now())
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => { if (data) pool = data; })
+        .catch(() => {})
+        .finally(renderQuiet);
+    })();
+  </script>
+  <script defer src="/rawx-root/cinema-sections.js"></script>
+  <script defer src="/rawx-root/rawskin-titles.js"></script>
+  <script defer src="/rawx-root/responsive-clean.js"></script>
+  <script defer src="/rawx-root/hover-motion-fast.js"></script>
+  <script defer src="/rawx-root/story-nav-next.js"></script>
+</body>
+</html>
