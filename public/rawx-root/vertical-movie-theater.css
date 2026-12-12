@@ -1,0 +1,118 @@
+﻿/* RAWx x RAWskin — Vertical Movie Scroll Theater, Super Grid, Short Nav & Zero Button Text */
+* {
+  font-style: normal !important;
+  box-sizing: border-box;
+}
+
+:root {
+  --rawx-theater-gap: clamp(0.5rem, 1.4vw, 1.15rem);
+  --rawx-theater-pad: clamp(0.85rem, 3vw, 2.5rem);
+}
+
+/* Smooth animated dropdowns for WINGS / ECOSYSTEM / ARCHITECT */
+header [aria-expanded="true"] + ul,
+header [aria-expanded="true"] + div,
+header li:hover > ul,
+header li:hover > div,
+nav li:hover > ul,
+nav li:hover > div {
+  animation: rawxTheaterDrop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: top center;
+}
+
+@keyframes rawxTheaterDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Super Grid: dynamic auto-responsive cinema matrix */
+.rawx-super-grid-stage {
+  position: relative;
+  width: 100%;
+  padding: var(--rawx-theater-pad);
+  background: #050507;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(225, 29, 72, 0.24);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.rawx-super-grid-matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(160px, 22vw, 290px), 1fr));
+  grid-auto-rows: clamp(170px, 24vw, 310px);
+  gap: var(--rawx-theater-gap);
+  width: 100%;
+}
+
+.rawx-super-grid-tile {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #09090d;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+.rawx-super-grid-tile:nth-child(4n+1) {
+  grid-column: span 2;
+}
+
+@media (max-width: 720px) {
+  .rawx-super-grid-tile:nth-child(4n+1) {
+    grid-column: span 1;
+  }
+}
+
+.rawx-super-grid-tile:hover {
+  transform: translateY(-4px) scale(1.015);
+  border-color: #facc15;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+}
+
+.rawx-super-grid-tile video,
+.rawx-super-grid-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  opacity: 0.72;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.rawx-super-grid-tile:hover video,
+.rawx-super-grid-tile:hover img {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+/* Active vertical scroll theater cue */
+[data-rawx-theater-active="1"] {
+  box-shadow: inset 0 0 55px rgba(225, 29, 72, 0.14);
+}
+
+/* Icon-only stage/action buttons with zero text */
+.rawx-icon-only-trigger {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  font-size: 0.78rem !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease !important;
+}
+
+.rawx-icon-only-trigger:hover {
+  transform: translateY(-2px) scale(1.08) !important;
+  border-color: #facc15 !important;
+}
