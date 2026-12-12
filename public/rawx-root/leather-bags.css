@@ -1,0 +1,280 @@
+﻿/* RAWx Leather Bags — Surprise Section Architecture (Zero Italics, Low Text, Icon-Only Hover) */
+* {
+  font-style: normal !important;
+  box-sizing: border-box;
+}
+
+.rawx-lb-shell {
+  min-height: 100vh;
+  background: #050507;
+  color: #f4f4f5;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  padding: clamp(0.85rem, 2.5vw, 2.1rem);
+  padding-bottom: 6rem;
+}
+
+.rawx-lb-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #09090f;
+}
+
+.rawx-lb-brand {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  letter-spacing: -0.02em;
+  background: linear-gradient(95deg, #ffffff 0%, #fda4af 52%, #facc15 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rawx-lb-arch {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: rgba(244, 244, 245, 0.42);
+}
+
+.rawx-lb-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rawx-lb-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.5);
+  background: #111119;
+  color: #facc15;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
+}
+
+.rawx-lb-btn:hover,
+.rawx-lb-btn.is-active {
+  transform: translateY(-2px) scale(1.07);
+  background: #e11d48;
+  color: #ffffff;
+  border-color: #facc15;
+}
+
+.rawx-lb-stream {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.2vw, 1.75rem);
+  margin-top: 1.25rem;
+}
+
+/* Surprise Section 1: Monolith Vault + Telemetry Rail */
+.rawx-lb-monolith {
+  display: grid;
+  grid-template-columns: 1.6fr 0.6fr;
+  gap: clamp(0.6rem, 1.3vw, 1.05rem);
+}
+
+@media (max-width: 820px) {
+  .rawx-lb-monolith { grid-template-columns: 1fr; }
+}
+
+.rawx-lb-telemetry-col {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.rawx-lb-spec-box {
+  background: #09090f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rawx-lb-spec-box:hover {
+  border-color: #facc15;
+  transform: translateX(-3px);
+}
+
+.rawx-lb-spec-k {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: #fda4af;
+}
+
+.rawx-lb-spec-v {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+  color: #facc15;
+}
+
+/* Surprise Section 2: Interactive X-Ray Layer Switcher (Hide / Stitch / 316L Hardware) */
+.rawx-lb-xray {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(0.6rem, 1.3vw, 1.05rem);
+}
+
+@media (max-width: 820px) {
+  .rawx-lb-xray { grid-template-columns: 1fr; }
+}
+
+.rawx-lb-blueprint {
+  background: #08080d;
+  border: 1px solid rgba(250, 204, 21, 0.32);
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.rawx-lb-cad-svg {
+  width: 100%;
+  height: 190px;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  background: radial-gradient(circle at 50% 50%, rgba(225, 29, 72, 0.12), transparent 70%);
+}
+
+/* Surprise Section 3: Accordion Kinetic Strip (Expands on Hover) */
+.rawx-lb-accordion {
+  display: flex;
+  gap: 0.65rem;
+  min-height: clamp(320px, 46vh, 500px);
+}
+
+@media (max-width: 780px) {
+  .rawx-lb-accordion { flex-direction: column; }
+}
+
+.rawx-lb-blade {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #09090f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: flex 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+
+.rawx-lb-blade:hover {
+  flex: 2.6;
+  border-color: #facc15;
+}
+
+/* Shared Media Card Styling */
+.rawx-lb-card {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(290px, 38vw, 460px);
+  background: #09090f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+}
+
+.rawx-lb-card:hover {
+  transform: translateY(-3px);
+  border-color: #facc15;
+}
+
+.rawx-lb-card video,
+.rawx-lb-blade video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  opacity: 0.6;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.rawx-lb-card:hover video,
+.rawx-lb-blade:hover video {
+  opacity: 0.95;
+  transform: scale(1.05);
+}
+
+.rawx-lb-top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  color: #facc15;
+}
+
+.rawx-lb-cue {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 8, 12, 0.88);
+  border: 1px solid rgba(250, 204, 21, 0.65);
+  color: #facc15;
+  font-size: 0.74rem;
+  font-weight: 800;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.rawx-lb-card:hover .rawx-lb-cue,
+.rawx-lb-blade:hover .rawx-lb-cue {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.rawx-lb-bottom {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rawx-lb-title {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.15rem, 2vw, 1.65rem);
+  line-height: 1.05;
+  color: #ffffff;
+}
+
+.rawx-lb-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  color: #fda4af;
+}
