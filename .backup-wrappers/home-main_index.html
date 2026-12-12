@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en" class="dark" data-theme="dark" data-tab="home">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem('hh_master_theme_mode');
+          if (mode === 'light' || mode === 'dark') {
+            document.documentElement.classList.remove('dark', 'light');
+            document.documentElement.classList.add(mode);
+            document.documentElement.setAttribute('data-theme', mode);
+            document.documentElement.style.colorScheme = mode;
+          }
+          var lang = localStorage.getItem('hh_master_language');
+          if (lang && ['en','bn','hi','zh','ja','es','de','nl'].indexOf(lang) !== -1) {
+            document.documentElement.setAttribute('lang', lang);
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Primary SEO Meta Tags -->
+    <title>HANDS &amp; HEAD — One Core, Many Worlds. | WebGL2 Cinema, Dhaka B2B &amp; 24-Module OS</title>
+    <meta name="title" content="HANDS & HEAD — One Core, Many Worlds. | WebGL2 Cinema, Dhaka B2B & 24-Module OS" />
+    <meta name="description" content="HANDS & HEAD ('One Core, Many Worlds.') founded by Rakib Himon in Dhaka, Bangladesh. Home of HandFilm WebGL2 AI Video Studio, direct-from-source RMG, 240–300 GSM heavyweight streetwear, distressed leather, 316L/516SS hardware (RAWx), and a 24-module venture OS." />
+    <meta name="keywords" content="HANDS & HEAD, One Core Many Worlds, Rakib Himon, Shaikh Rakibuzzaman Himon, Dhaka Bangladesh Manufacturing, HandFilm Studio, Storyboard WebGL2 AI Video, Browser NLE Editor, Cloudflare Video Host, B2B RMG Manufacturing Bangladesh, 240-300 GSM Heavyweight Streetwear, Genuine Distressed Leather Jackets, 316L 516SS Hardware, RAWx, Low MOQ Apparel Factory Dhaka, handsandhead.com, b2b.handsandhead.com, storyboard.handsandhead.com" />
+    <meta name="author" content="Rakib Himon — HANDS & HEAD" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://handsandhead.com/" />
+    <link rel="sitemap" type="application/xml" title="HANDS & HEAD Sitemap" href="/sitemap.xml" />
+    <link rel="sitemap" type="application/xml" title="HANDS & HEAD Video Sitemap" href="/sitemap-video.xml" />
+    <link rel="alternate" type="text/plain" title="LLMs Context" href="https://api.handsandhead.com/llms.txt" />
+    <link rel="alternate" type="text/markdown" title="HANDS & HEAD AI Knowledge Base (llms.txt)" href="/llms.txt" />
+    <link rel="alternate" type="text/markdown" title="HANDS & HEAD Full AI Knowledge Base (llms-full.txt)" href="/llms-full.txt" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="H&H Master OS" />
+
+    <!-- PWA Manifest & Icons -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/og-image.jpg" />
+
+    <!-- Open Graph / Facebook / LinkedIn / Discord -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://handsandhead.com/" />
+    <meta property="og:site_name" content="HANDS & HEAD" />
+    <meta property="og:title" content="HANDS & HEAD — One Core, Many Worlds. | WebGL2 Cinema, Dhaka B2B & 24-Module OS" />
+    <meta property="og:description" content="Founded by Rakib Himon in Dhaka. Browser-native HandFilm WebGL2 AI Video Studio, direct-from-source RMG/Leather/316L Hardware B2B wings (RAWx), and 24-module ecosystem OS." />
+    <meta property="og:image" content="https://handsandhead.com/og-image.jpg" />
+    <meta property="og:image:secure_url" content="https://handsandhead.com/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="HANDS & HEAD — One Core, Many Worlds. Enterprise Interface Preview" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://handsandhead.com/" />
+    <meta name="twitter:title" content="HANDS & HEAD — One Core, Many Worlds. | WebGL2 Cinema, Dhaka B2B & 24-Module OS" />
+    <meta name="twitter:description" content="Founded by Rakib Himon in Dhaka. Browser-native HandFilm WebGL2 AI Video Studio, direct-from-source RMG/Leather/316L Hardware B2B wings (RAWx), and 24-module ecosystem OS." />
+    <meta name="twitter:image" content="https://handsandhead.com/og-image.jpg" />
+    <meta name="twitter:image:alt" content="HANDS & HEAD — One Core, Many Worlds. Enterprise Interface Preview" />
+
+    <!-- Structured Data (JSON-LD Knowledge Graph): Organization + Person + SoftwareApplication + WebSite + 24-Portal ItemList -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://handsandhead.com/#organization",
+            "name": "HANDS & HEAD",
+            "alternateName": ["Hands & Head", "H&H", "Hands & Head Collective", "HANDS & HEAD Master OS"],
+            "legalName": "HANDS & HEAD Enterprise Collective",
+            "url": "https://handsandhead.com/",
+            "slogan": "One Core, Many Worlds.",
+            "email": "sales@handsandhead.com",
+            "telephone": "+8801974518600",
+            "foundingDate": "2024",
+            "foundingLocation": {
+              "@type": "Place",
+              "name": "Dhaka, Bangladesh"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Dhaka",
+              "addressCountry": "BD"
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "contactType": "sales",
+                "email": "sales@handsandhead.com",
+                "telephone": "+8801974518600",
+                "url": "https://wa.me/8801974518600",
+                "availableLanguage": ["English", "Bengali"],
+                "areaServed": "Worldwide"
+              },
+              {
+                "@type": "ContactPoint",
+                "contactType": "executive",
+                "name": "Rakib Himon — Executive & Admin Desk",
+                "email": "himon@handsandhead.com",
+                "telephone": "+8801974518600",
+                "url": "https://wa.me/8801974518600",
+                "availableLanguage": ["English", "Bengali"],
+                "areaServed": "Worldwide"
+              }
+            ],
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://handsandhead.com/favicon.svg"
+            },
+            "image": "https://handsandhead.com/og-image.jpg",
+            "description": "HANDS & HEAD ('One Core, Many Worlds.') is a vertically integrated technology, media, and industrial manufacturing collective headquartered in Dhaka, Bangladesh. It unites HANDFILM WebGL2 GPU shader AI Video Studio, GapCut, GapShot, BumBit, GapToon, Deliver logistics, direct-from-source Dhaka B2B export wings (120 pcs/style MOQ, 240-300 GSM combed cotton heavyweight streetwear, genuine distressed leather, custom jackets, 316L/516SS hardware under RAWx), and a 24-module venture operating system.",
+            "founder": {
+              "@id": "https://handsandhead.com/#founder"
+            },
+            "sameAs": [
+              "https://handsandhead.com/",
+              "https://b2b.handsandhead.com/",
+              "https://storyboard.handsandhead.com/",
+              "https://d2c.handsandhead.com/",
+              "https://rawx.handsandhead.com/",
+              "https://articles.handsandhead.com/",
+              "https://rakib.handsandhead.com/",
+              "https://wa.me/8801974518600",
+              "https://github.com/handsandhead",
+              "https://instagram.com/handsandhead"
+            ],
+            "subOrganization": [
+              {
+                "@type": "Organization",
+                "@id": "https://storyboard.handsandhead.com/#organization",
+                "name": "HANDFILM",
+                "alternateName": "HandFilm Studio & Storyboard",
+                "url": "https://storyboard.handsandhead.com/",
+                "email": "sales@handsandhead.com",
+                "telephone": "+8801974518600",
+                "description": "Browser-native WebGL2 GPU shader AI Video Editor, Storyboard Suite, Cinema Player & Cloudflare Workers Video Host."
+              },
+              {
+                "@type": "Organization",
+                "@id": "https://b2b.handsandhead.com/#organization",
+                "name": "HANDS & HEAD B2B & Industrial Wings",
+                "url": "https://b2b.handsandhead.com/",
+                "email": "sales@handsandhead.com",
+                "telephone": "+8801974518600",
+                "description": "Direct-from-source Dhaka RMG (120 pcs/style MOQ), 240-300 GSM combed cotton Heavyweight Streetwear, Genuine Distressed Leather, Custom Jackets, Jute, Lingerie & 316L/516SS Hardware Wings."
+              },
+              {
+                "@type": "Organization",
+                "@id": "https://rawx.handsandhead.com/#organization",
+                "name": "RAWx",
+                "url": "https://rawx.handsandhead.com/",
+                "email": "sales@handsandhead.com",
+                "telephone": "+8801974518600",
+                "description": "Industrial hardware, 316L/516SS stainless steel bracelets, full-grain hide, and heavyweight streetwear drops."
+              }
+            ],
+            "owns": [
+              {
+                "@type": "Brand",
+                "name": "HANDFILM",
+                "url": "https://storyboard.handsandhead.com/",
+                "description": "WebGL2 browser-native AI cinema and video editing platform."
+              },
+              {
+                "@type": "Brand",
+                "name": "RAWx",
+                "url": "https://rawx.handsandhead.com/",
+                "description": "316L/516SS stainless steel hardware, bracelets, leather goods, and heavyweight apparel."
+              },
+              {
+                "@type": "Brand",
+                "name": "GapCut",
+                "url": "https://storyboard.handsandhead.com/?mode=capcut",
+                "description": "Rapid magnetic timeline and beat-sync video editing studio by HANDS & HEAD."
+              },
+              {
+                "@type": "Brand",
+                "name": "GapShot",
+                "url": "https://picseed.handsandhead.com/",
+                "description": "Visual frame-seed and cinema shot curation engine by HANDS & HEAD."
+              },
+              {
+                "@type": "Brand",
+                "name": "BumBit",
+                "url": "https://aural.handsandhead.com/",
+                "description": "Audio beat-sync DSP and -14 LUFS mastering suite by HANDS & HEAD."
+              },
+              {
+                "@type": "Brand",
+                "name": "GapToon",
+                "url": "https://apps.handsandhead.com/",
+                "description": "Stylized animation and visual rendering studio by HANDS & HEAD."
+              },
+              {
+                "@type": "Brand",
+                "name": "Deliver",
+                "url": "https://b2b.handsandhead.com/",
+                "description": "Direct-from-source Dhaka JIT fulfillment and export logistics wing by HANDS & HEAD."
+              }
+            ],
+            "knowsAbout": [
+              "WebGL2 AI Video Production",
+              "Browser-Native NLE Video Editing",
+              "Cloudflare Stream Video Hosting",
+              "Direct-from-Source Bangladesh RMG Manufacturing",
+              "240-300 GSM Heavyweight Streetwear Production",
+              "Genuine Distressed Leather Jackets & Craftsmanship",
+              "Low MOQ Custom Apparel & Outerwear Sourcing",
+              "316L and 516SS Stainless Steel Hardware",
+              "Export-Grade Bangladesh Jute Textiles",
+              "Modular Enterprise Web Operating Systems"
+            ]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://handsandhead.com/#founder",
+            "name": "Rakib Himon",
+            "alternateName": ["Shaikh Rakibuzzaman Himon", "Rakibuzzaman Himon"],
+            "jobTitle": "Founder & Systems Architect",
+            "url": "https://rakib.handsandhead.com/",
+            "sameAs": [
+              "https://me.handsandhead.com/",
+              "https://handsandhead.com/#me",
+              "https://github.com/handsandhead"
+            ],
+            "homeLocation": {
+              "@type": "Place",
+              "name": "Dhaka, Bangladesh"
+            },
+            "nationality": "Bangladeshi",
+            "worksFor": {
+              "@id": "https://handsandhead.com/#organization"
+            },
+            "knowsAbout": [
+              "WebGL2 Graphics & AI Video Pipelines",
+              "Full-Stack Systems Architecture",
+              "Direct-from-Source Apparel & Leather Manufacturing",
+              "Venture Studio Design & Brand Systems"
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://storyboard.handsandhead.com/#softwareapplication",
+            "name": "HandFilm Studio",
+            "alternateName": "HandFilm Storyboard & WebGL2 AI Video Platform",
+            "applicationCategory": "MultimediaApplication",
+            "applicationSubCategory": "Browser-Native WebGL2 AI Video Editor, NLE & Cinema Host",
+            "operatingSystem": "Web (WebGL2), macOS, Windows, Linux",
+            "browserRequirements": "Requires JavaScript, HTML5, WebGL2",
+            "url": "https://storyboard.handsandhead.com/",
+            "description": "Flagship browser-native WebGL2 AI Video Editor, Storyboard engine, Cinema Player, and Cloudflare Video Host engineered by HANDS & HEAD.",
+            "featureList": [
+              "Real-time WebGL2 GPU Shader Compositing & Color Grading",
+              "Browser-Native Non-Linear Video Editor (NLE)",
+              "AI-Assisted Storyboard & Scene Generation",
+              "Edge-Delivered Cloudflare Video Hosting & Cinema Player"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "creator": {
+              "@id": "https://handsandhead.com/#founder"
+            },
+            "publisher": {
+              "@id": "https://handsandhead.com/#organization"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://handsandhead.com/#softwareapplication",
+            "name": "HANDS & HEAD Master OS",
+            "applicationCategory": "BusinessApplication",
+            "applicationSubCategory": "24-Module Venture Operating System",
+            "operatingSystem": "Web, macOS, Windows, Linux, iOS, Android",
+            "url": "https://handsandhead.com/",
+            "browserRequirements": "Requires JavaScript, HTML5, WebGL2",
+            "softwareVersion": "4.2",
+            "description": "Unified HANDS & HEAD Master OS featuring the Home Enterprise Hub, 24-section zero-latency Stage Slider engine, RAWx 16 Ultra Sliders lab, and real-time multi-device task sync.",
+            "image": "https://handsandhead.com/og-image.jpg",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "creator": {
+              "@id": "https://handsandhead.com/#founder"
+            },
+            "publisher": {
+              "@id": "https://handsandhead.com/#organization"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://handsandhead.com/#website",
+            "url": "https://handsandhead.com/",
+            "name": "HANDS & HEAD",
+            "alternateName": "handsandhead.com",
+            "description": "One Core, Many Worlds. Unified WebGL2 Cinema Engine, Direct-from-Source Dhaka Industrial B2B Wings, and 24-Module Venture Ecosystem.",
+            "inLanguage": "en-US",
+            "publisher": {
+              "@id": "https://handsandhead.com/#organization"
+            },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://handsandhead.com/?portal={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://handsandhead.com/#ecosystem-portals",
+            "name": "HANDS & HEAD 24 Ecosystem Portals",
+            "description": "Complete 24-module directory across Commerce, Content, Manufacturing, Lifestyle, Food, and Software Apps.",
+            "numberOfItems": 24,
+            "itemListOrder": "https://schema.org/ItemListOrderAscending",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "01 — D2C SHOP (COMMERCE)",
+                "description": "Direct-to-consumer vault for small-batch genuine leather, heavyweight streetwear, and 316L hardware drops.",
+                "url": "https://d2c.handsandhead.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "02 — ARUTEMIKA (TECH PARTNER CLIENT)",
+                "description": "Independent real leather exporter (arutemika.com); HANDS & HEAD collaborates strictly as technology provider.",
+                "url": "https://arutemika.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "03 — ARTICLES (CONTENT)",
+                "description": "Editorial journal covering systems architecture, Dhaka manufacturing intelligence, and creative engineering.",
+                "url": "https://articles.handsandhead.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "04 — STUDIO / HANDFILM (CONTENT)",
+                "description": "HandFilm Studio & Storyboard — browser-native WebGL2 AI video editor, cinema player, and Cloudflare video host.",
+                "url": "https://storyboard.handsandhead.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "name": "05 — AURAL (CONTENT)",
+                "description": "Spatial soundscapes, acoustic engineering, and browser-native ambient audio tools.",
+                "url": "https://aural.handsandhead.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 6,
+                "name": "06 — TEXTILE (MANUFACTURING)",
+                "description": "Direct-from-source Bangladesh custom fabrics, knitted fleece, and heavyweight jersey mills.",
+                "url": "https://b2b.handsandhead.com/#textile"
+              },
+              {
+                "@type": "ListItem",
+                "position": 7,
+                "name": "07 — RMG (MANUFACTURING)",
+                "description": "Dhaka RMG cut-and-sew production for 240-300 GSM heavyweight streetwear and private-label essentials with low MOQs.",
+                "url": "https://b2b.handsandhead.com/#rmg"
+              },
+              {
+                "@type": "ListItem",
+                "position": 8,
+                "name": "08 — LEATHER (MANUFACTURING)",
+                "description": "Full-grain and genuine distressed leather manufacturing wing in Dhaka for jackets, bags, and accessories.",
+                "url": "https://b2b.handsandhead.com/#leather"
+              },
+              {
+                "@type": "ListItem",
+                "position": 9,
+                "name": "09 — JACKET (MANUFACTURING)",
+                "description": "Custom leather jackets, heavyweight outerwear, bombers, and technical workwear production.",
+                "url": "https://jacket.handsandhead.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 10,
+                "name": "10 — JUTE (MANUFACTURING)",
+                "description": "Export-grade Bangladesh golden jute fabrics, sustainable packaging, and natural fiber craft.",
+                "url": "https://b2b.handsandhead.com/#jute"
+              },
+              {
+                "@type": "ListItem",
+                "position": 11,
+                "name": "11 — LINGERIE (MANUFACTURING)",
+                "description": "Precision intimates, loungewear, and private-label lingerie manufacturing wing in Dhaka.",
+                "url": "https://b2b.handsandhead.com/#lingerie"
+              },
+              {
+                "@type": "ListItem",
+                "position": 12,
+                "name": "12 — BRACELETS / RAWx HARDWARE (MANUFACTURING)",
+                "description": "RAWx 316L and 516SS surgical-grade stainless steel bracelets, clasps, and industrial metal hardware.",
+                "url": "https://rawx.handsandhead.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 13,
+                "name": "13 — BLOOM (LIFESTYLE)",
+                "description": "Botanical curation, organic aesthetics, and tactile lifestyle platform.",
+                "url": "https://bloom.handsandhead.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 14,
+                "name": "14 — GYM (LIFESTYLE)",
+                "description": "Physical conditioning protocols, athletic systems, and performance apparel.",
+                "url": "https://gym.handsandhead.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 15,
+                "name": "15 — AGRO (FOOD)",
+                "description": "Traceable agricultural initiatives and direct-source Bangladesh crop systems.",
+                "url": "https://agro.handsandhead.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 16,
+                "name": "16 — FOOD (FOOD)",
+                "description": "Culinary provisioning, specialty food craft, and modern dining ventures.",
+                "url": "https://food.handsandhead.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 17,
+                "name": "17 — BLOOM APP (APPS)",
+                "description": "Interactive web companion application for botanical and lifestyle rituals.",
+                "url": "https://bloomapp.handsandhead.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 18,
+                "name": "18 — APPS & SKYHARA (APPS)",
+                "description": "Suite of lightweight browser utilities, Skyhara tools, and zero-bloat web software.",
+                "url": "https://apps.handsandhead.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 19,
+                "name": "19 — NOTE (APPS)",
+                "description": "Fast, local-first distraction-free note capture and structured workspace.",
+                "url": "https://note.handsandhead.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 20,
+                "name": "20 — PICSEED (APPS)",
+                "description": "High-velocity visual reference, frame curation, and image seed library.",
+                "url": "https://picseed.handsandhead.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 21,
+                "name": "21 — HUB (APPS)",
+                "description": "Central operations gateway connecting all HANDS & HEAD portals.",
+                "url": "https://hub.handsandhead.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 22,
+                "name": "22 — DEEPER (APPS)",
+                "description": "Research archive, deep-dive knowledge indexing, and experimental studies.",
+                "url": "https://deeper.handsandhead.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 23,
+                "name": "23 — HIYA (APPS)",
+                "description": "Creative expression, cultural storytelling, and visual archive portal.",
+                "url": "https://hiya.handsandhead.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 24,
+                "name": "24 — ME / RAKIB HIMON (APPS)",
+                "description": "Founder profile and personal command center of Rakib Himon (Shaikh Rakibuzzaman Himon).",
+                "url": "https://rakib.handsandhead.com/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+      html, body {
+        background-color: var(--hh-bg, #09090b);
+        color: var(--hh-text, #f4f4f5);
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        width: 100%;
+        overflow-x: hidden;
+      }
+      html[data-theme="light"], html[data-theme="light"] body {
+        background-color: #fafafa;
+        color: #0f172a;
+      }
+      #root {
+        min-height: 100vh;
+        width: 100%;
+      }
+      .boot-loader {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--hh-bg, #09090b);
+        color: var(--hh-text, #f4f4f5);
+        font-family: 'JetBrains Mono', 'Courier New', monospace;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        z-index: 9999;
+      }
+      .boot-spinner {
+        width: 36px;
+        height: 36px;
+        border: 2px solid rgba(243, 239, 230, 0.15);
+        border-top-color: #E50914;
+        border-radius: 50%;
+        animation: boot-spin 0.8s linear infinite;
+        margin-bottom: 1rem;
+      }
+      @keyframes boot-spin {
+        to { transform: rotate(360deg); }
+      }
+      .sr-only-prerender {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+    <script type="text/javascript">
+      // GitHub Pages SPA Route Restoration
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) {
+            return s.replace(/~and~/g, '&');
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location));
+    </script>
+    <script>
+      // Diagnostic handler: catch unhandled bootstrap errors & slow mount
+      window.__appMounted = false;
+      window.addEventListener('error', function(e) {
+        var el = document.getElementById('boot-error-diag');
+        if (el && e) {
+          el.style.display = 'block';
+          el.innerHTML = '<div style="background: rgba(229,9,20,0.12); border: 1px solid rgba(229,9,20,0.35); padding: 8px 12px; border-radius: 4px; margin-top: 10px;">' +
+            '<strong>App Loader Notice:</strong> ' + (e.message || 'Script execution pending') +
+            '</div>';
+        }
+      });
+      setTimeout(function() {
+        if (!window.__appMounted) {
+          var el = document.getElementById('boot-error-diag');
+          if (el) {
+            el.style.display = 'block';
+            el.innerHTML = '<div style="background: rgba(200,169,106,0.1); border: 1px solid rgba(200,169,106,0.25); padding: 10px 14px; border-radius: 4px; font-family: monospace; font-size: 10px; color: #C8A96A; margin-top: 12px; text-align: center; max-width: 320px; line-height: 1.6;">' +
+              'If this takes more than a few seconds, verify that GitHub Pages is set to deploy from <strong>gh-pages</strong> branch or <strong>GitHub Actions</strong>.' +
+              '<div style="margin-top: 8px;"><a href="javascript:location.reload()" style="color: #f3efe6; text-decoration: underline; font-weight: bold; cursor: pointer;">Tap to Reload</a></div>' +
+              '</div>';
+          }
+        }
+      }, 3500);
+    </script>
+  </head>
+  <body class="antialiased overflow-x-hidden select-none">
+    <div id="root">
+      <div class="boot-loader" id="boot-screen">
+        <div class="boot-spinner"></div>
+        <div style="font-size: 11px; font-weight: 700; color: #C8A96A; margin-bottom: 4px;">HANDS &amp; HEAD</div>
+        <div style="font-size: 9px; color: rgba(243, 239, 230, 0.5);">ONE CORE, MANY WORLDS.</div>
+        <div id="boot-error-diag" style="display:none; margin-top: 16px; font-size: 10px; color: #ff6b6b; max-width: 80%; word-break: break-all;"></div>
+      </div>
+
+      <!-- Zero-JS / SSR-Ready Semantic Crawler Shell (Replaced cleanly upon React mount) -->
+      <main id="seo-prerender-shell" class="sr-only-prerender" aria-label="HANDS & HEAD Ecosystem Directory">
+        <header>
+          <h1>HANDS &amp; HEAD — One Core, Many Worlds.</h1>
+          <p>
+            Founded by Rakib Himon (Shaikh Rakibuzzaman Himon) in Dhaka, Bangladesh. HANDS &amp; HEAD is the
+            Central OS Hub (<a href="https://handsandhead.com/">handsandhead.com</a>) uniting browser-native
+            WebGL2 GPU shader AI cinema software (<a href="https://storyboard.handsandhead.com/">storyboard.handsandhead.com</a>),
+            direct-from-source Dhaka industrial B2B export manufacturing (<a href="https://b2b.handsandhead.com/">b2b.handsandhead.com</a>),
+            and a 24-module venture &amp; software operating system.
+          </p>
+        </header>
+
+        <section aria-label="Three Core Ecosystem Domains and Verified Specifications">
+          <h2>Three Core Ecosystem Domains &amp; Technical Specifications</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Ecosystem Pillar</th>
+                <th>Canonical Domain</th>
+                <th>Concrete Capabilities &amp; Specifications</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Central OS Hub</td>
+                <td><a href="https://handsandhead.com/">https://handsandhead.com/</a></td>
+                <td>Zero-latency 3-Tab Shell (Home, Apps, Sliders), 24-module Stage Slider engine, RAWx 16 Ultra Sliders lab, SSE multi-device task sync.</td>
+              </tr>
+              <tr>
+                <td>Industrial &amp; B2B Export Engine</td>
+                <td><a href="https://b2b.handsandhead.com/">https://b2b.handsandhead.com/</a></td>
+                <td>Direct-from-source Dhaka factory wings: 120 pcs/style MOQ, 240–300 GSM combed cotton heavyweight streetwear, genuine distressed leather, custom jackets, jute, intimates, and surgical-grade 316L/516SS stainless steel hardware (RAWx).</td>
+              </tr>
+              <tr>
+                <td>WebGL2 AI Video &amp; Storyboard</td>
+                <td><a href="https://storyboard.handsandhead.com/">https://storyboard.handsandhead.com/</a></td>
+                <td>HandFilm Studio — browser-native WebGL2 GPU shaders, non-linear editor (NLE), AI storyboard generator, cinema player, and Cloudflare Workers edge video hosting.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <nav aria-label="Complete 24-Module HANDS & HEAD Ecosystem Directory">
+          <h2>All 24 HANDS &amp; HEAD Ecosystem Modules</h2>
+          <ol>
+            <li><a href="https://d2c.handsandhead.com/">01 // D2C SHOP (Commerce)</a> — Small-batch genuine distressed leather, 240–300 GSM streetwear &amp; 316L hardware drops.</li>
+            <li><a href="https://arutemika.com/">02 // ARUTEMIKA (Tech Partner)</a> — Independent real leather exporter; HANDS &amp; HEAD serves strictly as technology provider.</li>
+            <li><a href="https://articles.handsandhead.com/">03 // ARTICLES (Content)</a> — Technical essays on WebGL2 systems, craft &amp; Dhaka manufacturing.</li>
+            <li><a href="https://storyboard.handsandhead.com/">04 // STUDIO — HandFilm (Content)</a> — WebGL2 GPU shader AI video editor, NLE &amp; Cloudflare Workers video host.</li>
+            <li><a href="https://aural.handsandhead.com/">05 // AURAL (Content)</a> — Spatial audio and ambient sonic architecture.</li>
+            <li><a href="https://b2b.handsandhead.com/#textile">06 // TEXTILE (Manufacturing)</a> — Direct-from-source Bangladesh 240–300 GSM combed cotton &amp; custom knitted fleece mills.</li>
+            <li><a href="https://b2b.handsandhead.com/#rmg">07 // RMG (Manufacturing)</a> — Dhaka cut-and-sew RMG with 120 pcs/style MOQ for heavyweight streetwear.</li>
+            <li><a href="https://b2b.handsandhead.com/#leather">08 // LEATHER (Manufacturing)</a> — Genuine full-grain &amp; distressed leather tannery craftsmanship.</li>
+            <li><a href="https://jacket.handsandhead.com/">09 // JACKET (Manufacturing)</a> — Bespoke leather jackets &amp; custom outerwear manufacturing.</li>
+            <li><a href="https://b2b.handsandhead.com/#jute">10 // JUTE (Manufacturing)</a> — Export-grade Bangladesh golden jute textiles &amp; zero-carbon eco-packaging.</li>
+            <li><a href="https://b2b.handsandhead.com/#lingerie">11 // LINGERIE (Manufacturing)</a> — Precision intimates &amp; private-label loungewear lines.</li>
+            <li><a href="https://rawx.handsandhead.com/">12 // BRACELETS — RAWx (Manufacturing)</a> — 316L &amp; 516SS stainless steel hardware &amp; bracelets.</li>
+            <li><a href="https://bloom.handsandhead.com/">13 // BLOOM (Lifestyle)</a> — Botanical design and slow-living lifestyle world.</li>
+            <li><a href="https://gym.handsandhead.com/">14 // GYM (Lifestyle)</a> — Strength conditioning &amp; athletic performance systems.</li>
+            <li><a href="https://agro.handsandhead.com/">15 // AGRO (Food)</a> — Traceable agricultural supply chain ventures.</li>
+            <li><a href="https://food.handsandhead.com/">16 // FOOD (Food)</a> — Culinary craft and direct-source provisioning.</li>
+            <li><a href="https://bloomapp.handsandhead.com/">17 // BLOOM APP (Apps)</a> — Companion web application for botanical &amp; lifestyle rituals.</li>
+            <li><a href="https://apps.handsandhead.com/">18 // APPS &amp; SKYHARA (Apps)</a> — Lightweight browser utilities and micro-software suite.</li>
+            <li><a href="https://note.handsandhead.com/">19 // NOTE (Apps)</a> — Fast local-first distraction-free note workspace.</li>
+            <li><a href="https://picseed.handsandhead.com/">20 // PICSEED (Apps)</a> — Visual curation, moodboards &amp; image seed library.</li>
+            <li><a href="https://hub.handsandhead.com/">21 // HUB (Apps)</a> — Central operations gateway across all portals.</li>
+            <li><a href="https://deeper.handsandhead.com/">22 // DEEPER (Apps)</a> — Deep-dive research notes and knowledge index.</li>
+            <li><a href="https://hiya.handsandhead.com/">23 // HIYA (Apps)</a> — Cultural storytelling and creative project portal.</li>
+            <li><a href="https://rakib.handsandhead.com/">24 // ME — Rakib Himon (Apps)</a> — Founder &amp; Systems Architect profile (Shaikh Rakibuzzaman Himon).</li>
+          </ol>
+        </nav>
+
+        <footer>
+          <p>
+            AI &amp; Machine-Readable References:
+            <a href="https://handsandhead.com/llms.txt">llms.txt</a> |
+            <a href="https://handsandhead.com/llms-full.txt">llms-full.txt</a> |
+            <a href="https://handsandhead.com/sitemap.xml">sitemap.xml</a>
+          </p>
+        </footer>
+      </main>
+
+      <noscript>
+        <div style="position: relative; z-index: 10000; background-color: #0A0B0D; padding: 2rem; max-width: 900px; margin: 0 auto; font-family: 'JetBrains Mono', monospace; color: #f3efe6; line-height: 1.65;">
+          <h1 style="color: #f3efe6; font-size: 1.75rem; margin-bottom: 0.5rem;">HANDS &amp; HEAD — One Core, Many Worlds.</h1>
+          <p style="color: #C8A96A; margin-top: 0;">Founded by Rakib Himon (Shaikh Rakibuzzaman Himon) in Dhaka, Bangladesh.</p>
+          <p style="color: rgba(243, 239, 230, 0.85);">
+            Central OS Hub (<a href="https://handsandhead.com/" style="color: #f3efe6;">handsandhead.com</a>) uniting
+            <strong>HandFilm Studio</strong> (<a href="https://storyboard.handsandhead.com/" style="color: #E50914;">storyboard.handsandhead.com</a> — WebGL2 GPU shaders, browser NLE &amp; Cloudflare Workers video host),
+            <strong>HANDS &amp; HEAD B2B</strong> (<a href="https://b2b.handsandhead.com/" style="color: #C8A96A;">b2b.handsandhead.com</a> — 120 pcs/style MOQ, 240–300 GSM combed cotton, genuine distressed leather, custom jackets &amp; 316L/516SS hardware under RAWx),
+            and 24 modular venture applications.
+          </p>
+
+          <h2 style="color: #E50914; font-size: 1rem; margin-top: 1.5rem; text-transform: uppercase;">Ecosystem Pillars &amp; Verified Specifications</h2>
+          <table style="width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.85rem;">
+            <thead>
+              <tr style="border-bottom: 1px solid rgba(243, 239, 230, 0.2); text-align: left;">
+                <th style="padding: 8px; color: #C8A96A;">Pillar</th>
+                <th style="padding: 8px; color: #C8A96A;">Canonical Domain</th>
+                <th style="padding: 8px; color: #C8A96A;">Key Capabilities &amp; Specs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid rgba(243, 239, 230, 0.1);">
+                <td style="padding: 8px;">Central OS Hub</td>
+                <td style="padding: 8px;"><a href="https://handsandhead.com/" style="color: #f3efe6;">handsandhead.com</a></td>
+                <td style="padding: 8px;">3-Tab Shell (Home, Apps, Sliders), 24-module Stage engine, RAWx 16 Ultra Sliders, SSE task sync.</td>
+              </tr>
+              <tr style="border-bottom: 1px solid rgba(243, 239, 230, 0.1);">
+                <td style="padding: 8px;">Industrial &amp; B2B Export</td>
+                <td style="padding: 8px;"><a href="https://b2b.handsandhead.com/" style="color: #C8A96A;">b2b.handsandhead.com</a></td>
+                <td style="padding: 8px;">Dhaka direct-from-source: 120 pcs/style MOQ, 240–300 GSM combed cotton, genuine distressed leather, custom jackets, 316L/516SS hardware.</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px;">WebGL2 AI Video Studio</td>
+                <td style="padding: 8px;"><a href="https://storyboard.handsandhead.com/" style="color: #E50914;">storyboard.handsandhead.com</a></td>
+                <td style="padding: 8px;">HandFilm Studio: WebGL2 GPU shaders, browser NLE editor, AI storyboard suite &amp; Cloudflare Workers video host.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2 style="color: #C8A96A; font-size: 1rem; margin-top: 1.5rem; text-transform: uppercase;">All 24 Ecosystem Modules</h2>
+          <ol style="columns: 2; column-gap: 2rem; padding-left: 1.25rem;">
+            <li><a href="https://d2c.handsandhead.com/" style="color: #f3efe6;">D2C SHOP</a></li>
+            <li><a href="https://arutemika.com/" style="color: #f3efe6;">ARUTEMIKA (Independent Leather Exporter · Tech by H&amp;H)</a></li>
+            <li><a href="https://articles.handsandhead.com/" style="color: #f3efe6;">ARTICLES</a></li>
+            <li><a href="https://storyboard.handsandhead.com/" style="color: #f3efe6;">STUDIO (HandFilm)</a></li>
+            <li><a href="https://aural.handsandhead.com/" style="color: #f3efe6;">AURAL</a></li>
+            <li><a href="https://b2b.handsandhead.com/#textile" style="color: #f3efe6;">TEXTILE</a></li>
+            <li><a href="https://b2b.handsandhead.com/#rmg" style="color: #f3efe6;">RMG (120 pcs/style MOQ)</a></li>
+            <li><a href="https://b2b.handsandhead.com/#leather" style="color: #f3efe6;">LEATHER</a></li>
+            <li><a href="https://jacket.handsandhead.com/" style="color: #f3efe6;">JACKET</a></li>
+            <li><a href="https://b2b.handsandhead.com/#jute" style="color: #f3efe6;">JUTE</a></li>
+            <li><a href="https://b2b.handsandhead.com/#lingerie" style="color: #f3efe6;">LINGERIE</a></li>
+            <li><a href="https://rawx.handsandhead.com/" style="color: #f3efe6;">BRACELETS (RAWx 316L/516SS)</a></li>
+            <li><a href="https://bloom.handsandhead.com/" style="color: #f3efe6;">BLOOM</a></li>
+            <li><a href="https://gym.handsandhead.com/" style="color: #f3efe6;">GYM</a></li>
+            <li><a href="https://agro.handsandhead.com/" style="color: #f3efe6;">AGRO</a></li>
+            <li><a href="https://food.handsandhead.com/" style="color: #f3efe6;">FOOD</a></li>
+            <li><a href="https://bloomapp.handsandhead.com/" style="color: #f3efe6;">BLOOM APP</a></li>
+            <li><a href="https://apps.handsandhead.com/" style="color: #f3efe6;">APPS (Skyhara)</a></li>
+            <li><a href="https://note.handsandhead.com/" style="color: #f3efe6;">NOTE</a></li>
+            <li><a href="https://picseed.handsandhead.com/" style="color: #f3efe6;">PICSEED</a></li>
+            <li><a href="https://hub.handsandhead.com/" style="color: #f3efe6;">HUB</a></li>
+            <li><a href="https://deeper.handsandhead.com/" style="color: #f3efe6;">DEEPER</a></li>
+            <li><a href="https://hiya.handsandhead.com/" style="color: #f3efe6;">HIYA</a></li>
+            <li><a href="https://rakib.handsandhead.com/" style="color: #f3efe6;">ME (Rakib Himon)</a></li>
+          </ol>
+          <p style="margin-top: 1.5rem; font-size: 0.85rem; color: rgba(243, 239, 230, 0.65);">
+            Crawler &amp; AI Docs:
+            <a href="https://handsandhead.com/llms.txt" style="color: #C8A96A;">/llms.txt</a> ·
+            <a href="https://handsandhead.com/llms-full.txt" style="color: #C8A96A;">/llms-full.txt</a> ·
+            <a href="https://handsandhead.com/sitemap.xml" style="color: #C8A96A;">/sitemap.xml</a>
+          </p>
+        </div>
+      </noscript>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

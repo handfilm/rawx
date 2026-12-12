@@ -1,0 +1,457 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAWx Garment Index — Unified Apparel Archive</title>
+  <meta name="description" content="RAWx Garments (/rawx-clothes-main/) — Seasonal clothing index manufactured directly on the Dhaka atelier floor.">
+  <meta property="og:title" content="RAWx Garment Index — Unified Apparel Archive">
+  <meta property="og:description" content="RAWx Garments (/rawx-clothes-main/) — Seasonal clothing index manufactured directly on the Dhaka atelier floor.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0a0a0a">
+  <style id="rawx-critical-obsidian">
+    html, body {
+      background-color: #0a0a0a !important;
+      color: #f4f4f5 !important;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+    a { color: inherit; }
+    .is-collapsed-empty, .is-hidden { display: none !important; }
+    .frame-facial { object-position: 50% 18% !important; transform: scale(1.06); transform-origin: 50% 18%; }
+    .frame-hip { object-position: 50% 62% !important; transform: scale(1.08); transform-origin: 50% 62%; }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="/rawx-root/hyper-engine.js?v=20261210"></script>
+  <link rel="stylesheet" href="/rawx-root/rawx.css">
+</head>
+<body>
+  <div class="rawx-grain" aria-hidden="true"></div>
+
+  <header class="rawx-header">
+    <div class="header-left">
+      <button id="menu-trigger" type="button" class="menu-trigger" aria-expanded="false" aria-controls="rawx-menu-curtain">
+        <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+        <span class="menu-trigger-label">MENU</span>
+      </button>
+
+      <a href="/" class="header-crest" aria-label="RAWx Master Atelier Home">
+        <svg class="header-crest-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" stroke="#242424" stroke-width="1.2"/>
+          <path d="M8 24V8H17.5C20.2 8 22 9.5 22 12C22 14.3 20.5 15.8 18 16.2L22.5 24" stroke="#f4f3ef" stroke-width="1.6"/>
+          <path d="M18 18L24 24M24 18L18 24" stroke="#e11d48" stroke-width="1.6"/>
+          <circle cx="25.5" cy="6.5" r="1.5" fill="#eab308"/>
+        </svg>
+        <span class="header-crest-wordmark">RAWx</span>
+      </a>
+    </div>
+
+        <nav class="header-center-nav" aria-label="Primary Atelier Navigation">
+      <!-- Dropdown 1: Atelier Wings -->
+      <div class="header-drop" data-rawx-dropdown="wings">
+        <button type="button" class="header-drop-trigger" aria-expanded="false" aria-haspopup="true">
+          <span class="header-pulse-dot" aria-hidden="true"></span>
+          <span>ATELIER WINGS</span>
+          <span class="header-drop-chevron" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="header-drop-panel" role="menu" aria-label="Atelier Wings">
+          <a href="/rawx-lingerie-main/" class="header-drop-item" role="menuitem"><span>01 // SHAPEWEAR &amp; LINGERIE</span><span class="header-drop-tag">1,778</span></a>
+          <a href="/hub-main/" class="header-drop-item" role="menuitem"><span>02 // D2C STOREFRONT HUB</span><span class="header-drop-tag">LIVE</span></a>
+          <a href="/hub-main/index-b2b.html" class="header-drop-item" role="menuitem"><span>03 // B2B SPEC ENGINE</span><span class="header-drop-tag">766</span></a>
+          <a href="/jacket-main/" class="header-drop-item" role="menuitem"><span>04 // FULL-GRAIN JACKETS</span><span class="header-drop-tag">HIDE</span></a>
+          <a href="/leather-main/" class="header-drop-item" role="menuitem"><span>05 // LEATHER CRAFT</span><span class="header-drop-tag">TANNERY</span></a>
+          <a href="/rawx-leather-main/" class="header-drop-item" role="menuitem"><span>06 // RAWx LEATHER STUDIO</span><span class="header-drop-tag">STUDIO</span></a>
+          <a href="/bracelets-main/" class="header-drop-item" role="menuitem"><span>07 // 316L BRACELETS &amp; CUFFS</span><span class="header-drop-tag">316L</span></a>
+          <a href="/harness-main/" class="header-drop-item" role="menuitem"><span>08 // HARNESS SYSTEMS</span><span class="header-drop-tag">STEEL</span></a>
+          <a href="/rmg-main/" class="header-drop-item" role="menuitem"><span>09 // RMG BULK FLOOR</span><span class="header-drop-tag">1,000M</span></a>
+        </div>
+      </div>
+
+      <!-- Dropdown 2: Ecosystem Portals (Folder Indexes) -->
+      <div class="header-drop" data-rawx-dropdown="apps">
+        <button type="button" class="header-drop-trigger" aria-expanded="false" aria-haspopup="true">
+          <span>ECOSYSTEM PORTALS</span>
+          <span class="header-drop-chevron" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="header-drop-panel" role="menu" aria-label="Ecosystem Portals">
+          <a href="/home-main/" class="header-drop-item" role="menuitem"><span>HANDS &amp; HEAD HOME HUB</span><span class="header-drop-tag">HOME</span></a>
+          <a href="/b2b-main/" class="header-drop-item" role="menuitem"><span>B2B EXPORT PORTAL</span><span class="header-drop-tag">B2B</span></a>
+          <a href="/NexOS-main/" class="header-drop-item" role="menuitem"><span>NEXOS ADMIN COCKPIT</span><span class="header-drop-tag">ADMIN</span></a>
+          <a href="/rawx-motion-lab/" class="header-drop-item" role="menuitem"><span>RAWx MOTION LAB</span><span class="header-drop-tag">CINEMA</span></a>
+          <a href="/arutemika-eu-main/" class="header-drop-item" role="menuitem"><span>ARUTEMIKA LEATHER EXPORT</span><span class="header-drop-tag">EU/JP</span></a>
+          <a href="/b2b-desk-main/" class="header-drop-item" role="menuitem"><span>B2B TRADE DESK</span><span class="header-drop-tag">DESK</span></a>
+        </div>
+      </div>
+
+      <!-- Dropdown 3: Architect & Journal -->
+      <div class="header-drop" data-rawx-dropdown="architect">
+        <button type="button" class="header-drop-trigger" aria-expanded="false" aria-haspopup="true">
+          <span>ARCHITECT &amp; JOURNAL</span>
+          <span class="header-drop-chevron" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="header-drop-panel" role="menu" aria-label="Architect &amp; Journal">
+          <a href="/me-main/" class="header-drop-item" role="menuitem"><span>RAKIB HIMON MONOGRAPH</span><span class="header-drop-tag">FOUNDER</span></a>
+          <a href="/articles-main/" class="header-drop-item" role="menuitem"><span>JOURNAL &amp; ARTICLES</span><span class="header-drop-tag">BLOG</span></a>
+          <a href="/hub-main/index-about.html" class="header-drop-item" role="menuitem"><span>HANDS &amp; HEAD (EST. 2006)</span><span class="header-drop-tag">DHAKA</span></a>
+          <a href="/footwear-main/" class="header-drop-item" role="menuitem"><span>FOOTWEAR ATELIER</span><span class="header-drop-tag">LASTED</span></a>
+          <a href="/tee-main/" class="header-drop-item" role="menuitem"><span>450 GSM HEAVY JERSEY</span><span class="header-drop-tag">KNIT</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="header-right">
+      <button type="button" class="header-commission-btn" data-commission-trigger="true" data-track="physical" data-wing="/rawx-clothes-main/">
+        <span>72H PROTOTYPE</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="rawx-menu-curtain" aria-hidden="true" role="dialog" aria-label="RAWx Architectural Directory">
+    <div class="curtain-shell">
+      <nav class="curtain-pillars" aria-label="4-Pillar Navigation">
+        <div class="pillar-block">
+          <div class="pillar-head">
+            <a href="/" class="pillar-title-link"><span class="pillar-num">00 //</span><span>MASTER ATELIER HOME</span></a>
+            <span class="pillar-meta">/</span>
+          </div>
+          <div class="pillar-wings-grid">
+            <a href="/hub-main/" class="wing-route-link"><span class="wing-tile-label">Atelier Hub</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/rawx-lingerie-main/" class="wing-route-link"><span class="wing-tile-label">Lingerie</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/harness-main/" class="wing-route-link"><span class="wing-tile-label">Harness</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/rawx-harness/" class="wing-route-link"><span class="wing-tile-label">Pendulum Hero</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/jacket-main/" class="wing-route-link"><span class="wing-tile-label">Jackets</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/leather-main/" class="wing-route-link"><span class="wing-tile-label">Leather</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/rawx-leather-main/" class="wing-route-link"><span class="wing-tile-label">Studio Hide</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/rmg-main/" class="wing-route-link"><span class="wing-tile-label">RMG Bulk</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/rawx-motion-lab/" class="wing-route-link"><span class="wing-tile-label">Motion Lab</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/me-main/" class="wing-route-link"><span class="wing-tile-label">Architect</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/articles-main/" class="wing-route-link"><span class="wing-tile-label">Journal</span><span class="wing-route-arrow">&rarr;</span></a>
+            <a href="/b2b-desk-main/" class="wing-route-link"><span class="wing-tile-label">B2B Desk</span><span class="wing-route-arrow">&rarr;</span></a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <section class="wing-page-hero">
+      <div class="wing-page-hero-bg" data-flash-group="rmg">
+        <img src="/hub-main/assets/rawx-denim.jpg" data-fallback-src="/assets/legacy/rwx-09.jpg" alt="Garment Index" class="ken-burns-slow">
+      </div>
+      <div class="wing-page-hero-inner">
+        <div class="section-index-eyebrow">
+          <span>WING 17 // UNIFIED GARMENT INDEX</span>
+        </div>
+        <h1 class="wing-page-title">Garment Index // <span class="section-heading-serif">Seasonal Archive</span></h1>
+        <div class="wing-spec-ribbon"><span>DENIM &amp; KNITWEAR</span><span aria-hidden="true">&middot;</span><span>OUTERWEAR</span><span aria-hidden="true">&middot;</span><span>MOQ 120 PCS</span><span aria-hidden="true">&middot;</span><span>72H PROTOTYPE</span></div>
+        <div class="pendulum-cta-row">
+          <a href="#wing-specimens" class="mag-pill-cta"><span>INSPECT SPECIMENS</span><span>&darr;</span></a>
+          <button type="button" class="hero-secondary-cta" data-commission-trigger="true" data-track="physical" data-wing="/rawx-clothes-main/">
+            <span>COMMISSION 72H PROTOTYPE</span><span>&rarr;</span>
+          </button>
+          <a href="/" class="section-shuffle-btn"><span>MASTER ATELIER</span><span>&larr;</span></a>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="wing-specimens" class="wings-detail-section">
+      <div class="section-header-strip">
+        <div>
+          <div class="section-index-eyebrow"><span>SPECIMEN INDEX //</span><span>/rawx-clothes-main/</span></div>
+          <h2 class="section-heading">ATELIER <span class="section-heading-serif">Specimens</span></h2>
+        </div>
+        <button type="button" class="section-shuffle-btn" data-shuffle-target="wings" aria-label="Shuffle Wing Specimens">
+          <span>SHUFFLE</span><span aria-hidden="true">&#8635;</span>
+        </button>
+      </div>
+
+      <div id="wing-detail-grid" class="wing-detail-grid">
+
+        <article
+          class="wing-detail-card"
+          data-inspect-trigger="true"
+          data-flash-group="rmg"
+          data-frame="frame-facial"
+          data-sku="CLT-01"
+          data-title="Raw Selvedge Chore Coat"
+          data-category="DENIM"
+          data-specs="14oz Indigo Twill · Copper Rivet · MOQ 120"
+          data-video="/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(9).mp4"
+          data-image="/hub-main/assets/rawx-denim.jpg"
+          data-wing="/rawx-clothes-main/"
+        >
+          <div class="wing-detail-media">
+            <img src="/hub-main/assets/rawx-denim.jpg" data-fallback-src="/assets/legacy/rwx-09.jpg" alt="Raw Selvedge Chore Coat" loading="lazy" class="ken-burns-card frame-facial">
+            <video class="card-autoplay-video frame-facial" autoplay muted loop playsinline preload="metadata" poster="/hub-main/assets/rawx-denim.jpg" src="/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(9).mp4"></video>
+            <span class="wing-detail-tag">CLT-01</span>
+          </div>
+          <div class="wing-detail-body">
+            <h3 class="wing-detail-title">Raw Selvedge Chore Coat</h3>
+            <p class="wing-detail-meta">14oz Indigo Twill · Copper Rivet · MOQ 120</p>
+            <div class="wing-detail-footer">
+              <span class="wing-inspect-hint">INSPECT SPEC SHEET</span>
+              <button
+                type="button"
+                class="wing-direct-link"
+                data-commission-trigger="true"
+                data-track="physical"
+                data-sku="CLT-01"
+                data-title="Raw Selvedge Chore Coat"
+                data-wing="/rawx-clothes-main/"
+              >72H COMMISSION &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="wing-detail-card"
+          data-inspect-trigger="true"
+          data-flash-group="rmg"
+          data-frame="frame-hip"
+          data-sku="CLT-02"
+          data-title="Bonded Parka Shell"
+          data-category="OUTERWEAR"
+          data-specs="Weatherproof Membrane · Laser Flap Pocket"
+          data-video="/rawx-lingerie-main/assets/videos/ash%20(1).mp4"
+          data-image="/jacket-main/assets/62550.jpg"
+          data-wing="/rawx-clothes-main/"
+        >
+          <div class="wing-detail-media">
+            <img src="/jacket-main/assets/62550.jpg" data-fallback-src="/assets/legacy/rwx-02.jpg" alt="Bonded Parka Shell" loading="lazy" class="ken-burns-card frame-hip">
+            <video class="card-autoplay-video frame-hip" autoplay muted loop playsinline preload="metadata" poster="/jacket-main/assets/62550.jpg" src="/rawx-lingerie-main/assets/videos/ash%20(1).mp4"></video>
+            <span class="wing-detail-tag">CLT-02</span>
+          </div>
+          <div class="wing-detail-body">
+            <h3 class="wing-detail-title">Bonded Parka Shell</h3>
+            <p class="wing-detail-meta">Weatherproof Membrane · Laser Flap Pocket</p>
+            <div class="wing-detail-footer">
+              <span class="wing-inspect-hint">INSPECT SPEC SHEET</span>
+              <button
+                type="button"
+                class="wing-direct-link"
+                data-commission-trigger="true"
+                data-track="physical"
+                data-sku="CLT-02"
+                data-title="Bonded Parka Shell"
+                data-wing="/rawx-clothes-main/"
+              >72H COMMISSION &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="wing-detail-card"
+          data-inspect-trigger="true"
+          data-flash-group="rmg"
+          data-frame="frame-facial"
+          data-sku="CLT-03"
+          data-title="Heavy Rib Cargo Pant"
+          data-category="RMG FLOOR"
+          data-specs="340 GSM Twill · Gusseted Crotch · 72H SLA"
+          data-video="/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(12).mp4"
+          data-image="/rmg-main/IMG_COM_202606271706445482.webp"
+          data-wing="/rawx-clothes-main/"
+        >
+          <div class="wing-detail-media">
+            <img src="/rmg-main/IMG_COM_202606271706445482.webp" data-fallback-src="/assets/legacy/rwx-05.jpg" alt="Heavy Rib Cargo Pant" loading="lazy" class="ken-burns-card frame-facial">
+            <video class="card-autoplay-video frame-facial" autoplay muted loop playsinline preload="metadata" poster="/rmg-main/IMG_COM_202606271706445482.webp" src="/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(12).mp4"></video>
+            <span class="wing-detail-tag">CLT-03</span>
+          </div>
+          <div class="wing-detail-body">
+            <h3 class="wing-detail-title">Heavy Rib Cargo Pant</h3>
+            <p class="wing-detail-meta">340 GSM Twill · Gusseted Crotch · 72H SLA</p>
+            <div class="wing-detail-footer">
+              <span class="wing-inspect-hint">INSPECT SPEC SHEET</span>
+              <button
+                type="button"
+                class="wing-direct-link"
+                data-commission-trigger="true"
+                data-track="physical"
+                data-sku="CLT-03"
+                data-title="Heavy Rib Cargo Pant"
+                data-wing="/rawx-clothes-main/"
+              >72H COMMISSION &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="wing-detail-card"
+          data-inspect-trigger="true"
+          data-flash-group="rmg"
+          data-frame="frame-hip"
+          data-sku="CLT-04"
+          data-title="Sculpt Knit Bodysuit"
+          data-category="PERFORMANCE"
+          data-specs="Ultrasonic Bond · Second-Skin Tension"
+          data-video="/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(1).mp4"
+          data-image="/rawx-lingerie-main/assets/images/bodysuit%20(1).webp"
+          data-wing="/rawx-clothes-main/"
+        >
+          <div class="wing-detail-media">
+            <img src="/rawx-lingerie-main/assets/images/bodysuit%20(1).webp" data-fallback-src="/assets/legacy/rwx-07.jpg" alt="Sculpt Knit Bodysuit" loading="lazy" class="ken-burns-card frame-hip">
+            <video class="card-autoplay-video frame-hip" autoplay muted loop playsinline preload="metadata" poster="/rawx-lingerie-main/assets/images/bodysuit%20(1).webp" src="/rawx-lingerie-main/assets/videos/rawx-bolly-new%20(1).mp4"></video>
+            <span class="wing-detail-tag">CLT-04</span>
+          </div>
+          <div class="wing-detail-body">
+            <h3 class="wing-detail-title">Sculpt Knit Bodysuit</h3>
+            <p class="wing-detail-meta">Ultrasonic Bond · Second-Skin Tension</p>
+            <div class="wing-detail-footer">
+              <span class="wing-inspect-hint">INSPECT SPEC SHEET</span>
+              <button
+                type="button"
+                class="wing-direct-link"
+                data-commission-trigger="true"
+                data-track="physical"
+                data-sku="CLT-04"
+                data-title="Sculpt Knit Bodysuit"
+                data-wing="/rawx-clothes-main/"
+              >72H COMMISSION &rarr;</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rawx-footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-title">RAWx</div>
+        <p class="footer-statement">Zero-deviation industrial apparel engineered by <strong>HANDS &amp; HEAD</strong> in Dhaka and powered by <strong>Storyboard.handsandhead.com</strong>.</p>
+      </div>
+      <div>
+        <h3 class="footer-col-title">01 // Atelier Wings</h3>
+        <ul class="footer-links-list">
+          <li><a href="/">Master Atelier</a></li>
+          <li><a href="/hub-main/">Atelier Hub</a></li>
+          <li><a href="/rawx-lingerie-main/">Lingerie</a></li>
+          <li><a href="/harness-main/">Harness</a></li>
+          <li><a href="/rawx-harness/">Pendulum Hero</a></li>
+          <li><a href="/jacket-main/">Jackets</a></li>
+          <li><a href="/leather-main/">Leather Craft</a></li>
+          <li><a href="/rmg-main/">RMG Floor</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-col-title">02 // Architecture</h3>
+        <ul class="footer-links-list single-col">
+          <li><a href="/me-main/">Rakib Himon Monograph</a></li>
+          <li><a href="/hub-main/index-about.html#protocol">72H Prototype Protocol</a></li>
+          <li><a href="/articles-main/">Journal &amp; Manifesto</a></li>
+          <li><a href="/rawx-motion-lab/">Motion Lab</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-arutemika-line">Arutemika operates as an independent real leather exporter (technology provided by HANDS &amp; HEAD).</p>
+    <div class="footer-bottom-bar">
+      <span>&copy; 2026 RAWx &middot; HANDS &amp; HEAD &middot; RAKIB HIMON</span>
+      <span class="tabular">DHAKA NODE 1-2-3 &middot; MOQ 120 PCS</span>
+    </div>
+  </footer>
+
+  <div id="rawx-inspect-backdrop" aria-hidden="true"></div>
+  <aside id="rawx-inspect-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="inspect-title">
+    <div class="drawer-header">
+      <div>
+        <div id="inspect-sku" class="drawer-eyebrow">SPECIMEN SPEC SHEET</div>
+        <h2 id="inspect-title" class="drawer-title">RAWx Specimen</h2>
+      </div>
+      <button id="inspect-close-btn" type="button" class="drawer-close-btn" aria-label="Close Spec Sheet Drawer">&times;</button>
+    </div>
+    <div class="inspect-media-stage">
+      <img id="inspect-fallback-img" src="/assets/legacy/rwx-01.jpg" data-fallback-src="/assets/legacy/rwx-02.jpg" alt="Specimen Preview" class="ken-burns-card">
+      <video id="inspect-video" class="inspect-loop-video" autoplay muted loop playsinline preload="auto" poster="/assets/legacy/rwx-01.jpg"></video>
+      <span id="inspect-category" class="inspect-category-badge">ATELIER DIVISION</span>
+    </div>
+    <div class="drawer-body">
+      <div class="inspect-spec-block">
+        <span class="inspect-spec-label">TECHNICAL SPECIFICATION</span>
+        <p id="inspect-specs" class="inspect-spec-text">MOQ 120 pcs &middot; 7-12D Sampling &middot; 72H Prototype</p>
+      </div>
+      <div class="inspect-actions">
+        <button id="inspect-commission-btn" type="button" class="drawer-submit-btn">COMMISSION THIS SPECIMEN &rarr;</button>
+        <a id="inspect-wing-link" href="/rawx-clothes-main/" class="drawer-whatsapp-btn"><span>OPEN WING INDEX</span><span>&rarr;</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <div id="rawx-drawer-backdrop" aria-hidden="true"></div>
+  <aside id="rawx-commission-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawer-heading">
+    <div class="drawer-header">
+      <div>
+        <div id="drawer-eyebrow" class="drawer-eyebrow">// DUAL-TRACK DIRECT COMMISSION //</div>
+        <h2 id="drawer-heading" class="drawer-title">72H PROTOTYPE COMMISSION</h2>
+      </div>
+      <button id="drawer-close-btn" type="button" class="drawer-close-btn" aria-label="Close Commission Drawer">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-track-switch" role="tablist" aria-label="Commission Track Selector">
+        <button type="button" class="drawer-track-btn is-active" data-track-tab="physical" role="tab" aria-selected="true">RAWx 72H PROTOTYPE</button>
+        <button type="button" class="drawer-track-btn" data-track-tab="digital" role="tab" aria-selected="false">STORYBOARD / TECH LICENSE</button>
+      </div>
+      <div id="drawer-sla-physical" class="drawer-sla-box">
+        <div class="drawer-sla-item"><span>PROTOTYPE SLA</span><strong>72H TURNAROUND</strong></div>
+        <div class="drawer-sla-item"><span>SAMPLING &amp; MOQ</span><strong>7–12 DAYS &middot; 120 PCS</strong></div>
+      </div>
+      <div id="drawer-sla-digital" class="drawer-sla-box is-hidden">
+        <div class="drawer-sla-item"><span>COMMERCIAL ENGINE</span><strong>STORYBOARD.HANDSANDHEAD.COM</strong></div>
+        <div class="drawer-sla-item"><span>PRINCIPAL ARCHITECT</span><strong>RAKIB HIMON</strong></div>
+      </div>
+      <div id="drawer-selected-sku" class="drawer-selected-sku">
+        <span id="drawer-selected-sku-text"></span>
+        <button id="drawer-clear-sku" type="button" style="background:transparent;border:none;color:#eab308;cursor:pointer;font-size:0.75rem;">CLEAR &times;</button>
+      </div>
+      <form id="commission-form" class="drawer-form" novalidate>
+        <div id="physical-wing-field" class="form-field">
+          <label for="commission-wing">ATELIER WING / DIVISION</label>
+          <select id="commission-wing" name="wing">
+            <option value="/rawx-clothes-main/" selected>Garment Index (/rawx-clothes-main/)</option>
+            <option value="/hub-main/">01 // Bespoke Atelier Hub (/hub-main/)</option>
+            <option value="/rawx-lingerie-main/">02 // RAWx Lingerie (/rawx-lingerie-main/)</option>
+            <option value="/harness-main/">03 // Harness Systems (/harness-main/)</option>
+            <option value="/jacket-main/">04 // Jacket Systems (/jacket-main/)</option>
+            <option value="/leather-main/">05 // Leather Craft (/leather-main/)</option>
+          </select>
+        </div>
+        <div id="digital-service-field" class="form-field is-hidden">
+          <label for="commission-service">COMMERCIAL ENGINE</label>
+          <select id="commission-service" name="service">
+            <option value="Storyboard Codebase / Enterprise Service">Storyboard Codebase / Enterprise Service</option>
+            <option value="Direct Executive Brief — Rakib Himon">Direct Executive Brief — Rakib Himon</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="commission-name">YOUR NAME / LABEL</label>
+          <input id="commission-name" name="name" type="text" maxlength="200" required placeholder="Founder or Studio Name">
+        </div>
+        <div class="form-field">
+          <label for="commission-contact">EMAIL OR WHATSAPP</label>
+          <input id="commission-contact" name="contact" type="text" maxlength="320" required placeholder="founder@brand.com">
+        </div>
+        <div class="form-field">
+          <label id="commission-inquiry-label" for="commission-inquiry">PROTOTYPE BRIEF &amp; QTY</label>
+          <textarea id="commission-inquiry" name="inquiry" rows="4" maxlength="5000" required placeholder="Specify silhouette, GSM or leather gauge, and target delivery window..."></textarea>
+        </div>
+        <button id="commission-submit-btn" type="submit" class="drawer-submit-btn">TRANSMIT 72H COMMISSION</button>
+        <a id="drawer-whatsapp-btn" href="https://wa.me/8801700000000" target="_blank" rel="noopener noreferrer" class="drawer-whatsapp-btn">
+          <span>1-CLICK WHATSAPP ATELIER</span><span>&rarr;</span>
+        </a>
+      </form>
+      <div id="drawer-feedback" class="drawer-feedback" role="status" aria-live="polite"></div>
+    </div>
+  </aside>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="/rawx-root/rawx.js"></script>
+  <script defer src="/rawx-root/rawx-bridge.js"></script>
+</body>
+</html>
+
