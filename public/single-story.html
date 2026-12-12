@@ -1,0 +1,239 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAWx — Single Story &amp; Massive Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800;900&family=Syne:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/rawx-root/single-story.css" />
+  <link rel="stylesheet" href="/rawx-root/massive-governor.css" />
+  <link rel="stylesheet" href="/rawx-root/all-pages-vibe.css" />
+</head>
+<body>
+  <div class="rawx-ss-shell">
+    <header class="rawx-ss-top">
+      <div class="rawx-ss-controls">
+        <span class="rawx-ss-brand">RAWx</span>
+        <button type="button" id="rawx-ss-prev" class="rawx-ss-btn" title="Previous Story" aria-label="Previous Story">←</button>
+        <button type="button" id="rawx-ss-next" class="rawx-ss-btn active" title="Next Story" aria-label="Next Story">→</button>
+        <button type="button" id="rawx-ss-shuf" class="rawx-ss-btn" title="Shuffle Reels" aria-label="Shuffle Reels">↻</button>
+        <button type="button" id="rawx-ss-push" class="rawx-ss-btn" title="Send to Builder" aria-label="Send to Builder">⚡</button>
+        <button type="button" id="rawx-ss-export" class="rawx-ss-btn" title="Export JSON" aria-label="Export JSON">↓</button>
+      </div>
+      <span class="rawx-ss-arch">ARCH // RAKIB HIMON</span>
+    </header>
+
+    <main class="rawx-ss-stage" id="rawx-ss-stage"></main>
+  </div>
+
+  <!-- Super-Massive Fullscreen Menu Panel -->
+  <div class="rawx-mega-panel" id="rawx-mega-panel" aria-hidden="true">
+    <div class="rawx-mega-head">
+      <div class="rawx-ss-controls">
+        <span class="rawx-ss-brand">RAWx</span>
+        <button type="button" id="rawx-mega-shuf" class="rawx-ss-btn" title="Shuffle" aria-label="Shuffle">↻</button>
+      </div>
+      <span class="rawx-ss-arch">ARCH // RAKIB HIMON</span>
+    </div>
+    <div class="rawx-mega-grid" id="rawx-mega-grid"></div>
+  </div>
+
+  <!-- Prominent Rotating Button Right Below -->
+  <button type="button" id="rawx-rot-menu-btn" class="rawx-rot-trigger" title="Massive Menu" aria-label="Massive Menu">
+    <span class="rawx-rot-glyph">↻</span>
+  </button>
+
+  <script>
+    (function () {
+      const STORY_DECK = [
+        { code: "STORY // 01", title: "ORTHODOX RAW",     sub: "অর্থোডক্স র · ऑर्थोडॉक्स रॉ", stepA: 1,   stepB: 200 },
+        { code: "STORY // 02", title: "MICRO THONG SKIN", sub: "RAWx SKIN // 02",           stepA: 200, stepB: 30  },
+        { code: "STORY // 03", title: "GLUTES & EYES",    sub: "PASSION // 03",             stepA: 30,  stepB: 137 },
+        { code: "STORY // 04", title: "CURVES & THONGS",  sub: "ATELIER // 04",             stepA: 137, stepB: 89  },
+        { code: "STORY // 05", title: "HIDE & STEEL 15",  sub: "316L & VEGETABLE HIDE",     stepA: 89,  stepB: 241 }
+      ];
+
+      const MASSIVE_ROUTES = [
+        { label: "SINGLE STORY",   url: "/single-story.html" },
+        { label: "ALL STORIES HUB",  url: "/stories-hub.html" },
+        { label: "ORTHODOX RAW",   url: "/orthodox-raw.html" },
+        { label: "MICRO GLUTES",   url: "/micro-glutes-eyes.html" },
+        { label: "CURVES THONGS",  url: "/curves-thongs.html" },
+        { label: "HIDE VAULT",     url: "/hardware-vault.html" },
+        { label: "CLEAN STAGE",    url: "/rawx-clean.html" },
+        { label: "REEL STRIP",     url: "/reel-strip.html" },
+        { label: "LOOKBOOK SPLIT", url: "/lookbook-split.html" },
+        { label: "BENTO MATRIX",   url: "/bento-matrix.html" },
+        { label: "THEME MATRIX",   url: "/theme-matrix.html" },
+        { label: "STORE BUILDER",  url: "/store-builder.html" },
+        { label: "PRESET VAULT",   url: "/preset-vault.html" },
+        { label: "SNAPSHOTS",      url: "/snapshot-vault.html" },
+        { label: "PAGES INDEX",    url: "/pages-index.html" },
+        { label: "MAIN HUB",       url: "/" }
+      ];
+
+      let storyIndex = 0;
+      let videos = [];
+      let cursor = 0;
+      let currentPair = {};
+
+      function extractHubVideos(manifest) {
+        const list = [];
+        const seen = new Set();
+        function addUrl(u) {
+          if (typeof u === "string" && u.trim() && !seen.has(u.trim())) {
+            seen.add(u.trim());
+            list.push(u.trim());
+          }
+        }
+        if (manifest) {
+          if (Array.isArray(manifest.videos)) manifest.videos.forEach(addUrl);
+          Object.values(manifest).forEach((val) => {
+            if (Array.isArray(val)) {
+              val.forEach((item) => {
+                if (typeof item === "string" && /\.(mp4|webm|mov|m4v)(\?|$)/i.test(item)) addUrl(item);
+                else if (item && typeof item === "object") {
+                  const candidate = item.src || item.url || item.video;
+                  if (typeof candidate === "string") addUrl(candidate);
+                }
+              });
+            }
+          });
+        }
+        return list;
+      }
+
+      function pickVid(step) {
+        if (!videos.length) return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
+        cursor = (cursor + step + 19) % videos.length;
+        return videos[cursor];
+      }
+
+      function renderSingleStory() {
+        const host = document.getElementById("rawx-ss-stage");
+        if (!host) return;
+        const st = STORY_DECK[storyIndex % STORY_DECK.length];
+        const v1 = pickVid(st.stepA);
+        const v2 = pickVid(st.stepB);
+        currentPair = { ...st, v1, v2 };
+
+        host.innerHTML = `
+          <article class="rawx-ss-pane" data-ss-step="${st.stepA}" title="${st.title}">
+            <video autoplay muted loop playsinline preload="metadata" src="${v1}"></video>
+            <div class="rawx-ss-meta-top">
+              <span class="rawx-ss-code">${st.code}</span>
+            </div>
+            <div class="rawx-ss-meta-bottom">
+              <div class="rawx-ss-title">${st.title}</div>
+            </div>
+          </article>
+          <article class="rawx-ss-pane" data-ss-step="${st.stepB}" title="${st.sub}">
+            <video autoplay muted loop playsinline preload="metadata" src="${v2}"></video>
+            <div class="rawx-ss-meta-top">
+              <span class="rawx-ss-code">${st.sub}</span>
+            </div>
+            <div class="rawx-ss-meta-bottom">
+              <button type="button" class="rawx-ss-btn active" id="rawx-ss-next-inline" title="Next Story" aria-label="Next Story">→</button>
+            </div>
+          </article>
+        `;
+
+        host.querySelectorAll(".rawx-ss-pane").forEach((pane) => {
+          pane.addEventListener("mouseenter", () => {
+            const v = pane.querySelector("video");
+            const s = Number(pane.getAttribute("data-ss-step") || 30);
+            if (v && videos.length > 1) {
+              v.src = pickVid(s);
+              v.play().catch(() => {});
+            }
+          });
+        });
+
+        const nextInline = document.getElementById("rawx-ss-next-inline");
+        if (nextInline) {
+          nextInline.addEventListener("click", () => {
+            storyIndex = (storyIndex + 1) % STORY_DECK.length;
+            renderSingleStory();
+          });
+        }
+      }
+
+      function renderMassiveMenu() {
+        const grid = document.getElementById("rawx-mega-grid");
+        if (!grid) return;
+        grid.innerHTML = MASSIVE_ROUTES.map((item, idx) => `
+          <a class="rawx-mega-link" href="${item.url}" title="${item.label}">
+            <span class="rawx-mega-idx">${String(idx + 1).padStart(2, "0")} · ↗</span>
+            <span class="rawx-mega-name">${item.label}</span>
+            <span class="rawx-mega-route">${item.url}</span>
+          </a>
+        `).join("");
+      }
+
+      function toggleMassiveMenu() {
+        const panel = document.getElementById("rawx-mega-panel");
+        if (!panel) return;
+        const isOpen = panel.classList.toggle("is-open");
+        panel.setAttribute("aria-hidden", isOpen ? "false" : "true");
+        if (isOpen) renderMassiveMenu();
+      }
+
+      document.getElementById("rawx-ss-prev").addEventListener("click", () => {
+        storyIndex = (storyIndex - 1 + STORY_DECK.length) % STORY_DECK.length;
+        renderSingleStory();
+      });
+
+      document.getElementById("rawx-ss-next").addEventListener("click", () => {
+        storyIndex = (storyIndex + 1) % STORY_DECK.length;
+        renderSingleStory();
+      });
+
+      document.getElementById("rawx-ss-shuf").addEventListener("click", renderSingleStory);
+      document.getElementById("rawx-mega-shuf").addEventListener("click", renderMassiveMenu);
+      document.getElementById("rawx-rot-menu-btn").addEventListener("click", toggleMassiveMenu);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+        if (e.key === "m" || e.key === "M") toggleMassiveMenu();
+      });
+
+      document.getElementById("rawx-ss-push").addEventListener("click", () => {
+        const schema = {
+          engine: "RAWx-Section-OS",
+          story: currentPair.title || "SINGLE STORY",
+          currency: "USD",
+          sections: [
+            { id: "ss-1", type: "hero", title: "RAWx // " + (currentPair.title || "STORY"), step: currentPair.stepA || 1 },
+            { id: "ss-2", type: "theater", title: currentPair.sub || "REEL", step: currentPair.stepB || 200 }
+          ]
+        };
+        try { localStorage.setItem("rawx_active_schema_v1", JSON.stringify(schema)); } catch (e) {}
+        window.location.href = "/store-builder.html";
+      });
+
+      document.getElementById("rawx-ss-export").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ brand: "RAWx", activeStory: currentPair, routes: MASSIVE_ROUTES }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "rawx-single-story.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      fetch("/rawx-root/media-manifest.json?v=" + Date.now())
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { videos = extractHubVideos(d); })
+        .catch(() => {})
+        .finally(() => {
+          renderSingleStory();
+          renderMassiveMenu();
+        });
+    })();
+  </script>
+  <script defer src="/rawx-root/massive-governor.js"></script>
+  <script defer src="/rawx-root/all-pages-healer.js"></script>
+</body>
+</html>
