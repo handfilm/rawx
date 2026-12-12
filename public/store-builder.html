@@ -1,0 +1,380 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAWx  Store &amp; Section Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800;900&family=Syne:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/rawx-root/store-builder.css" />
+  <link rel="stylesheet" href="/rawx-root/subtle-next-level.css" />
+  <link rel="stylesheet" href="/rawx-root/short-nav-icon-hover.css" />
+</head>
+<body>
+  <div class="rawx-sb-app">
+    <header class="rawx-sb-topbar">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <span class="rawx-sb-brand">RAWx</span>
+        <div class="rawx-sb-pill-group">
+          <button type="button" class="rawx-sb-icon-btn active" data-vp="desktop" title="Desktop" aria-label="Desktop"></button>
+          <button type="button" class="rawx-sb-icon-btn" data-vp="tablet" title="Tablet" aria-label="Tablet"></button>
+          <button type="button" class="rawx-sb-icon-btn" data-vp="mobile" title="Mobile" aria-label="Mobile"></button>
+        </div>
+      </div>
+
+      <div class="rawx-sb-pill-group">
+        <button type="button" class="rawx-sb-icon-btn active" data-curr="USD" title="USD" aria-label="USD">$</button>
+        <button type="button" class="rawx-sb-icon-btn" data-curr="BDT" title="BDT" aria-label="BDT"></button>
+        <button type="button" class="rawx-sb-icon-btn" data-curr="EUR" title="EUR" aria-label="EUR"></button>
+        <button type="button" class="rawx-sb-icon-btn" id="rawx-sb-shuffle-all" title="Distant Shuffle" aria-label="Distant Shuffle"></button>
+        <button type="button" class="rawx-sb-icon-btn" id="rawx-sb-bag-btn" title="Bag" aria-label="Bag"><span id="rawx-sb-bag-count" style="margin-left:2px;font-size:0.62rem;">0</span></button>
+      </div>
+
+      <span class="rawx-sb-arch">ARCH // RAKIB HIMON</span>
+    </header>
+
+    <div class="rawx-sb-workspace">
+      <aside class="rawx-sb-rail">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span class="rawx-sb-sec-code">SECTIONS</span>
+          <div class="rawx-sb-pill-group">
+            <button type="button" class="rawx-sb-icon-btn" data-add-type="hero" title="Add Hero" aria-label="Add Hero">+H</button>
+            <button type="button" class="rawx-sb-icon-btn" data-add-type="drop" title="Add Drop Grid" aria-label="Add Drop Grid">+D</button>
+            <button type="button" class="rawx-sb-icon-btn" data-add-type="theater" title="Add Theater Strip" aria-label="Add Theater Strip">+T</button>
+            <button type="button" class="rawx-sb-icon-btn" data-add-type="spec" title="Add Spec Matrix" aria-label="Add Spec Matrix">+S</button>
+          </div>
+        </div>
+        <div id="rawx-sb-tree" style="display:flex;flex-direction:column;gap:0.45rem;"></div>
+      </aside>
+
+      <main class="rawx-sb-canvas-wrap">
+        <div class="rawx-sb-canvas" id="rawx-sb-canvas"></div>
+      </main>
+
+      <aside class="rawx-sb-rail-right">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span class="rawx-sb-sec-code">SCHEMA JSON</span>
+          <div class="rawx-sb-pill-group">
+            <button type="button" class="rawx-sb-icon-btn" id="rawx-sb-copy-json" title="Copy Schema" aria-label="Copy Schema"></button>
+            <button type="button" class="rawx-sb-icon-btn" id="rawx-sb-apply-json" title="Apply Schema" aria-label="Apply Schema"></button>
+          </div>
+        </div>
+        <textarea id="rawx-sb-json" class="rawx-sb-json-box" spellcheck="false"></textarea>
+      </aside>
+    </div>
+  </div>
+
+  <div class="rawx-sb-drawer" id="rawx-sb-drawer">
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:0.75rem;border-bottom:1px solid rgba(255,255,255,0.12);">
+        <span class="rawx-sb-brand">RAWx</span>
+        <button type="button" class="rawx-sb-icon-btn" id="rawx-sb-close-drawer" title="Close" aria-label="Close"></button>
+      </div>
+      <div id="rawx-sb-bag-items" style="margin-top:0.85rem;display:flex;flex-direction:column;gap:0.5rem;"></div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:0.75rem;display:flex;align-items:center;justify-content:space-between;">
+      <span class="rawx-sb-price" id="rawx-sb-bag-total">$0</span>
+      <button type="button" class="rawx-sb-icon-btn active" id="rawx-sb-export-order" title="Export Order JSON" aria-label="Export Order JSON"></button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DISTANT_STEPS = [1, 200, 30, 137, 89, 241];
+      let videos = [];
+      let cursor = 0;
+      let currency = "USD";
+      const RATES = { USD: 1, BDT: 120, EUR: 0.92 };
+      const SYMBOLS = { USD: "$", BDT: "", EUR: "" };
+
+      const PRODUCTS = [
+        { id: "RX-01", code: "HIDE BRACELET", usd: 48, step: 1 },
+        { id: "RX-02", code: "280 GSM TEE", usd: 42, step: 200 },
+        { id: "RX-03", code: "HARNESS RIG", usd: 118, step: 30 },
+        { id: "RX-04", code: "FULL-GRAIN WALLET", usd: 64, step: 137 }
+      ];
+
+      let sections = [
+        { id: "sec-1", type: "hero", title: "RAWx // ZERO DEVIATION", step: 1 },
+        { id: "sec-2", type: "drop", title: "DROP // ACTIVE", step: 200 },
+        { id: "sec-3", type: "theater", title: "REEL // MATRIX", step: 30 },
+        { id: "sec-4", type: "spec", title: "HIDE & STEEL", step: 137 }
+      ];
+
+      let selectedId = "sec-1";
+      let bag = [];
+
+      function pickVideo(step) {
+        if (!videos.length) return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
+        cursor = (cursor + step + 19) % videos.length;
+        return videos[cursor];
+      }
+
+      function formatPrice(usd) {
+        const val = Math.round(usd * RATES[currency]);
+        return SYMBOLS[currency] + val;
+      }
+
+      function syncJson() {
+        const box = document.getElementById("rawx-sb-json");
+        if (box) {
+          box.value = JSON.stringify({ engine: "RAWx-Section-OS", currency, sections }, null, 2);
+        }
+      }
+
+      function renderTree() {
+        const tree = document.getElementById("rawx-sb-tree");
+        if (!tree) return;
+        tree.innerHTML = sections.map((sec, idx) => `
+          <div class="rawx-sb-sec-item ${sec.id === selectedId ? "selected" : ""}" data-select="${sec.id}">
+            <span class="rawx-sb-sec-code">${String(idx + 1).padStart(2, "0")}  ${sec.type.toUpperCase()}</span>
+            <div class="rawx-sb-pill-group">
+              <button type="button" class="rawx-sb-icon-btn" data-up="${idx}" title="Up" aria-label="Up"></button>
+              <button type="button" class="rawx-sb-icon-btn" data-down="${idx}" title="Down" aria-label="Down"></button>
+              <button type="button" class="rawx-sb-icon-btn" data-del="${idx}" title="Remove" aria-label="Remove"></button>
+            </div>
+          </div>
+        `).join("");
+
+        tree.querySelectorAll("[data-select]").forEach((el) => {
+          el.addEventListener("click", (e) => {
+            if (e.target.closest("button")) return;
+            selectedId = el.getAttribute("data-select");
+            renderAll();
+          });
+        });
+
+        tree.querySelectorAll("[data-up]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const i = Number(btn.getAttribute("data-up"));
+            if (i > 0) {
+              const tmp = sections[i - 1];
+              sections[i - 1] = sections[i];
+              sections[i] = tmp;
+              renderAll();
+            }
+          });
+        });
+
+        tree.querySelectorAll("[data-down]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const i = Number(btn.getAttribute("data-down"));
+            if (i < sections.length - 1) {
+              const tmp = sections[i + 1];
+              sections[i + 1] = sections[i];
+              sections[i] = tmp;
+              renderAll();
+            }
+          });
+        });
+
+        tree.querySelectorAll("[data-del]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const i = Number(btn.getAttribute("data-del"));
+            sections.splice(i, 1);
+            renderAll();
+          });
+        });
+      }
+
+      function renderCanvas() {
+        const canvas = document.getElementById("rawx-sb-canvas");
+        if (!canvas) return;
+
+        canvas.innerHTML = sections.map((sec) => {
+          const hud = `
+            <div class="rawx-sb-block-hud">
+              <button type="button" class="rawx-sb-icon-btn" data-block-shuf="${sec.id}" title="Shuffle" aria-label="Shuffle"></button>
+              <button type="button" class="rawx-sb-icon-btn" data-block-dup="${sec.id}" title="Duplicate" aria-label="Duplicate"></button>
+            </div>
+          `;
+
+          if (sec.type === "hero") {
+            return `
+              <section class="rawx-sb-block rawx-sb-hero-stage" data-sec-id="${sec.id}">
+                ${hud}
+                <video autoplay muted loop playsinline preload="metadata" src="${pickVideo(sec.step)}"></video>
+                <div class="rawx-sb-hero-overlay">
+                  <div class="rawx-sb-hero-title">${sec.title}</div>
+                  <button type="button" class="rawx-sb-icon-btn active" data-quick-add="RX-01" title="Add" aria-label="Add">+</button>
+                </div>
+              </section>
+            `;
+          }
+
+          if (sec.type === "drop") {
+            const cards = PRODUCTS.map((p) => `
+              <div class="rawx-sb-prod-card">
+                <video class="rawx-sb-prod-media" autoplay muted loop playsinline preload="metadata" src="${pickVideo(p.step)}"></video>
+                <div class="rawx-sb-prod-meta">
+                  <span class="rawx-sb-sku">${p.code}</span>
+                  <span class="rawx-sb-price">${formatPrice(p.usd)}</span>
+                  <button type="button" class="rawx-sb-icon-btn" data-quick-add="${p.id}" title="Add" aria-label="Add">+</button>
+                </div>
+              </div>
+            `).join("");
+            return `<section class="rawx-sb-block" data-sec-id="${sec.id}">${hud}<div class="rawx-sb-prod-grid">${cards}</div></section>`;
+          }
+
+          if (sec.type === "theater") {
+            const frames = [1, 200, 30].map((st) => `
+              <div class="rawx-sb-prod-card">
+                <video class="rawx-sb-prod-media" autoplay muted loop playsinline preload="metadata" src="${pickVideo(st)}"></video>
+              </div>
+            `).join("");
+            return `<section class="rawx-sb-block" data-sec-id="${sec.id}">${hud}<div class="rawx-sb-prod-grid">${frames}</div></section>`;
+          }
+
+          return `
+            <section class="rawx-sb-block" data-sec-id="${sec.id}">
+              ${hud}
+              <div class="rawx-sb-prod-grid">
+                <div class="rawx-sb-prod-card" style="padding:1rem;"><div class="rawx-sb-hero-title">FULL-GRAIN</div><div class="rawx-sb-sec-code">VEG-TAN HIDE</div></div>
+                <div class="rawx-sb-prod-card" style="padding:1rem;"><div class="rawx-sb-hero-title">280 GSM</div><div class="rawx-sb-sec-code">COMBED COTTON</div></div>
+                <div class="rawx-sb-prod-card" style="padding:1rem;"><div class="rawx-sb-hero-title">BRASS</div><div class="rawx-sb-sec-code">SOLID HARDWARE</div></div>
+              </div>
+            </section>
+          `;
+        }).join("");
+
+        canvas.querySelectorAll("[data-block-shuf]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-block-shuf");
+            const blk = canvas.querySelector(`[data-sec-id="${id}"]`);
+            if (blk) {
+              blk.querySelectorAll("video").forEach((v, i) => {
+                v.src = pickVideo(DISTANT_STEPS[i % DISTANT_STEPS.length]);
+                v.play().catch(() => {});
+              });
+            }
+          });
+        });
+
+        canvas.querySelectorAll("[data-block-dup]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-block-dup");
+            const found = sections.find((s) => s.id === id);
+            if (found) {
+              sections.push({ ...found, id: "sec-" + Date.now() });
+              renderAll();
+            }
+          });
+        });
+
+        canvas.querySelectorAll("[data-quick-add]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const pid = btn.getAttribute("data-quick-add");
+            const prod = PRODUCTS.find((p) => p.id === pid);
+            if (prod) {
+              bag.push(prod);
+              renderBag();
+              document.getElementById("rawx-sb-drawer").classList.add("open");
+            }
+          });
+        });
+      }
+
+      function renderBag() {
+        const countEl = document.getElementById("rawx-sb-bag-count");
+        const itemsEl = document.getElementById("rawx-sb-bag-items");
+        const totalEl = document.getElementById("rawx-sb-bag-total");
+        if (countEl) countEl.textContent = String(bag.length);
+        const totalUsd = bag.reduce((acc, item) => acc + item.usd, 0);
+        if (totalEl) totalEl.textContent = formatPrice(totalUsd);
+        if (itemsEl) {
+          itemsEl.innerHTML = bag.map((item, idx) => `
+            <div class="rawx-sb-sec-item">
+              <span class="rawx-sb-sku">${item.code}</span>
+              <span class="rawx-sb-price">${formatPrice(item.usd)}</span>
+              <button type="button" class="rawx-sb-icon-btn" data-rm-bag="${idx}" title="Remove" aria-label="Remove"></button>
+            </div>
+          `).join("");
+          itemsEl.querySelectorAll("[data-rm-bag]").forEach((b) => {
+            b.addEventListener("click", () => {
+              bag.splice(Number(b.getAttribute("data-rm-bag")), 1);
+              renderBag();
+            });
+          });
+        }
+      }
+
+      function renderAll() {
+        renderTree();
+        renderCanvas();
+        renderBag();
+        syncJson();
+      }
+
+      document.querySelectorAll("[data-vp]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-vp]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const vp = btn.getAttribute("data-vp");
+          const c = document.getElementById("rawx-sb-canvas");
+          c.classList.remove("is-tablet", "is-mobile");
+          if (vp === "tablet") c.classList.add("is-tablet");
+          if (vp === "mobile") c.classList.add("is-mobile");
+        });
+      });
+
+      document.querySelectorAll("[data-curr]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-curr]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currency = btn.getAttribute("data-curr");
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll("[data-add-type]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const t = btn.getAttribute("data-add-type");
+          sections.push({
+            id: "sec-" + Date.now(),
+            type: t,
+            title: "RAWx // " + t.toUpperCase(),
+            step: DISTANT_STEPS[sections.length % DISTANT_STEPS.length]
+          });
+          renderAll();
+        });
+      });
+
+      document.getElementById("rawx-sb-shuffle-all").addEventListener("click", () => renderCanvas());
+      document.getElementById("rawx-sb-bag-btn").addEventListener("click", () => {
+        document.getElementById("rawx-sb-drawer").classList.toggle("open");
+      });
+      document.getElementById("rawx-sb-close-drawer").addEventListener("click", () => {
+        document.getElementById("rawx-sb-drawer").classList.remove("open");
+      });
+      document.getElementById("rawx-sb-copy-json").addEventListener("click", () => {
+        const box = document.getElementById("rawx-sb-json");
+        if (box && navigator.clipboard) navigator.clipboard.writeText(box.value).catch(() => {});
+      });
+      document.getElementById("rawx-sb-apply-json").addEventListener("click", () => {
+        try {
+          const parsed = JSON.parse(document.getElementById("rawx-sb-json").value);
+          if (parsed && Array.isArray(parsed.sections)) {
+            sections = parsed.sections;
+            if (parsed.currency && RATES[parsed.currency]) currency = parsed.currency;
+            renderAll();
+          }
+        } catch (e) {}
+      });
+      document.getElementById("rawx-sb-export-order").addEventListener("click", () => {
+        const box = document.getElementById("rawx-sb-json");
+        if (box) {
+          box.value = JSON.stringify({ brand: "RAWx", currency, items: bag }, null, 2);
+        }
+      });
+
+      fetch("/rawx-root/media-manifest.json?v=" + Date.now())
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (d && Array.isArray(d.videos)) videos = d.videos; })
+        .catch(() => {})
+        .finally(renderAll);
+    })();
+  </script>
+  <script defer src="/rawx-root/story-dock.js"></script>
+</body>
+</html>

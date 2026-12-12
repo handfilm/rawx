@@ -1,0 +1,304 @@
+﻿/* RAWx  Commercial Section Engine & Storefront Builder (Zero Italics, Low Text, Icon-Only Hover) */
+* {
+  font-style: normal !important;
+  box-sizing: border-box;
+}
+
+.rawx-sb-app {
+  min-height: 100vh;
+  background: #050507;
+  color: #f4f4f5;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  display: grid;
+  grid-template-rows: 54px 1fr;
+}
+
+.rawx-sb-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 1rem;
+  background: #09090e;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.rawx-sb-brand {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  background: linear-gradient(95deg, #ffffff 0%, #fda4af 50%, #facc15 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rawx-sb-arch {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: rgba(244, 244, 245, 0.42);
+}
+
+.rawx-sb-workspace {
+  display: grid;
+  grid-template-columns: 270px 1fr 260px;
+  min-height: calc(100vh - 54px);
+}
+
+@media (max-width: 1024px) {
+  .rawx-sb-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rawx-sb-rail {
+  background: #08080c;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow-y: auto;
+}
+
+.rawx-sb-rail-right {
+  background: #08080c;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.rawx-sb-pill-group {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.rawx-sb-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #111118;
+  color: #f4f4f5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.rawx-sb-icon-btn:hover,
+.rawx-sb-icon-btn.active {
+  transform: translateY(-2px);
+  border-color: #facc15;
+  background: rgba(225, 29, 72, 0.25);
+  color: #facc15;
+}
+
+.rawx-sb-sec-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.65rem;
+  background: #0e0e15;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.rawx-sb-sec-item:hover,
+.rawx-sb-sec-item.selected {
+  border-color: #facc15;
+  transform: translateX(3px);
+}
+
+.rawx-sb-sec-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #e4e4e7;
+}
+
+.rawx-sb-canvas-wrap {
+  background: #040406;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+}
+
+.rawx-sb-canvas {
+  width: 100%;
+  max-width: 1200px;
+  background: #07070b;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.rawx-sb-canvas.is-tablet { max-width: 768px; }
+.rawx-sb-canvas.is-mobile { max-width: 390px; }
+
+.rawx-sb-block {
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  transition: border-color 0.22s ease;
+}
+
+.rawx-sb-block:hover {
+  border-color: rgba(250, 204, 21, 0.5);
+}
+
+.rawx-sb-block-hud {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.rawx-sb-block:hover .rawx-sb-block-hud {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rawx-sb-hero-stage {
+  position: relative;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem;
+}
+
+.rawx-sb-hero-stage video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  opacity: 0.58;
+}
+
+.rawx-sb-hero-overlay {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.rawx-sb-hero-title {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  line-height: 1.02;
+  background: linear-gradient(95deg, #ffffff 0%, #fda4af 50%, #facc15 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rawx-sb-prod-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.75rem;
+  padding: 1.1rem;
+}
+
+.rawx-sb-prod-card {
+  position: relative;
+  background: #0c0c12;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  transition: transform 0.24s ease, border-color 0.24s ease;
+}
+
+.rawx-sb-prod-card:hover {
+  transform: translateY(-3px);
+  border-color: #facc15;
+}
+
+.rawx-sb-prod-media {
+  height: 210px;
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  display: block;
+}
+
+.rawx-sb-prod-meta {
+  padding: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.rawx-sb-sku {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #f4f4f5;
+}
+
+.rawx-sb-price {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #facc15;
+}
+
+.rawx-sb-json-box {
+  width: 100%;
+  min-height: 170px;
+  background: #050508;
+  color: #fda4af;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 0.6rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  resize: vertical;
+}
+
+.rawx-sb-drawer {
+  position: fixed;
+  top: 54px;
+  right: 0;
+  bottom: 0;
+  width: min(340px, 92vw);
+  background: #09090f;
+  border-left: 1px solid #facc15;
+  z-index: 80;
+  padding: 1rem;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.rawx-sb-drawer.open {
+  display: flex;
+}
