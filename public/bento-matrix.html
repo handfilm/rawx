@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAWx — Bento Matrix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800;900&family=Syne:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/rawx-root/bento-matrix.css" />
+  <link rel="stylesheet" href="/rawx-root/massive-governor.css" />
+  <link rel="stylesheet" href="/rawx-root/all-pages-vibe.css" />
+</head>
+<body>
+  <div class="rawx-bm-shell">
+    <header class="rawx-bm-head">
+      <div class="rawx-bm-controls">
+        <span class="rawx-bm-brand">RAWx</span>
+        <button type="button" id="rawx-bm-shuffle" class="rawx-bm-btn" title="Shuffle" aria-label="Shuffle">↻</button>
+        <button type="button" id="rawx-bm-push" class="rawx-bm-btn active" title="Send to Builder" aria-label="Send to Builder">⚡</button>
+        <button type="button" id="rawx-bm-export" class="rawx-bm-btn" title="Export JSON" aria-label="Export JSON">↓</button>
+      </div>
+      <span class="rawx-bm-arch">ARCH // RAKIB HIMON</span>
+    </header>
+
+    <main class="rawx-bm-grid" id="rawx-bm-grid"></main>
+  </div>
+
+  <script>
+    (function () {
+      const CELLS = [
+        { span: "is-wide is-tall", step: 1,   glyph: "◈" },
+        { span: "",               step: 200, glyph: "▶" },
+        { span: "",               step: 30,  glyph: "↻" },
+        { span: "is-tall",        step: 137, glyph: "⚡" },
+        { span: "",               step: 89,  glyph: "✦" },
+        { span: "is-wide",        step: 241, glyph: "◎" }
+      ];
+
+      let videos = [];
+      let cursor = 0;
+      let matrixItems = [];
+
+      function pickVid(step) {
+        if (!videos.length) return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
+        cursor = (cursor + step + 23) % videos.length;
+        return videos[cursor];
+      }
+
+      function renderBento() {
+        const host = document.getElementById("rawx-bm-grid");
+        if (!host) return;
+        matrixItems = [];
+
+        host.innerHTML = CELLS.map((c, idx) => {
+          const src = pickVid(c.step);
+          matrixItems.push({ slot: idx + 1, span: c.span || "1x1", step: c.step, src });
+          return `
+            <div class="rawx-bm-cell ${c.span}" data-bm-step="${c.step}" title="RAWx">
+              <video autoplay muted loop playsinline preload="metadata" src="${src}"></video>
+              <span class="rawx-bm-cue">${c.glyph}</span>
+            </div>
+          `;
+        }).join("");
+
+        host.querySelectorAll(".rawx-bm-cell").forEach((cell, idx) => {
+          cell.addEventListener("mouseenter", () => {
+            const v = cell.querySelector("video");
+            const st = Number(cell.getAttribute("data-bm-step") || 30);
+            if (v && videos.length > 1) {
+              const nextSrc = pickVid(st);
+              v.src = nextSrc;
+              v.play().catch(() => {});
+              if (matrixItems[idx]) matrixItems[idx].src = nextSrc;
+            }
+          });
+        });
+      }
+
+      document.getElementById("rawx-bm-shuffle").addEventListener("click", renderBento);
+
+      document.getElementById("rawx-bm-push").addEventListener("click", () => {
+        const schema = {
+          engine: "RAWx-Section-OS",
+          currency: "USD",
+          sections: matrixItems.slice(0, 4).map((m, idx) => ({
+            id: "bm-" + (idx + 1),
+            type: idx === 0 ? "hero" : (idx % 2 === 0 ? "drop" : "theater"),
+            title: "RAWx // BENTO 0" + (idx + 1),
+            step: m.step
+          }))
+        };
+        try {
+          localStorage.setItem("rawx_active_schema_v1", JSON.stringify(schema));
+        } catch (e) {}
+        window.location.href = "/store-builder.html";
+      });
+
+      document.getElementById("rawx-bm-export").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ brand: "RAWx", mode: "bento-matrix", cells: matrixItems }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "rawx-bento-matrix.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      fetch("/rawx-root/media-manifest.json?v=" + Date.now())
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (d && Array.isArray(d.videos)) videos = d.videos; })
+        .catch(() => {})
+        .finally(renderBento);
+    })();
+  </script>
+  <script defer src="/rawx-root/massive-governor.js"></script>
+  <script defer src="/rawx-root/all-pages-healer.js"></script>
+</body>
+</html>
