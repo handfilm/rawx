@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAWx — Snapshots</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800;900&family=Syne:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/rawx-root/snapshot-vault.css" />
+  <link rel="stylesheet" href="/rawx-root/massive-governor.css" />
+  <link rel="stylesheet" href="/rawx-root/all-pages-vibe.css" />
+</head>
+<body>
+  <div class="rawx-sv-shell">
+    <header class="rawx-sv-head">
+      <div class="rawx-sv-controls">
+        <span class="rawx-sv-brand">RAWx</span>
+        <button type="button" id="rawx-sv-capture" class="rawx-sv-btn active" title="Capture Snapshot" aria-label="Capture Snapshot">+</button>
+        <button type="button" id="rawx-sv-shuffle" class="rawx-sv-btn" title="Shuffle" aria-label="Shuffle">↻</button>
+        <button type="button" id="rawx-sv-export" class="rawx-sv-btn" title="Export JSON" aria-label="Export JSON">↓</button>
+      </div>
+      <span class="rawx-sv-arch">ARCH // RAKIB HIMON</span>
+    </header>
+
+    <main class="rawx-sv-grid" id="rawx-sv-list"></main>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "rawx_snapshots_v1";
+      const STEPS = [1, 200, 30, 137, 89, 241];
+      let videos = [];
+      let cursor = 0;
+
+      const DEFAULT_SNAPS = [
+        {
+          id: "snap-01",
+          tag: "SNAP // 01",
+          step: 1,
+          schema: {
+            engine: "RAWx-Section-OS",
+            currency: "USD",
+            sections: [
+              { id: "s1", type: "hero", title: "RAWx // SNAP 01", step: 1 },
+              { id: "s2", type: "drop", title: "DROP // SNAP 01", step: 200 }
+            ]
+          }
+        },
+        {
+          id: "snap-02",
+          tag: "SNAP // 02",
+          step: 200,
+          schema: {
+            engine: "RAWx-Section-OS",
+            currency: "EUR",
+            sections: [
+              { id: "s3", type: "theater", title: "THEATER // SNAP 02", step: 200 },
+              { id: "s4", type: "spec", title: "SPEC // SNAP 02", step: 30 }
+            ]
+          }
+        }
+      ];
+
+      function loadSnaps() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        } catch (e) {}
+        return DEFAULT_SNAPS.slice();
+      }
+
+      function saveSnaps(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      let snaps = loadSnaps();
+
+      function pickVid(step) {
+        if (!videos.length) return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
+        cursor = (cursor + step + 19) % videos.length;
+        return videos[cursor];
+      }
+
+      function renderList() {
+        const host = document.getElementById("rawx-sv-list");
+        if (!host) return;
+        host.innerHTML = snaps.map((sn, idx) => `
+          <article class="rawx-sv-card" data-snap-idx="${idx}" title="${sn.tag}">
+            <video autoplay muted loop playsinline preload="metadata" src="${pickVid(sn.step || 30)}"></video>
+            <div class="rawx-sv-top">
+              <span>${sn.tag}</span>
+              <div style="display:flex;gap:5px;">
+                <button type="button" class="rawx-sv-btn" data-restore="${idx}" title="Restore to Builder" aria-label="Restore to Builder">⚡</button>
+                <button type="button" class="rawx-sv-btn" data-remove="${idx}" title="Delete" aria-label="Delete">✕</button>
+              </div>
+            </div>
+            <div class="rawx-sv-code">${(sn.schema && sn.schema.currency) || "USD"} · ${(sn.schema && sn.schema.sections && sn.schema.sections.length) || 2}</div>
+          </article>
+        `).join("");
+
+        host.querySelectorAll("[data-restore]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const i = Number(btn.getAttribute("data-restore"));
+            if (snaps[i] && snaps[i].schema) {
+              try {
+                localStorage.setItem("rawx_active_schema_v1", JSON.stringify(snaps[i].schema));
+              } catch (e) {}
+              window.location.href = "/store-builder.html";
+            }
+          });
+        });
+
+        host.querySelectorAll("[data-remove]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const i = Number(btn.getAttribute("data-remove"));
+            snaps.splice(i, 1);
+            if (!snaps.length) snaps = DEFAULT_SNAPS.slice();
+            saveSnaps(snaps);
+            renderList();
+          });
+        });
+      }
+
+      document.getElementById("rawx-sv-capture").addEventListener("click", () => {
+        let currentSchema = DEFAULT_SNAPS[0].schema;
+        try {
+          const active = JSON.parse(localStorage.getItem("rawx_active_schema_v1") || "null");
+          if (active && Array.isArray(active.sections)) currentSchema = active;
+        } catch (e) {}
+        const step = STEPS[snaps.length % STEPS.length];
+        snaps.unshift({
+          id: "snap-" + Date.now(),
+          tag: "SNAP // " + String(snaps.length + 1).padStart(2, "0"),
+          step,
+          schema: currentSchema
+        });
+        saveSnaps(snaps);
+        renderList();
+      });
+
+      document.getElementById("rawx-sv-shuffle").addEventListener("click", renderList);
+
+      document.getElementById("rawx-sv-export").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ brand: "RAWx", snapshots: snaps }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "rawx-snapshots.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      fetch("/rawx-root/media-manifest.json?v=" + Date.now())
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (d && Array.isArray(d.videos)) videos = d.videos; })
+        .catch(() => {})
+        .finally(renderList);
+    })();
+  </script>
+  <script defer src="/rawx-root/massive-governor.js"></script>
+  <script defer src="/rawx-root/all-pages-healer.js"></script>
+</body>
+</html>
