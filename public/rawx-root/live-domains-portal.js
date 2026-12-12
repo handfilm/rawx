@@ -1,10 +1,8 @@
 ﻿(function () {
-  window.__RAWX_LIVE_PORTAL_FAST__ = true;
+  if (window.__RAWX_LIVE_PORTAL_V18__) return;
+  window.__RAWX_LIVE_PORTAL_V18__ = true;
 
-  // EXACT EXTERNAL DOMAINS — SORTED BY PAGE SCALE (BIG FLAGSHIP DOMAINS FIRST)
-  // Edit URLs anytime in one place; opens inside native stage with instant BACK button
   const LIVE_DOMAINS = [
-    // 1. BIG FLAGSHIP DOMAINS (SORTED LARGEST FIRST)
     { group: "FLAGSHIP DOMAINS", label: "HANDS & HEAD",     tag: "MAIN",   big: true,  url: "https://handsandhead.com" },
     { group: "FLAGSHIP DOMAINS", label: "RAWx MASSIVE HUB", tag: "CORE",   big: true,  url: "https://rawx.handsandhead.com" },
     { group: "FLAGSHIP DOMAINS", label: "LINGERIE DOMAIN",  tag: "BIG",    big: true,  url: "https://lingerie.handsandhead.com" },
@@ -14,13 +12,11 @@
     { group: "FLAGSHIP DOMAINS", label: "SHOP D2C",         tag: "STORE",  big: false, url: "https://shop.handsandhead.com" },
     { group: "FLAGSHIP DOMAINS", label: "ARUTEMIKA",        tag: "EXPORT", big: false, url: "https://arutemika.com" },
 
-    // 2. RAWx WINGS DOMAINS
     { group: "RAWx WINGS",       label: "HARNESS",          tag: "WING",   big: true,  url: "https://harness.handsandhead.com" },
     { group: "RAWx WINGS",       label: "LEATHER",          tag: "WING",   big: true,  url: "https://leather.handsandhead.com" },
     { group: "RAWx WINGS",       label: "JACKET",           tag: "WING",   big: true,  url: "https://jacket.handsandhead.com" },
     { group: "RAWx WINGS",       label: "BRACELETS",        tag: "WING",   big: true,  url: "https://bracelets.handsandhead.com" },
 
-    // 3. AI, STORYBOARD & PLATFORM DOMAINS
     { group: "AI & PLATFORMS",   label: "STORYBOARD",       tag: "CINEMA", big: true,  url: "https://storyboard.handsandhead.com" },
     { group: "AI & PLATFORMS",   label: "CUE",              tag: "AI",     big: false, url: "https://cue.handsandhead.com" },
     { group: "AI & PLATFORMS",   label: "GAPCUT",           tag: "AI",     big: false, url: "https://gapcut.handsandhead.com" },
@@ -30,35 +26,31 @@
     { group: "AI & PLATFORMS",   label: "BOT GATEWAY",      tag: "AUTO",   big: false, url: "https://bot.handsandhead.com" }
   ];
 
-  function mountPortal() {
+  function buildUI() {
     if (!document.body) return;
 
-    Array.from(document.querySelectorAll("#rawx-live-nav-wrap")).slice(1).forEach((n) => n.remove());
-    Array.from(document.querySelectorAll("#rawx-live-dropdown")).slice(1).forEach((n) => n.remove());
-    Array.from(document.querySelectorAll("#rawx-live-native-stage")).slice(1).forEach((n) => n.remove());
+    Array.from(document.querySelectorAll("#rawx-live-nav-wrap, #rawx-live-dropdown, #rawx-live-native-stage")).forEach((el) => el.remove());
 
-    let navWrap = document.getElementById("rawx-live-nav-wrap");
-    if (!navWrap) {
-      navWrap = document.createElement("div");
-      navWrap.id = "rawx-live-nav-wrap";
-      navWrap.className = "rawx-live-nav-wrap";
-      navWrap.innerHTML = `
-        <button type="button" id="rawx-live-trigger" aria-expanded="false" title="Live External Domains">
-          <span class="rawx-live-dot"></span>
-          <span>LIVE</span>
-          <span>▾</span>
-        </button>
-      `;
-      const header = document.querySelector("header") || document.querySelector("nav");
-      const archBtn = header
-        ? Array.from(header.querySelectorAll("button, a")).find((el) => /architect/i.test((el.textContent || "").trim()))
-        : null;
-      if (archBtn && archBtn.parentElement) archBtn.parentElement.appendChild(navWrap);
-      else if (header) header.appendChild(navWrap);
-      else {
-        navWrap.style.cssText = "position:fixed;top:14px;right:84px;z-index:2147483640;";
-        document.body.appendChild(navWrap);
-      }
+    const navWrap = document.createElement("div");
+    navWrap.id = "rawx-live-nav-wrap";
+    navWrap.className = "rawx-live-nav-wrap";
+    navWrap.innerHTML = `
+      <button type="button" id="rawx-live-trigger" aria-expanded="false">
+        <span class="rawx-live-dot"></span>
+        <span>LIVE</span>
+        <span>▾</span>
+      </button>
+    `;
+
+    const header = document.querySelector("header") || document.querySelector("nav");
+    const archBtn = header
+      ? Array.from(header.querySelectorAll("button, a")).find((el) => /architect/i.test((el.textContent || "").trim()))
+      : null;
+    if (archBtn && archBtn.parentElement) archBtn.parentElement.appendChild(navWrap);
+    else if (header) header.appendChild(navWrap);
+    else {
+      navWrap.style.cssText = "position:fixed;top:14px;right:84px;z-index:2147483640;";
+      document.body.appendChild(navWrap);
     }
 
     const groups = {};
@@ -67,23 +59,12 @@
       groups[d.group].push(d);
     });
 
-    let dropdown = document.getElementById("rawx-live-dropdown");
-    if (!dropdown) {
-      dropdown = document.createElement("div");
-      dropdown.id = "rawx-live-dropdown";
-      document.body.appendChild(dropdown);
-    }
-
+    const dropdown = document.createElement("div");
+    dropdown.id = "rawx-live-dropdown";
     dropdown.innerHTML = `
       <div class="rawx-ld-head">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span class="rawx-ld-title">LIVE EXTERNAL DOMAINS // NATIVE VIEWPORT</span>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:#facc15;">SORTED BY PAGE SCALE</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:rgba(244,244,245,0.45);">ARCH // RAKIB HIMON</span>
-          <button type="button" id="rawx-ld-close" class="rawx-lns-pill" title="Close">✕</button>
-        </div>
+        <span class="rawx-ld-title">LIVE EXTERNAL DOMAINS // NATIVE VIEWPORT</span>
+        <button type="button" id="rawx-ld-close" class="rawx-lns-pill">✕</button>
       </div>
       <div class="rawx-ld-groups">
         ${Object.keys(groups).map((gName) => `
@@ -102,61 +83,67 @@
         `).join("")}
       </div>
     `;
+    document.body.appendChild(dropdown);
 
-    let stage = document.getElementById("rawx-live-native-stage");
-    if (!stage) {
-      stage = document.createElement("div");
-      stage.id = "rawx-live-native-stage";
-      document.body.appendChild(stage);
-    }
-
+    const stage = document.createElement("div");
+    stage.id = "rawx-live-native-stage";
     stage.innerHTML = `
       <div class="rawx-lns-bar">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="rawx-lns-back" class="rawx-lns-back" title="Back to RAWx">← BACK</button>
-          <select id="rawx-lns-select" class="rawx-lns-select" aria-label="Switch Live Domain">
+          <button type="button" id="rawx-lns-back" class="rawx-lns-back">← BACK</button>
+          <select id="rawx-lns-select" class="rawx-lns-select" aria-label="Select Live Domain">
             ${LIVE_DOMAINS.map((d) => `<option value="${d.url}">${d.label} — ${d.url.replace(/^https?:\/\//, "")}</option>`).join("")}
           </select>
           <span id="rawx-lns-status" style="font-family:'JetBrains Mono',monospace;font-size:0.64rem;color:#facc15;">READY</span>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
-          <button type="button" id="rawx-lns-reload" class="rawx-lns-pill" title="Reload">↻</button>
-          <a id="rawx-lns-ext" href="https://lingerie.handsandhead.com" target="_blank" rel="noopener" class="rawx-lns-pill" title="Open in New Tab">↗ TAB</a>
-          <button type="button" id="rawx-lns-close" class="rawx-lns-pill" title="Close (Esc)">✕</button>
+          <a id="rawx-lns-ext" href="https://lingerie.handsandhead.com" target="_blank" rel="noopener" class="rawx-lns-pill">↗ DIRECT</a>
+          <button type="button" id="rawx-lns-close" class="rawx-lns-pill">✕</button>
         </div>
       </div>
       <div class="rawx-lns-frame-wrap">
-        <iframe id="rawx-lns-iframe" title="Live Domain Native Viewport" allow="autoplay; fullscreen; clipboard-read; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe id="rawx-lns-iframe" title="Live Domain Native Viewport" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div id="rawx-lns-card" style="display:none;position:absolute;inset:0;background:#050507;color:#ffffff;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:24px;text-align:center;">
+          <div id="rawx-lns-card-title" style="font-family:'Syne',sans-serif;font-weight:900;font-size:1.6rem;color:#facc15;"></div>
+          <div id="rawx-lns-card-host" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:#fda4af;"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+            <a id="rawx-lns-card-open" href="#" target="_blank" rel="noopener" class="rawx-lns-back">OPEN DIRECT ↗</a>
+            <button type="button" id="rawx-lns-card-back" class="rawx-lns-pill">← BACK</button>
+          </div>
+        </div>
       </div>
     `;
+    document.body.appendChild(stage);
   }
 
-  function setDropdownOpen(open) {
+  function setDropdown(open) {
     const dd = document.getElementById("rawx-live-dropdown");
     const tr = document.getElementById("rawx-live-trigger");
     if (!dd) return;
-    if (open) {
-      dd.classList.add("is-open");
-      dd.style.setProperty("display", "flex", "important");
-      if (tr) tr.setAttribute("aria-expanded", "true");
-    } else {
-      dd.classList.remove("is-open");
-      dd.style.setProperty("display", "none", "important");
-      if (tr) tr.setAttribute("aria-expanded", "false");
-    }
+    dd.classList.toggle("is-open", open);
+    dd.style.setProperty("display", open ? "flex" : "none", "important");
+    if (tr) tr.setAttribute("aria-expanded", open ? "true" : "false");
   }
 
-  function openNativeStage(url) {
-    setDropdownOpen(false);
+  function openStage(url, label) {
+    setDropdown(false);
     const stage = document.getElementById("rawx-live-native-stage");
     const iframe = document.getElementById("rawx-lns-iframe");
     const select = document.getElementById("rawx-lns-select");
-    const extLink = document.getElementById("rawx-lns-ext");
-    const statusEl = document.getElementById("rawx-lns-status");
+    const ext = document.getElementById("rawx-lns-ext");
+    const status = document.getElementById("rawx-lns-status");
+    const card = document.getElementById("rawx-lns-card");
+    const cardTitle = document.getElementById("rawx-lns-card-title");
+    const cardHost = document.getElementById("rawx-lns-card-host");
+    const cardOpen = document.getElementById("rawx-lns-card-open");
 
     if (select) select.value = url;
-    if (extLink) extLink.setAttribute("href", url);
-    if (statusEl) statusEl.textContent = "OPENING " + url.replace(/^https?:\/\//, "");
+    if (ext) ext.setAttribute("href", url);
+    if (cardTitle) cardTitle.textContent = label || "LIVE DOMAIN";
+    if (cardHost) cardHost.textContent = url;
+    if (cardOpen) cardOpen.setAttribute("href", url);
+    if (card) card.style.display = "none";
+    if (status) status.textContent = "LOADING // " + url.replace(/^https?:\/\//, "");
 
     if (stage) {
       stage.classList.add("is-open");
@@ -164,94 +151,74 @@
     }
 
     if (iframe) {
-      iframe.onload = () => {
-        if (statusEl) statusEl.textContent = "LIVE // " + url.replace(/^https?:\/\//, "");
-      };
       iframe.src = url;
     }
   }
 
-  function closeNativeStage() {
+  function closeStage() {
     const stage = document.getElementById("rawx-live-native-stage");
     const iframe = document.getElementById("rawx-lns-iframe");
     if (stage) {
       stage.classList.remove("is-open");
       stage.style.setProperty("display", "none", "important");
     }
-    if (iframe) {
-      iframe.onload = null;
-      iframe.src = "about:blank";
-    }
+    if (iframe) iframe.src = "about:blank";
   }
 
-  // Capture-phase click handling so nothing can block or swallow clicks
-  document.addEventListener("click", (e) => {
+  window.addEventListener("click", (e) => {
     const target = e.target;
     if (!target || typeof target.closest !== "function") return;
 
     if (target.closest("#rawx-live-trigger")) {
       e.preventDefault();
-      e.stopPropagation();
       const dd = document.getElementById("rawx-live-dropdown");
       const open = !(dd && dd.classList.contains("is-open"));
-      setDropdownOpen(open);
+      setDropdown(open);
       return;
     }
 
-    const itemBtn = target.closest("[data-live-url]");
-    if (itemBtn) {
+    const domainBtn = target.closest("[data-live-url]");
+    if (domainBtn) {
       e.preventDefault();
-      e.stopPropagation();
-      const u = itemBtn.getAttribute("data-live-url");
-      if (u) openNativeStage(u);
+      openStage(domainBtn.getAttribute("data-live-url"), domainBtn.getAttribute("data-live-label"));
       return;
     }
 
     if (target.closest("#rawx-ld-close")) {
       e.preventDefault();
-      e.stopPropagation();
-      setDropdownOpen(false);
+      setDropdown(false);
       return;
     }
 
-    if (target.closest("#rawx-lns-back, #rawx-lns-close")) {
+    if (target.closest("#rawx-lns-back, #rawx-lns-close, #rawx-lns-card-back")) {
       e.preventDefault();
-      e.stopPropagation();
-      closeNativeStage();
-      return;
-    }
-
-    if (target.closest("#rawx-lns-reload")) {
-      e.preventDefault();
-      e.stopPropagation();
-      const sel = document.getElementById("rawx-lns-select");
-      if (sel && sel.value) openNativeStage(sel.value);
+      closeStage();
       return;
     }
 
     const dd = document.getElementById("rawx-live-dropdown");
     const nw = document.getElementById("rawx-live-nav-wrap");
     if (dd && dd.classList.contains("is-open") && !dd.contains(target) && (!nw || !nw.contains(target))) {
-      setDropdownOpen(false);
+      setDropdown(false);
     }
   }, true);
 
-  document.addEventListener("change", (e) => {
+  window.addEventListener("change", (e) => {
     if (e.target && e.target.id === "rawx-lns-select" && e.target.value) {
-      openNativeStage(e.target.value);
+      openStage(e.target.value, e.target.options[e.target.selectedIndex].text);
     }
   }, true);
 
-  document.addEventListener("keydown", (e) => {
+  window.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      setDropdownOpen(false);
-      closeNativeStage();
+      setDropdown(false);
+      closeStage();
     }
   }, true);
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mountPortal, { once: true });
+    document.addEventListener("DOMContentLoaded", buildUI, { once: true });
   } else {
-    mountPortal();
+    buildUI();
   }
 })();
