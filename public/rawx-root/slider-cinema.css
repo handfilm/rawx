@@ -1,0 +1,394 @@
+﻿/* RAWx Slider-Only Sections — Zero Italics, Low Text, GPU Motion & Icon-Only Hover */
+* {
+  font-style: normal !important;
+  box-sizing: border-box;
+}
+
+@keyframes rawxMarqueeLeft {
+  0%   { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes rawxMarqueeRight {
+  0%   { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.rawx-sl-shell {
+  min-height: 100vh;
+  background: #050507;
+  color: #f4f4f5;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  padding: clamp(0.85rem, 2.5vw, 2.1rem);
+  padding-bottom: 6.5rem;
+  overflow-x: hidden;
+}
+
+.rawx-sl-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(9, 9, 15, 0.92);
+  backdrop-filter: blur(12px);
+}
+
+.rawx-sl-brand {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  letter-spacing: -0.02em;
+  background: linear-gradient(95deg, #ffffff 0%, #fda4af 52%, #facc15 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rawx-sl-arch {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: rgba(244, 244, 245, 0.42);
+}
+
+.rawx-sl-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rawx-sl-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.5);
+  background: #111119;
+  color: #facc15;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
+}
+
+.rawx-sl-btn:hover,
+.rawx-sl-btn.is-hot {
+  transform: translateY(-2px) scale(1.07);
+  background: #e11d48;
+  color: #ffffff;
+  border-color: #facc15;
+}
+
+.rawx-sl-stream {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.25rem, 2.8vw, 2.1rem);
+  margin-top: 1.35rem;
+}
+
+.rawx-sl-sec {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: #08080d;
+  padding: clamp(0.75rem, 1.6vw, 1.15rem);
+}
+
+.rawx-sl-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: #facc15;
+}
+
+/* 01: CINEMA SNAP FILMSTRIP */
+.rawx-snap-track {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.rawx-snap-track::-webkit-scrollbar { display: none; }
+
+.rawx-snap-slide {
+  flex: 0 0 min(82%, 860px);
+  height: clamp(300px, 46vh, 520px);
+  scroll-snap-align: start;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0c0c13;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+  transition: border-color 0.25s ease;
+}
+
+.rawx-snap-slide:hover { border-color: #facc15; }
+
+/* 02: 3D PERSPECTIVE COVERFLOW */
+.rawx-cf-stage {
+  position: relative;
+  height: clamp(330px, 48vh, 520px);
+  perspective: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.rawx-cf-item {
+  position: absolute;
+  width: min(64%, 560px);
+  height: 90%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0b0b12;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+  cursor: pointer;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, border-color 0.25s ease;
+}
+
+.rawx-cf-item.is-center {
+  z-index: 5;
+  opacity: 1;
+  border-color: #facc15;
+  transform: translate3d(0, 0, 40px) rotateY(0deg) scale(1);
+}
+
+.rawx-cf-item.is-left {
+  z-index: 3;
+  opacity: 0.62;
+  transform: translate3d(-54%, 0, -90px) rotateY(22deg) scale(0.86);
+}
+
+.rawx-cf-item.is-right {
+  z-index: 3;
+  opacity: 0.62;
+  transform: translate3d(54%, 0, -90px) rotateY(-22deg) scale(0.86);
+}
+
+.rawx-cf-item.is-far {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 0, -220px) scale(0.7);
+}
+
+/* 03: DUAL COUNTER-GLIDE KINETIC RAILS */
+.rawx-rail-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  overflow: hidden;
+}
+
+.rawx-rail-row {
+  display: flex;
+  width: max-content;
+  gap: 0.65rem;
+}
+
+.rawx-rail-row.dir-left  { animation: rawxMarqueeLeft 32s linear infinite; }
+.rawx-rail-row.dir-right { animation: rawxMarqueeRight 36s linear infinite; }
+.rawx-rail-row:hover     { animation-play-state: paused; }
+
+.rawx-rail-card {
+  width: clamp(220px, 26vw, 340px);
+  height: clamp(190px, 24vh, 270px);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0b0b12;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
+}
+
+.rawx-rail-card:hover {
+  transform: scale(1.04);
+  border-color: #facc15;
+  z-index: 4;
+}
+
+/* 04: SPLIT-WIPE CURTAIN COMPARISON SLIDER */
+.rawx-wipe-box {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 48vh, 540px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #0a0a10;
+  user-select: none;
+}
+
+.rawx-wipe-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.rawx-wipe-top {
+  clip-path: inset(0 50% 0 0);
+}
+
+.rawx-wipe-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: #facc15;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.rawx-wipe-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: #e11d48;
+  border: 2px solid #facc15;
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+}
+
+.rawx-wipe-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 8;
+  margin: 0;
+}
+
+/* 05: LAYERED DECK CAROUSEL */
+.rawx-deck-stage {
+  position: relative;
+  height: clamp(320px, 46vh, 500px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rawx-deck-card {
+  position: absolute;
+  width: min(86%, 780px);
+  height: 92%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0b0b12;
+  overflow: hidden;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, border-color 0.25s ease;
+}
+
+.rawx-deck-card[data-pos="0"] {
+  z-index: 4;
+  opacity: 1;
+  border-color: #facc15;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.rawx-deck-card[data-pos="1"] {
+  z-index: 3;
+  opacity: 0.65;
+  transform: translate3d(26px, 12px, 0) scale(0.95);
+}
+
+.rawx-deck-card[data-pos="2"] {
+  z-index: 2;
+  opacity: 0.38;
+  transform: translate3d(52px, 24px, 0) scale(0.9);
+}
+
+.rawx-deck-card[data-pos="3"] {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-40px, 0, 0) scale(0.88);
+}
+
+/* Shared Slide Media & Minimal Typography */
+.rawx-sl-vid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  opacity: 0.64;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.rawx-snap-slide:hover .rawx-sl-vid,
+.rawx-cf-item:hover .rawx-sl-vid,
+.rawx-rail-card:hover .rawx-sl-vid,
+.rawx-deck-card:hover .rawx-sl-vid {
+  opacity: 0.96;
+  transform: scale(1.05);
+}
+
+.rawx-sl-overlay-top,
+.rawx-sl-overlay-bot {
+  position: relative;
+  z-index: 3;
+}
+
+.rawx-sl-overlay-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  color: #facc15;
+}
+
+.rawx-sl-title {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.1rem, 2.1vw, 1.65rem);
+  line-height: 1.04;
+  color: #ffffff;
+}
+
+.rawx-sl-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: #fda4af;
+}

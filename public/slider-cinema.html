@@ -1,0 +1,331 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAWx — Slider Cinema</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800;900&family=Syne:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/rawx-root/slider-cinema.css" />
+  <link rel="stylesheet" href="/rawx-root/massive-governor.css" />
+  <link rel="stylesheet" href="/rawx-root/all-pages-vibe.css" />
+</head>
+<body>
+  <div class="rawx-sl-shell">
+    <header class="rawx-sl-bar">
+      <div class="rawx-sl-actions">
+        <span class="rawx-sl-brand">RAWx</span>
+        <button type="button" id="rawx-sl-shuffle" class="rawx-sl-btn" title="Shuffle All Sliders" aria-label="Shuffle All Sliders">↻</button>
+        <button type="button" id="rawx-sl-push" class="rawx-sl-btn is-hot" title="Send Sliders to Builder" aria-label="Send Sliders to Builder">⚡</button>
+        <button type="button" id="rawx-sl-export" class="rawx-sl-btn" title="Export Slider JSON" aria-label="Export Slider JSON">↓</button>
+      </div>
+      <span class="rawx-sl-arch">ARCH // RAKIB HIMON</span>
+    </header>
+
+    <main class="rawx-sl-stream">
+      <!-- 01: CINEMA SNAP FILMSTRIP -->
+      <section class="rawx-sl-sec">
+        <div class="rawx-sl-sec-head">
+          <span>01 // SNAP FILMSTRIP</span>
+          <div class="rawx-sl-actions">
+            <button type="button" id="snap-prev" class="rawx-sl-btn" title="Previous Slide" aria-label="Previous Slide">←</button>
+            <button type="button" id="snap-next" class="rawx-sl-btn" title="Next Slide" aria-label="Next Slide">→</button>
+          </div>
+        </div>
+        <div class="rawx-snap-track" id="rawx-snap-track"></div>
+      </section>
+
+      <!-- 02: 3D PERSPECTIVE COVERFLOW -->
+      <section class="rawx-sl-sec">
+        <div class="rawx-sl-sec-head">
+          <span>02 // 3D COVERFLOW</span>
+          <div class="rawx-sl-actions">
+            <button type="button" id="cf-prev" class="rawx-sl-btn" title="Rotate Left" aria-label="Rotate Left">←</button>
+            <button type="button" id="cf-next" class="rawx-sl-btn" title="Rotate Right" aria-label="Rotate Right">→</button>
+          </div>
+        </div>
+        <div class="rawx-cf-stage" id="rawx-cf-stage"></div>
+      </section>
+
+      <!-- 03: DUAL COUNTER-GLIDE KINETIC RAILS -->
+      <section class="rawx-sl-sec">
+        <div class="rawx-sl-sec-head">
+          <span>03 // COUNTER-GLIDE RAILS</span>
+          <span>◈</span>
+        </div>
+        <div class="rawx-rail-wrap">
+          <div class="rawx-rail-row dir-left" id="rawx-rail-top"></div>
+          <div class="rawx-rail-row dir-right" id="rawx-rail-bot"></div>
+        </div>
+      </section>
+
+      <!-- 04: SPLIT-WIPE CURTAIN COMPARISON SLIDER -->
+      <section class="rawx-sl-sec">
+        <div class="rawx-sl-sec-head">
+          <span>04 // SPLIT-WIPE CURTAIN</span>
+          <button type="button" id="wipe-swap" class="rawx-sl-btn" title="Swap Reels" aria-label="Swap Reels">↻</button>
+        </div>
+        <div class="rawx-wipe-box" id="rawx-wipe-box">
+          <div class="rawx-wipe-layer">
+            <video class="rawx-sl-vid" id="wipe-vid-b" autoplay muted loop playsinline preload="metadata" style="opacity:0.92;"></video>
+          </div>
+          <div class="rawx-wipe-layer rawx-wipe-top" id="rawx-wipe-top">
+            <video class="rawx-sl-vid" id="wipe-vid-a" autoplay muted loop playsinline preload="metadata" style="opacity:0.92;"></video>
+          </div>
+          <div class="rawx-wipe-divider" id="rawx-wipe-divider">
+            <span class="rawx-wipe-knob">↔</span>
+          </div>
+          <input type="range" min="5" max="95" value="50" id="rawx-wipe-range" class="rawx-wipe-range" aria-label="Wipe Comparison" />
+        </div>
+      </section>
+
+      <!-- 05: KINETIC STACKED DECK CAROUSEL -->
+      <section class="rawx-sl-sec">
+        <div class="rawx-sl-sec-head">
+          <span>05 // STACKED DECK</span>
+          <button type="button" id="deck-next" class="rawx-sl-btn" title="Next Card" aria-label="Next Card">→</button>
+        </div>
+        <div class="rawx-deck-stage" id="rawx-deck-stage"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const STEPS = [1, 200, 30, 137, 89, 241];
+      const LABELS = [
+        { code: "SLIDE // 01", title: "RAWx ATELIER",    sub: "ZERO DEVIATION" },
+        { code: "SLIDE // 02", title: "ORTHODOX RAW",    sub: "অর্থোডক্স র · ऑर्थोडॉक्स रॉ" },
+        { code: "SLIDE // 03", title: "CURVES & CRACKS", sub: "SECOND-SKIN" },
+        { code: "SLIDE // 04", title: "THONG & GARTER",  sub: "TENSION STRAP" },
+        { code: "SLIDE // 05", title: "HIDE & 316L",     sub: "VEG-TAN MONOLITH" }
+      ];
+
+      let videos = [];
+      let cursor = 0;
+      let cfIndex = 1;
+      let deckOffset = 0;
+
+      function extractHubVideos(manifest) {
+        const list = [];
+        const seen = new Set();
+        function addUrl(u) {
+          if (typeof u === "string" && u.trim() && !seen.has(u.trim())) {
+            seen.add(u.trim());
+            list.push(u.trim());
+          }
+        }
+        if (manifest) {
+          if (Array.isArray(manifest.videos)) manifest.videos.forEach(addUrl);
+          Object.values(manifest).forEach((val) => {
+            if (Array.isArray(val)) {
+              val.forEach((item) => {
+                if (typeof item === "string" && /\.(mp4|webm|mov|m4v)(\?|$)/i.test(item)) addUrl(item);
+                else if (item && typeof item === "object") {
+                  const candidate = item.src || item.url || item.video;
+                  if (typeof candidate === "string") addUrl(candidate);
+                }
+              });
+            }
+          });
+        }
+        return list;
+      }
+
+      function pickVid(step) {
+        if (!videos.length) return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
+        cursor = (cursor + step + 19) % videos.length;
+        return videos[cursor];
+      }
+
+      function renderSnapRail() {
+        const track = document.getElementById("rawx-snap-track");
+        if (!track) return;
+        track.innerHTML = LABELS.map((item, i) => `
+          <article class="rawx-snap-slide" data-step="${STEPS[i % STEPS.length]}" title="${item.title}">
+            <video class="rawx-sl-vid" autoplay muted loop playsinline preload="metadata" src="${pickVid(STEPS[i % STEPS.length])}"></video>
+            <div class="rawx-sl-overlay-top"><span>${item.code}</span><span>◈</span></div>
+            <div class="rawx-sl-overlay-bot">
+              <div class="rawx-sl-title">${item.title}</div>
+              <div class="rawx-sl-sub">${item.sub}</div>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      function renderCoverflow() {
+        const stage = document.getElementById("rawx-cf-stage");
+        if (!stage) return;
+        stage.innerHTML = LABELS.slice(0, 4).map((item, i) => `
+          <article class="rawx-cf-item" data-cf-idx="${i}" title="${item.title}">
+            <video class="rawx-sl-vid" autoplay muted loop playsinline preload="metadata" src="${pickVid(STEPS[i % STEPS.length])}"></video>
+            <div class="rawx-sl-overlay-top"><span>${item.code}</span><span>▶</span></div>
+            <div class="rawx-sl-overlay-bot">
+              <div class="rawx-sl-title">${item.title}</div>
+              <div class="rawx-sl-sub">${item.sub}</div>
+            </div>
+          </article>
+        `).join("");
+
+        stage.querySelectorAll(".rawx-cf-item").forEach((card) => {
+          card.addEventListener("click", () => {
+            cfIndex = Number(card.getAttribute("data-cf-idx") || 0);
+            updateCoverflowClasses();
+          });
+        });
+        updateCoverflowClasses();
+      }
+
+      function updateCoverflowClasses() {
+        const items = Array.from(document.querySelectorAll(".rawx-cf-item"));
+        const total = items.length;
+        if (!total) return;
+        items.forEach((el, idx) => {
+          el.classList.remove("is-center", "is-left", "is-right", "is-far");
+          if (idx === cfIndex) el.classList.add("is-center");
+          else if (idx === (cfIndex - 1 + total) % total) el.classList.add("is-left");
+          else if (idx === (cfIndex + 1) % total) el.classList.add("is-right");
+          else el.classList.add("is-far");
+        });
+      }
+
+      function renderCounterRails() {
+        const top = document.getElementById("rawx-rail-top");
+        const bot = document.getElementById("rawx-rail-bot");
+        if (!top || !bot) return;
+
+        const buildCards = (offsetStep) => {
+          const base = LABELS.map((item, i) => `
+            <article class="rawx-rail-card" title="${item.title}">
+              <video class="rawx-sl-vid" autoplay muted loop playsinline preload="metadata" src="${pickVid(STEPS[(i + offsetStep) % STEPS.length])}"></video>
+              <div class="rawx-sl-overlay-top"><span>${item.code}</span><span>⚡</span></div>
+              <div class="rawx-sl-overlay-bot"><div class="rawx-sl-title">${item.title}</div></div>
+            </article>
+          `).join("");
+          return base + base; // seamless loop duplicate
+        };
+
+        top.innerHTML = buildCards(0);
+        bot.innerHTML = buildCards(2);
+      }
+
+      function loadWipeReels() {
+        const va = document.getElementById("wipe-vid-a");
+        const vb = document.getElementById("wipe-vid-b");
+        if (va) { va.src = pickVid(1); va.play().catch(() => {}); }
+        if (vb) { vb.src = pickVid(200); vb.play().catch(() => {}); }
+      }
+
+      function renderDeck() {
+        const stage = document.getElementById("rawx-deck-stage");
+        if (!stage) return;
+        stage.innerHTML = LABELS.slice(0, 4).map((item, i) => `
+          <article class="rawx-deck-card" data-deck-idx="${i}" data-pos="${i}" title="${item.title}">
+            <video class="rawx-sl-vid" autoplay muted loop playsinline preload="metadata" src="${pickVid(STEPS[i % STEPS.length])}"></video>
+            <div class="rawx-sl-overlay-top"><span>${item.code}</span><span>✦</span></div>
+            <div class="rawx-sl-overlay-bot">
+              <div class="rawx-sl-title">${item.title}</div>
+              <div class="rawx-sl-sub">${item.sub}</div>
+            </div>
+          </article>
+        `).join("");
+        updateDeckPositions();
+      }
+
+      function updateDeckPositions() {
+        const cards = Array.from(document.querySelectorAll(".rawx-deck-card"));
+        const total = cards.length;
+        cards.forEach((card, idx) => {
+          const pos = (idx - deckOffset + total) % total;
+          card.setAttribute("data-pos", String(pos));
+        });
+      }
+
+      function buildAllSliders() {
+        renderSnapRail();
+        renderCoverflow();
+        renderCounterRails();
+        loadWipeReels();
+        renderDeck();
+      }
+
+      document.getElementById("snap-prev").addEventListener("click", () => {
+        const t = document.getElementById("rawx-snap-track");
+        if (t) t.scrollBy({ left: -Math.round(t.clientWidth * 0.78), behavior: "smooth" });
+      });
+      document.getElementById("snap-next").addEventListener("click", () => {
+        const t = document.getElementById("rawx-snap-track");
+        if (t) t.scrollBy({ left: Math.round(t.clientWidth * 0.78), behavior: "smooth" });
+      });
+
+      document.getElementById("cf-prev").addEventListener("click", () => {
+        cfIndex = (cfIndex - 1 + 4) % 4;
+        updateCoverflowClasses();
+      });
+      document.getElementById("cf-next").addEventListener("click", () => {
+        cfIndex = (cfIndex + 1) % 4;
+        updateCoverflowClasses();
+      });
+
+      const wipeRange = document.getElementById("rawx-wipe-range");
+      const wipeTop = document.getElementById("rawx-wipe-top");
+      const wipeDiv = document.getElementById("rawx-wipe-divider");
+      if (wipeRange && wipeTop && wipeDiv) {
+        wipeRange.addEventListener("input", () => {
+          const val = Number(wipeRange.value);
+          wipeTop.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+          wipeDiv.style.left = `${val}%`;
+        });
+      }
+      document.getElementById("wipe-swap").addEventListener("click", loadWipeReels);
+
+      document.getElementById("deck-next").addEventListener("click", () => {
+        deckOffset = (deckOffset + 1) % 4;
+        updateDeckPositions();
+      });
+
+      document.getElementById("rawx-sl-shuffle").addEventListener("click", buildAllSliders);
+
+      document.getElementById("rawx-sl-push").addEventListener("click", () => {
+        const schema = {
+          engine: "RAWx-Section-OS",
+          story: "SLIDER CINEMA // 5 KINETIC RAILS",
+          currency: "USD",
+          sections: [
+            { id: "sl-1", type: "hero",    title: "RAWx // SNAP FILMSTRIP",      step: 1 },
+            { id: "sl-2", type: "theater", title: "RAWx // 3D COVERFLOW",        step: 200 },
+            { id: "sl-3", type: "drop",    title: "RAWx // COUNTER-GLIDE RAILS", step: 30 },
+            { id: "sl-4", type: "spec",    title: "RAWx // SPLIT-WIPE CURTAIN",  step: 137 }
+          ]
+        };
+        try { localStorage.setItem("rawx_active_schema_v1", JSON.stringify(schema)); } catch (e) {}
+        window.location.href = "/store-builder.html";
+      });
+
+      document.getElementById("rawx-sl-export").addEventListener("click", () => {
+        const payload = {
+          brand: "RAWx",
+          mode: "slider-cinema-5-rails",
+          sliders: ["SNAP_FILMSTRIP", "3D_COVERFLOW", "COUNTER_GLIDE_RAILS", "SPLIT_WIPE_CURTAIN", "STACKED_DECK"]
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "rawx-slider-cinema.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      fetch("/rawx-root/media-manifest.json?v=" + Date.now())
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { videos = extractHubVideos(d); })
+        .catch(() => {})
+        .finally(buildAllSliders);
+    })();
+  </script>
+  <script defer src="/rawx-root/massive-governor.js"></script>
+  <script defer src="/rawx-root/all-pages-healer.js"></script>
+</body>
+</html>
