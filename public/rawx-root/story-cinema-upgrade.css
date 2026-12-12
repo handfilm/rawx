@@ -16,9 +16,7 @@
 }
 
 /* 1. Completely remove bottom-right red rotating button & any duplicate story bars */
-#rawx-g-rot-btn,
 #rawx-rot-menu-btn,
-.rawx-g-rot-btn,
 .rawx-rot-trigger,
 .story-dock,
 #story-dock,
@@ -296,3 +294,4 @@ article:hover .rawx-card-hover-meta {
     grid-template-columns: 1fr !important;
   }
 }
+

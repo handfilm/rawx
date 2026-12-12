@@ -61,7 +61,7 @@
 
   function cleanupDuplicateBars() {
     // Remove red rotating button and any duplicate bottom bar other than #rawx-num-story-dock
-    ["rawx-g-rot-btn", "rawx-rot-menu-btn"].forEach((id) => {
+    ["rawx-rot-menu-btn"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.remove();
     });
@@ -72,7 +72,7 @@
     }
 
     document.querySelectorAll("div, nav, aside, button").forEach((el) => {
-      if (el.id === "rawx-num-story-dock" || el.id === "rawx-mode-dock") return;
+      if (el.id === "rawx-num-story-dock" || el.id === "rawx-mode-dock" || el.id === "rawx-g-rot-btn") return;
       const cs = window.getComputedStyle(el);
       if (cs.position === "fixed") {
         const b = parseFloat(cs.bottom);
@@ -145,3 +145,4 @@
     setTimeout(cleanupDuplicateBars, 1200);
   }
 })();
+
