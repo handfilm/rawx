@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAWx — Micro Thong, Glutes &amp; Eyes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800;900&family=Syne:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/rawx-root/micro-glutes-eyes.css" />
+  <link rel="stylesheet" href="/rawx-root/massive-governor.css" />
+  <link rel="stylesheet" href="/rawx-root/all-pages-vibe.css" />
+</head>
+<body>
+  <div class="rawx-mge-shell">
+    <header class="rawx-mge-head">
+      <div class="rawx-mge-controls">
+        <span class="rawx-mge-brand">RAWx</span>
+        <button type="button" id="rawx-mge-shuffle" class="rawx-mge-btn" title="Shuffle Hub Reels" aria-label="Shuffle Hub Reels">↻</button>
+        <button type="button" id="rawx-mge-push" class="rawx-mge-btn active" title="Send to Builder" aria-label="Send to Builder">⚡</button>
+        <button type="button" id="rawx-mge-export" class="rawx-mge-btn" title="Export JSON" aria-label="Export JSON">↓</button>
+      </div>
+      <span class="rawx-mge-arch">ARCH // RAKIB HIMON</span>
+    </header>
+
+    <main class="rawx-mge-chapters" id="rawx-mge-chapters"></main>
+  </div>
+
+  <script>
+    (function () {
+      const PASSION_CHAPTERS = [
+        { code: "MICRO // 01",  name: "Rhea Sen",     tag: "MICRO THONG", mode: "mode-cinema",   slots: 1, step: 1,   glyph: "◈" },
+        { code: "GLUTES // 02", name: "Nadia Bose",   tag: "GLUTES",      mode: "mode-split",    slots: 2, step: 200, glyph: "▶" },
+        { code: "EYES // 03",   name: "Mira Kapoor",  tag: "EYES",        mode: "mode-trio",     slots: 3, step: 30,  glyph: "↻" },
+        { code: "SKIN // 04",   name: "Zoya Khan",    tag: "RAWx SKIN",   mode: "mode-bento",    slots: 2, step: 137, glyph: "⚡" },
+        { code: "GLUTES // 05", name: "Tara Menon",   tag: "GLUTES",      mode: "mode-portrait", slots: 2, step: 89,  glyph: "✦" },
+        { code: "EYES // 06",   name: "Ananya Rao",   tag: "EYES & SKIN", mode: "mode-quad",     slots: 4, step: 241, glyph: "◎" }
+      ];
+
+      let videos = [];
+      let cursor = 0;
+      let storySnapshot = [];
+
+      function extractHubVideos(manifest) {
+        const list = [];
+        const seen = new Set();
+        function addUrl(u) {
+          if (typeof u === "string" && u.trim() && !seen.has(u.trim())) {
+            seen.add(u.trim());
+            list.push(u.trim());
+          }
+        }
+        if (manifest) {
+          if (Array.isArray(manifest.videos)) manifest.videos.forEach(addUrl);
+          Object.values(manifest).forEach((val) => {
+            if (Array.isArray(val)) {
+              val.forEach((item) => {
+                if (typeof item === "string" && /\.(mp4|webm|mov|m4v)(\?|$)/i.test(item)) addUrl(item);
+                else if (item && typeof item === "object") {
+                  const candidate = item.src || item.url || item.video;
+                  if (typeof candidate === "string") addUrl(candidate);
+                }
+              });
+            }
+          });
+        }
+        return list;
+      }
+
+      function pickHubVid(step) {
+        if (!videos.length) return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
+        cursor = (cursor + step + 19) % videos.length;
+        return videos[cursor];
+      }
+
+      function renderPassion() {
+        const host = document.getElementById("rawx-mge-chapters");
+        if (!host) return;
+        storySnapshot = [];
+
+        host.innerHTML = PASSION_CHAPTERS.map((ch, cIdx) => {
+          const reels = [];
+          for (let s = 0; s < ch.slots; s++) {
+            reels.push(pickHubVid(ch.step + s * 30));
+          }
+          storySnapshot.push({
+            chapter: cIdx + 1,
+            code: ch.code,
+            name: ch.name,
+            tag: ch.tag,
+            mode: ch.mode,
+            step: ch.step,
+            reels
+          });
+
+          const cardsHtml = reels.map((src, sIdx) => `
+            <article class="rawx-mge-card" data-mge-step="${ch.step + sIdx * 30}" data-ch-idx="${cIdx}" data-slot-idx="${sIdx}" title="${ch.name}">
+              <video autoplay muted loop playsinline preload="metadata" src="${src}"></video>
+              <div class="rawx-mge-top">
+                <span>${ch.code}</span>
+                <span class="rawx-mge-glyph">${ch.glyph}</span>
+              </div>
+              <div class="rawx-mge-bottom">
+                <div>
+                  <div class="rawx-mge-name">${ch.name}</div>
+                  <div class="rawx-mge-tag">${ch.tag}</div>
+                </div>
+              </div>
+            </article>
+          `).join("");
+
+          return `<section class="rawx-mge-row ${ch.mode}">${cardsHtml}</section>`;
+        }).join("");
+
+        host.querySelectorAll(".rawx-mge-card").forEach((card) => {
+          card.addEventListener("mouseenter", () => {
+            const v = card.querySelector("video");
+            const st = Number(card.getAttribute("data-mge-step") || 30);
+            const cIdx = Number(card.getAttribute("data-ch-idx") || 0);
+            const sIdx = Number(card.getAttribute("data-slot-idx") || 0);
+            if (v && videos.length > 1) {
+              const nextSrc = pickHubVid(st);
+              v.src = nextSrc;
+              v.play().catch(() => {});
+              if (storySnapshot[cIdx] && storySnapshot[cIdx].reels) {
+                storySnapshot[cIdx].reels[sIdx] = nextSrc;
+              }
+            }
+          });
+        });
+      }
+
+      document.getElementById("rawx-mge-shuffle").addEventListener("click", renderPassion);
+
+      document.getElementById("rawx-mge-push").addEventListener("click", () => {
+        const schema = {
+          engine: "RAWx-Section-OS",
+          story: "MICRO THONG, GLUTES & EYES // RAWx SKIN",
+          currency: "USD",
+          sections: storySnapshot.slice(0, 4).map((s, idx) => ({
+            id: "mge-" + (idx + 1),
+            type: idx % 2 === 0 ? "hero" : "theater",
+            title: "RAWx // " + s.name.toUpperCase(),
+            step: s.step
+          }))
+        };
+        try { localStorage.setItem("rawx_active_schema_v1", JSON.stringify(schema)); } catch (e) {}
+        window.location.href = "/store-builder.html";
+      });
+
+      document.getElementById("rawx-mge-export").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ brand: "RAWx", story: "Micro Thong, Glutes & Eyes", chapters: storySnapshot }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "rawx-micro-glutes-eyes.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      fetch("/rawx-root/media-manifest.json?v=" + Date.now())
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { videos = extractHubVideos(d); })
+        .catch(() => {})
+        .finally(renderPassion);
+    })();
+  </script>
+  <script defer src="/rawx-root/massive-governor.js"></script>
+  <script defer src="/rawx-root/all-pages-healer.js"></script>
+</body>
+</html>
