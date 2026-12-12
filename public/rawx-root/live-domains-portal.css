@@ -1,0 +1,280 @@
+﻿/* RAWx Top Bar LIVE Massive Dropdown & Native Viewport Stage (Zero Italics, Dark Industrial) */
+* {
+  font-style: normal !important;
+  box-sizing: border-box;
+}
+
+.rawx-live-nav-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+#rawx-live-trigger {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 900 !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  padding: 0.52rem 1.05rem !important;
+  border-radius: 6px !important;
+  background: linear-gradient(135deg, #e11d48 0%, #881337 100%) !important;
+  color: #ffffff !important;
+  border: 1.5px solid #facc15 !important;
+  box-shadow: 0 6px 20px rgba(225, 29, 72, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.48rem !important;
+  cursor: pointer !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease !important;
+}
+
+#rawx-live-trigger:hover,
+#rawx-live-trigger[aria-expanded="true"] {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 28px rgba(250, 204, 21, 0.38), 0 0 0 1.5px #facc15 !important;
+}
+
+.rawx-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #facc15;
+  box-shadow: 0 0 10px #facc15;
+  display: inline-block;
+}
+
+/* Massive LIVE Dropdown Panel */
+#rawx-live-dropdown {
+  position: fixed !important;
+  top: 64px !important;
+  right: clamp(12px, 3vw, 28px) !important;
+  width: min(94vw, 940px) !important;
+  max-height: calc(100vh - 96px) !important;
+  overflow-y: auto !important;
+  z-index: 2147483646 !important;
+  background: #06060b !important;
+  border: 1.5px solid #facc15 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.96) !important;
+  padding: clamp(0.9rem, 2vw, 1.4rem) !important;
+  display: none !important;
+  flex-direction: column !important;
+  gap: 0.9rem !important;
+}
+
+#rawx-live-dropdown[data-open="1"] {
+  display: flex !important;
+}
+
+.rawx-ld-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.rawx-ld-title {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  background: linear-gradient(95deg, #ffffff 0%, #fda4af 52%, #facc15 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rawx-ld-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+@media (max-width: 860px) {
+  .rawx-ld-groups { grid-template-columns: 1fr; }
+}
+
+.rawx-ld-col {
+  background: #0b0b13;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.rawx-ld-col-head {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #facc15;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(250, 204, 21, 0.22);
+  display: flex;
+  justify-content: space-between;
+}
+
+.rawx-ld-item {
+  width: 100%;
+  text-align: left;
+  background: #11111b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 0.6rem 0.72rem;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.rawx-ld-item:hover {
+  transform: translateX(3px);
+  background: linear-gradient(135deg, #e11d48 0%, #881337 100%);
+  border-color: #facc15;
+}
+
+.rawx-ld-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+.rawx-ld-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.56rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(250, 204, 21, 0.16);
+  color: #facc15;
+}
+
+.rawx-ld-item:hover .rawx-ld-badge {
+  background: #050507;
+  color: #facc15;
+}
+
+.rawx-ld-url {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: #fda4af;
+  word-break: break-all;
+}
+
+.rawx-ld-item:hover .rawx-ld-url {
+  color: #ffffff;
+}
+
+/* Full-Viewport Native Window Stage with Prominent BACK Button */
+#rawx-live-native-stage {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 2147483647 !important;
+  background: #050507 !important;
+  display: none !important;
+  flex-direction: column !important;
+}
+
+#rawx-live-native-stage[data-open="1"] {
+  display: flex !important;
+}
+
+.rawx-lns-bar {
+  height: 54px;
+  flex: 0 0 54px;
+  background: #08080e;
+  border-bottom: 1.5px solid #facc15;
+  padding: 0 clamp(0.75rem, 2vw, 1.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.rawx-lns-back {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 6px;
+  border: 1.5px solid #facc15;
+  background: #e11d48;
+  color: #ffffff;
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.rawx-lns-back:hover {
+  transform: translateX(-2px);
+  background: #be123c;
+}
+
+.rawx-lns-select {
+  height: 34px;
+  max-width: 280px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  background: #11111a;
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+  outline: none;
+}
+
+.rawx-lns-pill {
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #12121c;
+  color: #facc15;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.rawx-lns-pill:hover {
+  background: #e11d48;
+  color: #ffffff;
+  border-color: #facc15;
+}
+
+.rawx-lns-frame-wrap {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  background: #050507;
+}
+
+#rawx-lns-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #050507;
+}
