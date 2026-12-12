@@ -95,7 +95,14 @@
         { id: "RX-04", code: "FULL-GRAIN WALLET", usd: 64, step: 137 }
       ];
 
-      let sections = [
+      try {
+        const savedSchema = JSON.parse(localStorage.getItem("rawx_active_schema_v1") || "null");
+        if (savedSchema && Array.isArray(savedSchema.sections) && savedSchema.sections.length) {
+          sections = savedSchema.sections;
+          if (savedSchema.currency && RATES[savedSchema.currency]) currency = savedSchema.currency;
+        }
+      } catch (e) {}
+      if (!Array.isArray(sections)) var sections = [
         { id: "sec-1", type: "hero", title: "RAWx // ZERO DEVIATION", step: 1 },
         { id: "sec-2", type: "drop", title: "DROP // ACTIVE", step: 200 },
         { id: "sec-3", type: "theater", title: "REEL // MATRIX", step: 30 },
@@ -378,3 +385,4 @@
   <script defer src="/rawx-root/story-dock.js"></script>
 </body>
 </html>
+

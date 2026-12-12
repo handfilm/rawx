@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAWx — Preset Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800;900&family=Syne:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/rawx-root/preset-vault.css" />
+  <link rel="stylesheet" href="/rawx-root/subtle-next-level.css" />
+  <link rel="stylesheet" href="/rawx-root/short-nav-icon-hover.css" />
+</head>
+<body>
+  <div class="rawx-pv-shell">
+    <header class="rawx-pv-head">
+      <div style="display:flex;align-items:center;gap:0.65rem;">
+        <span class="rawx-pv-brand">RAWx</span>
+        <a href="/store-builder.html" class="rawx-pv-btn" title="Builder" aria-label="Builder">⧉</a>
+        <button type="button" id="rawx-pv-download" class="rawx-pv-btn" title="Export JSON Pack" aria-label="Export JSON Pack">↓</button>
+      </div>
+      <span class="rawx-pv-arch">ARCH // RAKIB HIMON</span>
+    </header>
+
+    <main class="rawx-pv-grid" id="rawx-pv-cards"></main>
+  </div>
+
+  <script>
+    (function () {
+      const PACKS = [
+        {
+          id: "pack-core",
+          code: "PACK // 01",
+          name: "CORE COMMERCE",
+          step: 1,
+          schema: {
+            engine: "RAWx-Section-OS",
+            pack: "CORE COMMERCE",
+            currency: "USD",
+            sections: [
+              { id: "c-1", type: "hero", title: "RAWx // CORE DROP", step: 1 },
+              { id: "c-2", type: "drop", title: "DROP // GRID", step: 200 },
+              { id: "c-3", type: "spec", title: "HIDE & KNIT", step: 30 }
+            ]
+          }
+        },
+        {
+          id: "pack-cinema",
+          code: "PACK // 02",
+          name: "CINEMA REEL",
+          step: 200,
+          schema: {
+            engine: "RAWx-Section-OS",
+            pack: "CINEMA REEL",
+            currency: "USD",
+            sections: [
+              { id: "m-1", type: "theater", title: "REEL // STAGE", step: 200 },
+              { id: "m-2", type: "hero", title: "MOTION // CUT", step: 30 },
+              { id: "m-3", type: "theater", title: "THEATER // GRID", step: 137 }
+            ]
+          }
+        },
+        {
+          id: "pack-atelier",
+          code: "PACK // 03",
+          name: "ATELIER VAULT",
+          step: 30,
+          schema: {
+            engine: "RAWx-Section-OS",
+            pack: "ATELIER VAULT",
+            currency: "EUR",
+            sections: [
+              { id: "a-1", type: "hero", title: "ATELIER // EDITION", step: 30 },
+              { id: "a-2", type: "spec", title: "MATERIAL // SPEC", step: 89 },
+              { id: "a-3", type: "drop", title: "CAPSULE // RELEASE", step: 241 }
+            ]
+          }
+        }
+      ];
+
+      let videos = [];
+      let cursor = 0;
+
+      function pickVideo(step) {
+        if (!videos.length) return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
+        cursor = (cursor + step + 13) % videos.length;
+        return videos[cursor];
+      }
+
+      function renderPacks() {
+        const host = document.getElementById("rawx-pv-cards");
+        if (!host) return;
+
+        host.innerHTML = PACKS.map((p, idx) => `
+          <article class="rawx-pv-card" data-pack-idx="${idx}" title="${p.name}">
+            <video autoplay muted loop playsinline preload="metadata" src="${pickVideo(p.step)}"></video>
+            <div class="rawx-pv-layer">
+              <span class="rawx-pv-code">${p.code}</span>
+              <div style="display:flex;gap:5px;">
+                <button type="button" class="rawx-pv-btn" data-shuf-pack="${idx}" title="Shuffle" aria-label="Shuffle">↻</button>
+                <button type="button" class="rawx-pv-btn" data-use-pack="${idx}" title="Load in Builder" aria-label="Load in Builder">⚡</button>
+              </div>
+            </div>
+            <div class="rawx-pv-title">${p.name}</div>
+          </article>
+        `).join("");
+
+        host.querySelectorAll("[data-shuf-pack]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const i = Number(btn.getAttribute("data-shuf-pack"));
+            const card = host.querySelector(`[data-pack-idx="${i}"]`);
+            const v = card ? card.querySelector("video") : null;
+            if (v) {
+              v.src = pickVideo(PACKS[i].step);
+              v.play().catch(() => {});
+            }
+          });
+        });
+
+        host.querySelectorAll("[data-use-pack]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const i = Number(btn.getAttribute("data-use-pack"));
+            try {
+              localStorage.setItem("rawx_active_schema_v1", JSON.stringify(PACKS[i].schema));
+            } catch (e) {}
+            window.location.href = "/store-builder.html";
+          });
+        });
+
+        const dlBtn = document.getElementById("rawx-pv-download");
+        if (dlBtn) {
+          dlBtn.addEventListener("click", () => {
+            const blob = new Blob([JSON.stringify({ brand: "RAWx", packs: PACKS }, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "rawx-section-packs.json";
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          });
+        }
+      }
+
+      fetch("/rawx-root/media-manifest.json?v=" + Date.now())
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (d && Array.isArray(d.videos)) videos = d.videos; })
+        .catch(() => {})
+        .finally(renderPacks);
+    })();
+  </script>
+  <script defer src="/rawx-root/story-dock.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+﻿/* RAWx — Preset Vault & JSON Pack Exporter (Zero Italics, Low Text, Icon-Only Hover) */
+* {
+  font-style: normal !important;
+  box-sizing: border-box;
+}
+
+.rawx-pv-shell {
+  min-height: 100vh;
+  background: #050507;
+  color: #f4f4f5;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  padding: clamp(1rem, 3vw, 2.4rem);
+}
+
+.rawx-pv-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rawx-pv-brand {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: 1.35rem;
+  background: linear-gradient(95deg, #ffffff 0%, #fda4af 50%, #facc15 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rawx-pv-arch {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: rgba(244, 244, 245, 0.42);
+}
+
+.rawx-pv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.rawx-pv-card {
+  position: relative;
+  background: #0a0a10;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 290px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
+}
+
+.rawx-pv-card:hover {
+  transform: translateY(-4px);
+  border-color: #facc15;
+}
+
+.rawx-pv-card video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  opacity: 0.42;
+  transition: transform 0.5s ease, opacity 0.3s ease;
+}
+
+.rawx-pv-card:hover video {
+  opacity: 0.78;
+  transform: scale(1.05);
+}
+
+.rawx-pv-layer {
+  position: relative;
+  z-index: 2;
+  padding: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rawx-pv-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #facc15;
+}
+
+.rawx-pv-title {
+  position: relative;
+  z-index: 2;
+  padding: 0 1.1rem 1.1rem;
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.rawx-pv-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid rgba(250, 204, 21, 0.6);
+  background: rgba(12, 12, 18, 0.9);
+  color: #facc15;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.rawx-pv-btn:hover {
+  transform: translateY(-2px) scale(1.06);
+  background: #e11d48;
+  color: #ffffff;
+}
