@@ -1,0 +1,150 @@
+﻿/* RAWx Lookbook Split Stage — Zero Italics, Low Text, Icon-Only Hover & Motion */
+* {
+  font-style: normal !important;
+  box-sizing: border-box;
+}
+
+.rawx-ls-shell {
+  min-height: 100vh;
+  background: #050507;
+  color: #f4f4f5;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  padding: clamp(0.9rem, 2.8vw, 2.2rem);
+}
+
+.rawx-ls-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rawx-ls-brand {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  letter-spacing: -0.02em;
+  background: linear-gradient(95deg, #ffffff 0%, #fda4af 52%, #facc15 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rawx-ls-arch {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: rgba(244, 244, 245, 0.42);
+}
+
+.rawx-ls-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rawx-ls-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.5);
+  background: #101016;
+  color: #facc15;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
+}
+
+.rawx-ls-btn:hover,
+.rawx-ls-btn.active {
+  transform: translateY(-2px) scale(1.06);
+  background: #e11d48;
+  color: #ffffff;
+  border-color: #facc15;
+}
+
+.rawx-ls-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.8rem, 1.8vw, 1.35rem);
+  margin-top: 1.25rem;
+}
+
+.rawx-ls-pair {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(0.6rem, 1.4vw, 1.1rem);
+  min-height: clamp(320px, 52vh, 560px);
+}
+
+@media (max-width: 820px) {
+  .rawx-ls-pair {
+    grid-template-columns: 1fr;
+    min-height: 260px;
+  }
+}
+
+.rawx-ls-pane {
+  position: relative;
+  overflow: hidden;
+  background: #09090e;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  min-height: 260px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+}
+
+.rawx-ls-pane:hover {
+  transform: translateY(-3px);
+  border-color: #facc15;
+}
+
+.rawx-ls-pane video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  opacity: 0.8;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.rawx-ls-pane:hover video {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.rawx-ls-cue {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 8, 12, 0.88);
+  border: 1px solid rgba(250, 204, 21, 0.65);
+  color: #facc15;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 800;
+  opacity: 0;
+  transform: scale(0.82);
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.rawx-ls-pane:hover .rawx-ls-cue {
+  opacity: 1;
+  transform: scale(1.1);
+}
