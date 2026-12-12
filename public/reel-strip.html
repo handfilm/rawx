@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAWx — Reel Strip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800;900&family=Syne:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/rawx-root/reel-strip.css" />
+  <link rel="stylesheet" href="/rawx-root/massive-governor.css" />
+  <link rel="stylesheet" href="/rawx-root/all-pages-vibe.css" />
+</head>
+<body>
+  <div class="rawx-rs-shell">
+    <header class="rawx-rs-head">
+      <div class="rawx-rs-controls">
+        <span class="rawx-rs-brand">RAWx</span>
+        <button type="button" id="rawx-rs-shuffle" class="rawx-rs-btn" title="Shuffle" aria-label="Shuffle">↻</button>
+        <button type="button" id="rawx-rs-step-down" class="rawx-rs-btn" title="Next Frame" aria-label="Next Frame">↓</button>
+        <button type="button" id="rawx-rs-export" class="rawx-rs-btn" title="Export JSON" aria-label="Export JSON">↓</button>
+      </div>
+      <span class="rawx-rs-arch">ARCH // RAKIB HIMON</span>
+    </header>
+
+    <main class="rawx-rs-track" id="rawx-rs-track"></main>
+  </div>
+
+  <script>
+    (function () {
+      const STEPS = [1, 200, 30, 137, 89, 241];
+      const GLYPHS = ["▶", "↻", "◈", "⚡", "✦", "◎"];
+      let videos = [];
+      let cursor = 0;
+      let activeReels = [];
+
+      function pickVid(step) {
+        if (!videos.length) return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
+        cursor = (cursor + step + 17) % videos.length;
+        return videos[cursor];
+      }
+
+      function renderStrip() {
+        const track = document.getElementById("rawx-rs-track");
+        if (!track) return;
+        activeReels = [];
+
+        const html = [];
+        for (let i = 0; i < 6; i++) {
+          const st = STEPS[i % STEPS.length];
+          const src = pickVid(st);
+          const gl = GLYPHS[i % GLYPHS.length];
+          activeReels.push({ slot: i + 1, step: st, src });
+          html.push(`
+            <section class="rawx-rs-frame" data-rs-step="${st}" title="RAWx">
+              <video autoplay muted loop playsinline preload="metadata" src="${src}"></video>
+              <span class="rawx-rs-cue">${gl}</span>
+            </section>
+          `);
+        }
+        track.innerHTML = html.join("");
+
+        track.querySelectorAll(".rawx-rs-frame").forEach((frame, idx) => {
+          frame.addEventListener("mouseenter", () => {
+            const v = frame.querySelector("video");
+            const st = Number(frame.getAttribute("data-rs-step") || 30);
+            if (v && videos.length > 1) {
+              const nextSrc = pickVid(st);
+              v.src = nextSrc;
+              v.play().catch(() => {});
+              if (activeReels[idx]) activeReels[idx].src = nextSrc;
+            }
+          });
+        });
+      }
+
+      document.getElementById("rawx-rs-shuffle").addEventListener("click", renderStrip);
+      document.getElementById("rawx-rs-step-down").addEventListener("click", () => {
+        window.scrollBy({ top: Math.round(window.innerHeight * 0.65), behavior: "smooth" });
+      });
+      document.getElementById("rawx-rs-export").addEventListener("click", () => {
+        const payload = { brand: "RAWx", mode: "vertical-reel-strip", reels: activeReels };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "rawx-reel-strip.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      fetch("/rawx-root/media-manifest.json?v=" + Date.now())
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (d && Array.isArray(d.videos)) videos = d.videos; })
+        .catch(() => {})
+        .finally(renderStrip);
+    })();
+  </script>
+  <script defer src="/rawx-root/massive-governor.js"></script>
+  <script defer src="/rawx-root/all-pages-healer.js"></script>
+</body>
+</html>
