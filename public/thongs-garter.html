@@ -1,0 +1,232 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAWx — Thongs &amp; Garter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800;900&family=Syne:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/rawx-root/thongs-garter.css" />
+  <link rel="stylesheet" href="/rawx-root/massive-governor.css" />
+  <link rel="stylesheet" href="/rawx-root/all-pages-vibe.css" />
+</head>
+<body>
+  <div class="rawx-tg-canvas">
+    <header class="rawx-tg-bar">
+      <div class="rawx-tg-actions">
+        <span class="rawx-tg-mark">RAWx</span>
+        <button type="button" id="rawx-tg-shuffle" class="rawx-tg-btn" title="Shuffle Hub Reels" aria-label="Shuffle Hub Reels">↻</button>
+        <button type="button" id="rawx-tg-push" class="rawx-tg-btn is-hot" title="Send to Builder" aria-label="Send to Builder">⚡</button>
+        <button type="button" id="rawx-tg-export" class="rawx-tg-btn" title="Export JSON" aria-label="Export JSON">↓</button>
+      </div>
+      <span class="rawx-tg-arch">ARCH // RAKIB HIMON</span>
+    </header>
+
+    <main class="rawx-tg-stream" id="rawx-tg-stream"></main>
+  </div>
+
+  <script>
+    (function () {
+      const TG_STORIES = [
+        {
+          id: "tg-act-1",
+          code: "GARTER // 01",
+          en: "TENSION STRAP",
+          bn: "টেনশন স্ট্র্যাপ",
+          hi: "टेंशन स्ट्रैप",
+          topo: "topo-pillar-stage",
+          focalIdx: 1,
+          slots: 3,
+          step: 1,
+          glyph: "◈",
+          nextHref: "#tg-act-2"
+        },
+        {
+          id: "tg-act-2",
+          code: "THONG // 02",
+          en: "RAZOR LINE",
+          bn: "রেজার লাইন",
+          hi: "रेज़र लाइन",
+          topo: "topo-diagonal-pair",
+          focalIdx: 0,
+          slots: 2,
+          step: 200,
+          glyph: "▶",
+          nextHref: "#tg-act-3"
+        },
+        {
+          id: "tg-act-3",
+          code: "GARTER // 03",
+          en: "CLIP & LOCK",
+          bn: "ক্লিপ অ্যান্ড লক",
+          hi: "क्लिप एंड लॉक",
+          topo: "topo-stagger-trio",
+          focalIdx: 1,
+          slots: 3,
+          step: 30,
+          glyph: "↻",
+          nextHref: "#tg-act-4"
+        },
+        {
+          id: "tg-act-4",
+          code: "THONG // 04",
+          en: "SHADOW SILK",
+          bn: "শ্যাডো সিল্ক",
+          hi: "शैडो सिल्क",
+          topo: "topo-strap-rail",
+          focalIdx: 0,
+          slots: 4,
+          step: 137,
+          glyph: "⚡",
+          nextHref: "#tg-act-5"
+        },
+        {
+          id: "tg-act-5",
+          code: "GARTER // 05",
+          en: "HARNESS ARC",
+          bn: "হারনেস আর্ক",
+          hi: "हार्नेस आर्क",
+          topo: "topo-reverse-split",
+          focalIdx: 1,
+          slots: 2,
+          step: 89,
+          glyph: "✦",
+          nextHref: "/orthodox-raw.html"
+        }
+      ];
+
+      let videos = [];
+      let cursor = 0;
+      let storyData = [];
+
+      function extractHubVideos(manifest) {
+        const list = [];
+        const seen = new Set();
+        function addUrl(u) {
+          if (typeof u === "string" && u.trim() && !seen.has(u.trim())) {
+            seen.add(u.trim());
+            list.push(u.trim());
+          }
+        }
+        if (manifest) {
+          if (Array.isArray(manifest.videos)) manifest.videos.forEach(addUrl);
+          Object.values(manifest).forEach((val) => {
+            if (Array.isArray(val)) {
+              val.forEach((item) => {
+                if (typeof item === "string" && /\.(mp4|webm|mov|m4v)(\?|$)/i.test(item)) addUrl(item);
+                else if (item && typeof item === "object") {
+                  const candidate = item.src || item.url || item.video;
+                  if (typeof candidate === "string") addUrl(candidate);
+                }
+              });
+            }
+          });
+        }
+        return list;
+      }
+
+      function pickHubVid(step) {
+        if (!videos.length) return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
+        cursor = (cursor + step + 19) % videos.length;
+        return videos[cursor];
+      }
+
+      function renderTg() {
+        const host = document.getElementById("rawx-tg-stream");
+        if (!host) return;
+        storyData = [];
+
+        host.innerHTML = TG_STORIES.map((st, sIdx) => {
+          const reels = [];
+          for (let i = 0; i < st.slots; i++) {
+            reels.push(pickHubVid(st.step + i * 30));
+          }
+          storyData.push({
+            story: sIdx + 1,
+            code: st.code,
+            titles: { en: st.en, bn: st.bn, hi: st.hi },
+            topology: st.topo,
+            step: st.step,
+            nextStory: st.nextHref,
+            reels
+          });
+
+          const nodesHtml = reels.map((src, slotIdx) => `
+            <article class="rawx-tg-node ${slotIdx === st.focalIdx ? "is-focal" : ""}" data-tg-step="${st.step + slotIdx * 30}" data-st-idx="${sIdx}" data-slot-idx="${slotIdx}" title="${st.en}">
+              <video autoplay muted loop playsinline preload="metadata" src="${src}"></video>
+              <div class="rawx-tg-top">
+                <span>${st.code}</span>
+                <div class="rawx-tg-chain-group">
+                  <span class="rawx-tg-glyph" title="Reel">${st.glyph}</span>
+                  <a href="${st.nextHref}" class="rawx-tg-glyph" title="Next Story" aria-label="Next Story">→</a>
+                </div>
+              </div>
+              <div class="rawx-tg-stack">
+                <div class="rawx-tg-en">${st.en}</div>
+                <div class="rawx-tg-bn">${st.bn}</div>
+                <div class="rawx-tg-hi">${st.hi}</div>
+              </div>
+            </article>
+          `).join("");
+
+          return `<section id="${st.id}" class="rawx-tg-zone ${st.topo}">${nodesHtml}</section>`;
+        }).join("");
+
+        host.querySelectorAll(".rawx-tg-node").forEach((node) => {
+          node.addEventListener("mouseenter", () => {
+            const v = node.querySelector("video");
+            const step = Number(node.getAttribute("data-tg-step") || 30);
+            const sIdx = Number(node.getAttribute("data-st-idx") || 0);
+            const slotIdx = Number(node.getAttribute("data-slot-idx") || 0);
+            if (v && videos.length > 1) {
+              const nextSrc = pickHubVid(step);
+              v.src = nextSrc;
+              v.play().catch(() => {});
+              if (storyData[sIdx] && storyData[sIdx].reels) {
+                storyData[sIdx].reels[slotIdx] = nextSrc;
+              }
+            }
+          });
+        });
+      }
+
+      document.getElementById("rawx-tg-shuffle").addEventListener("click", renderTg);
+
+      document.getElementById("rawx-tg-push").addEventListener("click", () => {
+        const schema = {
+          engine: "RAWx-Section-OS",
+          story: "THONGS & GARTER // STORY CHAIN",
+          currency: "USD",
+          sections: storyData.slice(0, 4).map((s, idx) => ({
+            id: "tg-" + (idx + 1),
+            type: idx % 2 === 0 ? "hero" : "theater",
+            title: "RAWx // " + s.titles.en,
+            step: s.step
+          }))
+        };
+        try { localStorage.setItem("rawx_active_schema_v1", JSON.stringify(schema)); } catch (e) {}
+        window.location.href = "/store-builder.html";
+      });
+
+      document.getElementById("rawx-tg-export").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ brand: "RAWx", mode: "thongs-garter-story-chain", stories: storyData }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "rawx-thongs-garter.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      fetch("/rawx-root/media-manifest.json?v=" + Date.now())
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { videos = extractHubVideos(d); })
+        .catch(() => {})
+        .finally(renderTg);
+    })();
+  </script>
+  <script defer src="/rawx-root/massive-governor.js"></script>
+  <script defer src="/rawx-root/all-pages-healer.js"></script>
+</body>
+</html>

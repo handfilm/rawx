@@ -1,0 +1,242 @@
+﻿/* RAWx Thongs & Garter Story-in-Story Chain — Zero Italics, Low Text, Icon-Only Hover */
+* {
+  font-style: normal !important;
+  box-sizing: border-box;
+}
+
+.rawx-tg-canvas {
+  min-height: 100vh;
+  background: #050507;
+  color: #f4f4f5;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  padding: clamp(0.85rem, 2.5vw, 2.1rem);
+}
+
+.rawx-tg-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #09090f;
+}
+
+.rawx-tg-mark {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  letter-spacing: -0.02em;
+  background: linear-gradient(95deg, #ffffff 0%, #fda4af 52%, #facc15 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rawx-tg-arch {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: rgba(244, 244, 245, 0.42);
+}
+
+.rawx-tg-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rawx-tg-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.5);
+  background: #111119;
+  color: #facc15;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
+}
+
+.rawx-tg-btn:hover,
+.rawx-tg-btn.is-hot {
+  transform: translateY(-2px) scale(1.07);
+  background: #e11d48;
+  color: #ffffff;
+  border-color: #facc15;
+}
+
+.rawx-tg-stream {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.95rem, 2.2vw, 1.65rem);
+  margin-top: 1.25rem;
+}
+
+.rawx-tg-zone {
+  display: grid;
+  gap: clamp(0.55rem, 1.2vw, 1rem);
+  scroll-margin-top: 24px;
+}
+
+.rawx-tg-zone.topo-pillar-stage {
+  grid-template-columns: 0.45fr 1.6fr 0.45fr;
+}
+
+.rawx-tg-zone.topo-diagonal-pair {
+  grid-template-columns: 1.35fr 0.65fr;
+}
+
+.rawx-tg-zone.topo-stagger-trio {
+  grid-template-columns: 0.85fr 1.3fr 0.85fr;
+}
+
+.rawx-tg-zone.topo-strap-rail {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.rawx-tg-zone.topo-reverse-split {
+  grid-template-columns: 0.65fr 1.35fr;
+}
+
+@media (max-width: 1020px) {
+  .rawx-tg-zone.topo-pillar-stage,
+  .rawx-tg-zone.topo-stagger-trio,
+  .rawx-tg-zone.topo-strap-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .rawx-tg-zone.topo-pillar-stage,
+  .rawx-tg-zone.topo-diagonal-pair,
+  .rawx-tg-zone.topo-stagger-trio,
+  .rawx-tg-zone.topo-strap-rail,
+  .rawx-tg-zone.topo-reverse-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rawx-tg-node {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(260px, 35vw, 430px);
+  background: #09090f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.28s ease;
+}
+
+.rawx-tg-node.is-focal {
+  min-height: clamp(320px, 46vh, 520px);
+  border-color: rgba(225, 29, 72, 0.45);
+}
+
+.rawx-tg-node:hover {
+  transform: translateY(-4px) scale(1.012);
+  border-color: #facc15;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.78);
+}
+
+.rawx-tg-node video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  opacity: 0.56;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.rawx-tg-node:hover video {
+  opacity: 0.95;
+  transform: scale(1.06);
+}
+
+.rawx-tg-top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  color: #facc15;
+}
+
+.rawx-tg-chain-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rawx-tg-glyph {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 8, 12, 0.88);
+  border: 1px solid rgba(250, 204, 21, 0.65);
+  color: #facc15;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  opacity: 0.15;
+  transform: scale(0.86);
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, color 0.2s ease;
+}
+
+.rawx-tg-node:hover .rawx-tg-glyph {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.rawx-tg-glyph:hover {
+  background: #e11d48;
+  color: #ffffff;
+}
+
+.rawx-tg-stack {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rawx-tg-en {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.1rem, 1.9vw, 1.5rem);
+  line-height: 1.05;
+  color: #ffffff;
+}
+
+.rawx-tg-bn {
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #facc15;
+}
+
+.rawx-tg-hi {
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #fda4af;
+}
