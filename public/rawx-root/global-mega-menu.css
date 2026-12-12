@@ -1,4 +1,4 @@
-﻿/* RAWx Upgraded Crimson-Gold Orbit Trigger & Dynamic Massive Panel — Zero Italics, Low Text */
+﻿/* RAWx Surprise Story Panel — 3-Reel Theater, Auto-Story Director & 3D Tilt Cards (Zero Italics, Low Text) */
 * {
   font-style: normal !important;
   box-sizing: border-box;
@@ -23,7 +23,7 @@
   100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
-/* Upgraded Round Crimson-Gold Orbit Button (Bottom-Right, Clear of Center Story Bar) */
+/* Bottom-Right Crimson-Gold Orbit Button */
 #rawx-g-rot-btn {
   position: fixed !important;
   right: 20px !important;
@@ -32,7 +32,7 @@
   width: 58px !important;
   height: 58px !important;
   border-radius: 999px !important;
-  border: 2px solid #facc15 !important;
+  border: none !important;
   background: radial-gradient(circle at 30% 30%, #fb7185 0%, #e11d48 48%, #881337 100%) !important;
   color: #ffffff !important;
   display: inline-flex !important;
@@ -50,8 +50,8 @@
   position: absolute;
   inset: -6px;
   border-radius: 999px;
-  border: 1.5px dashed rgba(250, 204, 21, 0.72);
-  animation: rawxCoreSpin 11s linear infinite;
+  border: 1.5px dashed rgba(250, 204, 21, 0.78);
+  animation: rawxCoreSpin 10s linear infinite;
   pointer-events: none;
 }
 
@@ -64,7 +64,6 @@
   font-size: 1.32rem;
   font-weight: 900;
   color: #facc15;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
   display: inline-block;
   transition: transform 0.25s ease;
 }
@@ -74,7 +73,7 @@
   transform: rotate(90deg);
 }
 
-/* Dynamic Full-Viewport Solid Opaque Massive Panel */
+/* Full-Viewport Solid Obsidian Story Director Panel */
 #rawx-g-mega-overlay {
   position: fixed !important;
   inset: 0 !important;
@@ -82,12 +81,12 @@
   height: 100vh !important;
   z-index: 2147483645 !important;
   background: #050507 !important;
-  padding: clamp(1rem, 2.8vw, 2.2rem) !important;
+  padding: clamp(0.9rem, 2.4vw, 1.9rem) !important;
   padding-bottom: 5.5rem !important;
   overflow-y: auto !important;
   display: none !important;
   flex-direction: column !important;
-  gap: 1.15rem !important;
+  gap: 1rem !important;
 }
 
 #rawx-g-mega-overlay.is-open {
@@ -99,24 +98,27 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.85rem;
+  gap: 0.75rem;
   flex-wrap: wrap;
-  padding-bottom: 0.9rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.rawx-mega-brand-grp {
+.rawx-mega-brand-grp,
+.rawx-mega-tabs,
+.rawx-mega-director-tools {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
 .rawx-mega-logo {
   font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
   font-weight: 900;
-  font-size: clamp(1.45rem, 2.6vw, 2.1rem);
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
   letter-spacing: -0.02em;
+  margin-right: 0.4rem;
   background: linear-gradient(95deg, #ffffff 0%, #fda4af 52%, #facc15 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -125,49 +127,46 @@
 
 .rawx-mega-arch {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   letter-spacing: 0.14em;
-  color: rgba(244, 244, 245, 0.45);
+  color: rgba(244, 244, 245, 0.42);
 }
 
-.rawx-mega-tabs {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.rawx-mega-tab {
-  padding: 6px 12px;
+.rawx-mega-pill {
+  height: 30px;
+  padding: 0 11px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: #101018;
+  border: none !important;
+  background: #11111a;
   color: #f4f4f5;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 800;
   letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  text-decoration: none;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
 }
 
-.rawx-mega-tab:hover,
-.rawx-mega-tab.is-active {
+.rawx-mega-pill:hover,
+.rawx-mega-pill.is-active {
   transform: translateY(-1px);
   background: #e11d48;
-  border-color: #facc15;
   color: #ffffff;
 }
 
 .rawx-mega-close {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 999px;
-  border: 1.5px solid #facc15;
+  border: none !important;
   background: #e11d48;
   color: #ffffff;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 900;
   display: inline-flex;
   align-items: center;
@@ -181,115 +180,202 @@
   background: #be123c;
 }
 
-/* Dynamic Split Layout inside Massive Panel: Live Video Preview + Bento Route Matrix */
+/* Split Stage: 3-Reel Cinema Theater (Left) + 3D Tilt Story Grid (Right) */
 .rawx-mega-body {
   display: grid;
-  grid-template-columns: 0.85fr 1.65fr;
+  grid-template-columns: 1.05fr 1.45fr;
   gap: 1.1rem;
   flex: 1;
 }
 
-@media (max-width: 920px) {
+@media (max-width: 960px) {
   .rawx-mega-body {
     grid-template-columns: 1fr;
   }
 }
 
-.rawx-mega-preview {
+/* 3-Reel Synchronized Cinema Theater */
+.rawx-theater-box {
   position: relative;
-  min-height: 260px;
   border-radius: 10px;
   overflow: hidden;
-  background: #0a0a10;
-  border: 1px solid rgba(250, 204, 21, 0.35);
+  background: #09090f;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 1.15rem;
+  min-height: 360px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
 }
 
-.rawx-mega-preview video {
+.rawx-theater-reels {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1.55fr 0.75fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 3px;
+  background: #050507;
+}
+
+.rawx-theater-slot {
+  position: relative;
+  overflow: hidden;
+  background: #0b0b12;
+}
+
+.rawx-theater-slot.is-main {
+  grid-row: 1 / span 2;
+}
+
+.rawx-theater-slot video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  opacity: 0.84;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.rawx-theater-box:hover .rawx-theater-slot video {
+  opacity: 0.96;
+  transform: scale(1.04);
+}
+
+.rawx-theater-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5,5,7,0.5) 0%, rgba(5,5,7,0.08) 45%, rgba(5,5,7,0.95) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rawx-theater-hud-top,
+.rawx-theater-hud-bot {
+  position: relative;
+  z-index: 4;
+  padding: 1.05rem;
+}
+
+.rawx-theater-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.rawx-theater-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #facc15;
+}
+
+.rawx-theater-title {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.65rem, 3vw, 2.65rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  background: linear-gradient(95deg, #ffffff 0%, #fda4af 52%, #facc15 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rawx-theater-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  color: rgba(244, 244, 245, 0.72);
+  margin-top: 4px;
+}
+
+.rawx-theater-progress {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  margin-top: 0.75rem;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.rawx-theater-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #e11d48, #facc15);
+  transition: width 0.25s linear;
+}
+
+/* 3D Magnetic Tilt Live Video Story Grid */
+.rawx-mega-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.7rem;
+  align-content: start;
+  perspective: 1000px;
+}
+
+.rawx-mega-item {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 118px;
+  padding: 0.85rem;
+  border-radius: 8px;
+  background: #0b0b12;
+  border: none !important;
+  text-decoration: none;
+  color: #ffffff;
+  transform-style: preserve-3d;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72);
+}
+
+.rawx-mega-item video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 20%;
-  opacity: 0.68;
-}
-
-.rawx-mega-preview::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(5,5,7,0.35) 0%, rgba(5,5,7,0.92) 100%);
+  opacity: 0.18;
+  transition: opacity 0.3s ease, transform 0.5s ease;
   pointer-events: none;
 }
 
-.rawx-mega-prev-top,
-.rawx-mega-prev-bot {
+.rawx-mega-item:hover video,
+.rawx-mega-item.is-selected video {
+  opacity: 0.68;
+  transform: scale(1.07);
+}
+
+.rawx-mega-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5,5,7,0.3) 0%, rgba(5,5,7,0.9) 100%);
+  pointer-events: none;
+}
+
+.rawx-mega-item.is-selected {
+  box-shadow: 0 0 0 1.5px #facc15, 0 16px 36px rgba(225, 29, 72, 0.35);
+}
+
+.rawx-mega-item-top,
+.rawx-mega-item-bot {
   position: relative;
   z-index: 3;
-}
-
-.rawx-mega-prev-code {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  font-weight: 800;
-  color: #facc15;
-  letter-spacing: 0.14em;
-}
-
-.rawx-mega-prev-title {
-  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
-  font-weight: 900;
-  font-size: clamp(1.5rem, 2.6vw, 2.3rem);
-  color: #ffffff;
-  line-height: 1.02;
-  margin-top: 4px;
-}
-
-.rawx-mega-prev-sub {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.66rem;
-  color: #fda4af;
-  margin-top: 4px;
-}
-
-.rawx-mega-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-  gap: 0.75rem;
-  align-content: start;
-}
-
-.rawx-mega-item {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 102px;
-  padding: 0.9rem;
-  border-radius: 8px;
-  background: #0c0c14;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  text-decoration: none;
-  color: #ffffff;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease;
-}
-
-.rawx-mega-item:hover,
-.rawx-mega-item.is-current {
-  transform: translateY(-3px);
-  border-color: #facc15;
-  background: linear-gradient(145deg, #1a1018 0%, #0e0e16 100%);
 }
 
 .rawx-mega-item-top {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   font-weight: 800;
   color: #facc15;
 }
@@ -298,14 +384,15 @@
   font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
   font-weight: 900;
   font-size: 1.05rem;
-  line-height: 1.08;
+  line-height: 1.06;
   color: #ffffff;
 }
 
 .rawx-mega-item-sub {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   color: #fda4af;
+  margin-top: 2px;
 }
 
 @media (max-width: 680px) {
