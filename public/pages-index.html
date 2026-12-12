@@ -1,0 +1,278 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAWx — Pages Index</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800;900&family=Syne:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/rawx-root/all-pages-vibe.css" />
+  <link rel="stylesheet" href="/rawx-root/subtle-next-level.css" />
+  <link rel="stylesheet" href="/rawx-root/short-nav-icon-hover.css" />
+  <style>
+    .rawx-idx-shell {
+      min-height: 100vh;
+      background: #050507;
+      color: #f4f4f5;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: clamp(1rem, 3vw, 2.5rem);
+    }
+    .rawx-idx-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .rawx-idx-brand {
+      font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      background: linear-gradient(95deg, #ffffff 0%, #fda4af 52%, #facc15 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .rawx-idx-arch {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      color: rgba(244, 244, 245, 0.42);
+    }
+    .rawx-idx-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.35rem;
+    }
+    .rawx-idx-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 165px;
+      padding: 1rem;
+      background: #09090e;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-decoration: none;
+      color: #f4f4f5;
+      overflow: hidden;
+    }
+    .rawx-idx-card:hover {
+      border-color: #facc15;
+      transform: translateY(-3px);
+    }
+    .rawx-idx-card video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 20%;
+      opacity: 0.24;
+      pointer-events: none;
+    }
+    .rawx-idx-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: #facc15;
+    }
+    .rawx-idx-title {
+      position: relative;
+      z-index: 2;
+      font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: #ffffff;
+    }
+    .rawx-idx-path {
+      position: relative;
+      z-index: 2;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      color: #fda4af;
+    }
+  </style>
+</head>
+<body>
+  <div class="rawx-idx-shell">
+    <header class="rawx-idx-head">
+      <div style="display:flex;align-items:center;gap:0.65rem;">
+        <span class="rawx-idx-brand">RAWx</span>
+        <button type="button" id="rawx-idx-shuffle" class="rawx-clean-btn" title="Shuffle" aria-label="Shuffle">↻</button>
+      </div>
+      <span class="rawx-idx-arch">ARCH // RAKIB HIMON</span>
+    </header>
+
+    <main class="rawx-idx-grid" id="rawx-idx-grid"></main>
+  </div>
+
+  <script>
+    (function () {
+      const PAGES = [
+{ url: "/hardware-vault.html", label: "HARDWARE-VAULT" },
+        { url: "/index.html", label: "INDEX" },
+        { url: "/legacy-index.html", label: "LEGACY-INDEX" },
+        { url: "/legacy-root.html", label: "LEGACY-ROOT" },
+        { url: "/preset-vault.html", label: "PRESET-VAULT" },
+        { url: "/rawx-clean.html", label: "RAWX-CLEAN" },
+        { url: "/store-builder.html", label: "STORE-BUILDER" },
+        { url: "/story-quiet.html", label: "STORY-QUIET" },
+        { url: "/story-three.html", label: "STORY-THREE" },
+        { url: "/story-two.html", label: "STORY-TWO" },
+        { url: "/story.html", label: "STORY" },
+        { url: "/apparel/index.html", label: "INDEX" },
+        { url: "/articles-main/asi-regulation-bangla.html", label: "ASI-REGULATION-BANGLA" },
+        { url: "/articles-main/bloom-edtech-bangla.html", label: "BLOOM-EDTECH-BANGLA" },
+        { url: "/articles-main/index-article.html", label: "INDEX-ARTICLE" },
+        { url: "/articles-main/index.html", label: "INDEX" },
+        { url: "/articles-main/rakib-himon-builder.html", label: "RAKIB-HIMON-BUILDER" },
+        { url: "/articles-main/rakib-paradox-bangla.html", label: "RAKIB-PARADOX-BANGLA" },
+        { url: "/articles-main/assets/workflow-architect/image.html", label: "IMAGE" },
+        { url: "/arutemika-eu-main/index.html", label: "INDEX" },
+        { url: "/arutemika-eu-main/dist/index.html", label: "INDEX" },
+        { url: "/arutemika-eu-main/dist/images/gallery/in.html", label: "IN" },
+        { url: "/arutemika-eu-main/images/gallery/in.html", label: "IN" },
+        { url: "/b2b-desk-main/index.html", label: "INDEX" },
+        { url: "/b2b-main/index.html", label: "INDEX" },
+        { url: "/b2b-main/public/404.html", label: "404" },
+        { url: "/bracelets-main/index.html", label: "INDEX" },
+        { url: "/footwear-main/index.html", label: "INDEX" },
+        { url: "/harness-main/gallery.html", label: "GALLERY" },
+        { url: "/harness-main/index.html", label: "INDEX" },
+        { url: "/harness-main/assets/images/photo.html", label: "PHOTO" },
+        { url: "/harness-main/assets/videos/video.html", label: "VIDEO" },
+        { url: "/hat-main/index.html", label: "INDEX" },
+        { url: "/home-main/index.html", label: "INDEX" },
+        { url: "/home-main/assets/inde.html", label: "INDE" },
+        { url: "/home-main/public/404.html", label: "404" },
+        { url: "/home-main/public/offline.html", label: "OFFLINE" },
+        { url: "/hub-main/gemini-test.html", label: "GEMINI-TEST" },
+        { url: "/hub-main/handfilm-tutorial-pack-2.html", label: "HANDFILM-TUTORIAL-PACK-2" },
+        { url: "/hub-main/handsandhead-master-index.html", label: "HANDSANDHEAD-MASTER-INDEX" },
+        { url: "/hub-main/handsandhead-rmg.html", label: "HANDSANDHEAD-RMG" },
+        { url: "/hub-main/handsandhead-teaser.html", label: "HANDSANDHEAD-TEASER" },
+        { url: "/hub-main/handsandhead-terminal-gate.html", label: "HANDSANDHEAD-TERMINAL-GATE" },
+        { url: "/hub-main/handsandhead.html", label: "HANDSANDHEAD" },
+        { url: "/hub-main/index-about.html", label: "INDEX-ABOUT" },
+        { url: "/hub-main/index-article.html", label: "INDEX-ARTICLE" },
+        { url: "/hub-main/index-b2b.html", label: "INDEX-B2B" },
+        { url: "/hub-main/index-denim-livedrive.html", label: "INDEX-DENIM-LIVEDRIVE" },
+        { url: "/hub-main/index-denim.html", label: "INDEX-DENIM" },
+        { url: "/hub-main/index-jute.html", label: "INDEX-JUTE" },
+        { url: "/hub-main/index-os.html", label: "INDEX-OS" },
+        { url: "/hub-main/index-textiles.html", label: "INDEX-TEXTILES" },
+        { url: "/hub-main/index.html", label: "INDEX" },
+        { url: "/hub-main/master-hub.html", label: "MASTER-HUB" },
+        { url: "/hub-main/modules.html", label: "MODULES" },
+        { url: "/hub-main/nexos-core-portal.html", label: "NEXOS-CORE-PORTAL" },
+        { url: "/hub-main/nexos-modules.html", label: "NEXOS-MODULES" },
+        { url: "/hub-main/rakib-paradox-bangla.html", label: "RAKIB-PARADOX-BANGLA" },
+        { url: "/hub-main/rawx-ai-studio.html", label: "RAWX-AI-STUDIO" },
+        { url: "/hub-main/rawx-b2b-lookbook.html", label: "RAWX-B2B-LOOKBOOK" },
+        { url: "/hub-main/rawx-catalogue-dual-mode (1).html", label: "RAWX-CATALOGUE-DUAL-MODE (1)" },
+        { url: "/hub-main/rawx-catalogue-dual-mode.html", label: "RAWX-CATALOGUE-DUAL-MODE" },
+        { url: "/hub-main/rawx-landing-v2.html", label: "RAWX-LANDING-V2" },
+        { url: "/hub-main/rawx-lingerie.html", label: "RAWX-LINGERIE" },
+        { url: "/hub-main/rawx-os-v1.html", label: "RAWX-OS-V1" },
+        { url: "/hub-main/rawx-showcase.html", label: "RAWX-SHOWCASE" },
+        { url: "/hub-main/rawx_hero_slider.html", label: "RAWX_HERO_SLIDER" },
+        { url: "/hub-main/rawx_hero_slider_2.html", label: "RAWX_HERO_SLIDER_2" },
+        { url: "/hub-main/rmg-home.html", label: "RMG-HOME" },
+        { url: "/hub-main/routing-portal.html", label: "ROUTING-PORTAL" },
+        { url: "/hub-main/velocity-b2b-handsandhead.html", label: "VELOCITY-B2B-HANDSANDHEAD" },
+        { url: "/hub-main/assets/textiles/hobby.html", label: "HOBBY" },
+        { url: "/hub-main/assets/thumbs/photo.html", label: "PHOTO" },
+        { url: "/hub-main/assets/videos/intro.html", label: "INTRO" },
+        { url: "/hub-main/assets/workflow-architect/images.html", label: "IMAGES" },
+        { url: "/images/index.html", label: "INDEX" },
+        { url: "/jacket-main/about.html", label: "ABOUT" },
+        { url: "/jacket-main/blog.html", label: "BLOG" },
+        { url: "/jacket-main/catalog.html", label: "CATALOG" },
+        { url: "/jacket-main/contact.html", label: "CONTACT" },
+        { url: "/jacket-main/custom-orders.html", label: "CUSTOM-ORDERS" },
+        { url: "/jacket-main/index.html", label: "INDEX" },
+        { url: "/leather-main/capabilities.html", label: "CAPABILITIES" },
+        { url: "/leather-main/contact.html", label: "CONTACT" },
+        { url: "/leather-main/index-18.html", label: "INDEX-18" },
+        { url: "/leather-main/index.html", label: "INDEX" },
+        { url: "/leather-main/products.html", label: "PRODUCTS" },
+        { url: "/me-main/index.html", label: "INDEX" },
+        { url: "/NexOS-main/index.html", label: "INDEX" },
+        { url: "/NexOS-main/index.template.html", label: "INDEX.TEMPLATE" },
+        { url: "/rawx-clothes-main/index.html", label: "INDEX" },
+        { url: "/rawx-harness/index.html", label: "INDEX" },
+        { url: "/rawx-leather-main/about.html", label: "ABOUT" },
+        { url: "/rawx-leather-main/contact.html", label: "CONTACT" },
+        { url: "/rawx-leather-main/index.html", label: "INDEX" },
+        { url: "/rawx-leather-main/product.html", label: "PRODUCT" },
+        { url: "/rawx-leather-main/shop.html", label: "SHOP" },
+        { url: "/rawx-lingerie-main/index-about.html", label: "INDEX-ABOUT" },
+        { url: "/rawx-lingerie-main/index-b2b.html", label: "INDEX-B2B" },
+        { url: "/rawx-lingerie-main/index-b2c.html", label: "INDEX-B2C" },
+        { url: "/rawx-lingerie-main/index.html", label: "INDEX" },
+        { url: "/rawx-lingerie-main/index2.html", label: "INDEX2" },
+        { url: "/rawx-lingerie-main/index3.html", label: "INDEX3" },
+        { url: "/rawx-lingerie-main/rawx-catalogue-dual-mode.html", label: "RAWX-CATALOGUE-DUAL-MODE" },
+        { url: "/rawx-lingerie-main/rawx-landing-embedded.html", label: "RAWX-LANDING-EMBEDDED" },
+        { url: "/rawx-motion-lab/dashboard.html", label: "DASHBOARD" },
+        { url: "/rawx-motion-lab/index.html", label: "INDEX" },
+        { url: "/rmg-main/index.html", label: "INDEX" },
+        { url: "/rmg-main/assets/video/u.html", label: "U" },
+        { url: "/tee-main/index.html", label: "INDEX" }
+      ];
+
+      // Deduplicate by normalized URL
+      const seen = new Set();
+      const uniquePages = PAGES.filter((p) => {
+        if (!p.url || seen.has(p.url)) return false;
+        seen.add(p.url);
+        return true;
+      });
+
+      const STEPS = [1, 200, 30, 137, 89, 241];
+      let videos = [];
+      let cursor = 0;
+
+      function pickVid(step) {
+        if (!videos.length) return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
+        cursor = (cursor + step + 13) % videos.length;
+        return videos[cursor];
+      }
+
+      function renderIndex() {
+        const host = document.getElementById("rawx-idx-grid");
+        if (!host) return;
+        host.innerHTML = uniquePages.map((pg, i) => `
+          <a class="rawx-idx-card" href="${pg.url}" title="${pg.label}">
+            <video autoplay muted loop playsinline preload="metadata" src="${pickVid(STEPS[i % STEPS.length])}"></video>
+            <div class="rawx-idx-top">
+              <span>${String(i + 1).padStart(2, "0")}</span>
+              <span>▶</span>
+            </div>
+            <div class="rawx-idx-title">${pg.label}</div>
+            <div class="rawx-idx-path">${pg.url}</div>
+          </a>
+        `).join("");
+      }
+
+      document.getElementById("rawx-idx-shuffle").addEventListener("click", renderIndex);
+
+      fetch("/rawx-root/media-manifest.json?v=" + Date.now())
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (d && Array.isArray(d.videos)) videos = d.videos; })
+        .catch(() => {})
+        .finally(renderIndex);
+    })();
+  </script>
+  <script defer src="/rawx-root/story-dock.js"></script>
+  <script defer src="/rawx-root/all-pages-healer.js"></script>
+</body>
+</html>
