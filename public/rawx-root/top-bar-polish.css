@@ -1,0 +1,86 @@
+﻿/* RAWx Top Bar Short Labels & Bold Aesthetic Dropdowns — Zero Italics */
+* {
+  font-style: normal !important;
+}
+
+header button,
+header a[role="button"],
+nav button,
+.rawx-top-pill,
+[data-rawx-nav-pill="1"] {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 900 !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  padding: 0.52rem 1.05rem !important;
+  border-radius: 6px !important;
+  background: linear-gradient(180deg, #14141f 0%, #09090e 100%) !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(250, 204, 21, 0.42) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.48rem !important;
+  cursor: pointer !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+header button:hover,
+header a[role="button"]:hover,
+nav button:hover,
+.rawx-top-pill:hover,
+[data-rawx-nav-pill="1"]:hover,
+[data-rawx-nav-pill="1"][aria-expanded="true"] {
+  transform: translateY(-2px) !important;
+  background: linear-gradient(135deg, #e11d48 0%, #9f1239 100%) !important;
+  border-color: #facc15 !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 26px rgba(225, 29, 72, 0.42), 0 0 0 1px #facc15 !important;
+}
+
+[data-rawx-nav-pill="1"] .rawx-caret {
+  color: #facc15 !important;
+  font-size: 0.72rem !important;
+  font-weight: 900 !important;
+  transition: transform 0.22s ease !important;
+}
+
+[data-rawx-nav-pill="1"]:hover .rawx-caret,
+[data-rawx-nav-pill="1"][aria-expanded="true"] .rawx-caret {
+  color: #ffffff !important;
+  transform: rotate(180deg) !important;
+}
+
+/* Bold Aesthetic Dropdown Panels */
+header [role="menu"],
+header .dropdown-menu,
+header ul[class*="dropdown"],
+header div[class*="dropdown"],
+nav [role="menu"] {
+  background: #07070c !important;
+  border: 1.5px solid #facc15 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.92) !important;
+  padding: 0.5rem !important;
+  backdrop-filter: blur(16px) !important;
+}
+
+header [role="menu"] a,
+header .dropdown-menu a,
+header div[class*="dropdown"] a {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em !important;
+  border-radius: 5px !important;
+  padding: 0.55rem 0.85rem !important;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease !important;
+}
+
+header [role="menu"] a:hover,
+header .dropdown-menu a:hover,
+header div[class*="dropdown"] a:hover {
+  background: #e11d48 !important;
+  color: #ffffff !important;
+  transform: translateX(3px) !important;
+}
