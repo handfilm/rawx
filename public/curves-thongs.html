@@ -16,94 +16,130 @@
     <header class="rawx-ct-head">
       <div class="rawx-ct-controls">
         <span class="rawx-ct-brand">RAWx</span>
-        <button type="button" id="rawx-ct-shuffle" class="rawx-ct-btn" title="Shuffle" aria-label="Shuffle">↻</button>
+        <button type="button" id="rawx-ct-shuffle" class="rawx-ct-btn" title="Shuffle Hub Reels" aria-label="Shuffle Hub Reels">↻</button>
         <button type="button" id="rawx-ct-push" class="rawx-ct-btn active" title="Send to Builder" aria-label="Send to Builder">⚡</button>
         <button type="button" id="rawx-ct-export" class="rawx-ct-btn" title="Export JSON" aria-label="Export JSON">↓</button>
       </div>
       <span class="rawx-ct-arch">ARCH // RAKIB HIMON</span>
     </header>
 
-    <main class="rawx-ct-grid" id="rawx-ct-grid"></main>
+    <main class="rawx-ct-chapters" id="rawx-ct-chapters"></main>
   </div>
 
   <script>
     (function () {
-      const CAST = [
-        { code: "CURVE // 01", name: "Ananya Roy",  tag: "CURVES", step: 1,   glyph: "◈" },
-        { code: "THONG // 02", name: "Zoya Rahman", tag: "THONGS", step: 200, glyph: "▶" },
-        { code: "CURVE // 03", name: "Meera Nair",  tag: "CURVES", step: 30,  glyph: "↻" },
-        { code: "THONG // 04", name: "Tara Sen",    tag: "THONGS", step: 137, glyph: "⚡" },
-        { code: "CURVE // 05", name: "Nadia Karim", tag: "CURVES", step: 89,  glyph: "✦" },
-        { code: "THONG // 06", name: "Rhea Das",    tag: "THONGS", step: 241, glyph: "◎" }
+      const STORY_CHAPTERS = [
+        { code: "CURVE // 01", name: "Ananya Roy",  tag: "CURVES", style: "style-hero-banner", slots: 1, step: 1,   glyph: "◈" },
+        { code: "THONG // 02", name: "Zoya Rahman", tag: "THONGS", style: "style-split-pair",  slots: 2, step: 200, glyph: "▶" },
+        { code: "CURVE // 03", name: "Meera Nair",  tag: "CURVES", style: "style-triple-reel", slots: 3, step: 30,  glyph: "↻" },
+        { code: "THONG // 04", name: "Tara Sen",    tag: "THONGS", style: "style-bento-focus", slots: 2, step: 137, glyph: "⚡" },
+        { code: "CURVE // 05", name: "Nadia Karim", tag: "CURVES", style: "style-tall-frame",  slots: 2, step: 89,  glyph: "✦" },
+        { code: "THONG // 06", name: "Rhea Das",    tag: "THONGS", style: "style-dual-strip",  slots: 2, step: 241, glyph: "◎" }
       ];
 
       let videos = [];
       let cursor = 0;
-      let storyItems = [];
+      let storySnapshot = [];
 
-      function pickVid(step) {
+      function extractHubVideos(manifest) {
+        const list = [];
+        const seen = new Set();
+        function addUrl(u) {
+          if (typeof u === "string" && u.trim() && !seen.has(u.trim())) {
+            seen.add(u.trim());
+            list.push(u.trim());
+          }
+        }
+        if (manifest) {
+          if (Array.isArray(manifest.videos)) manifest.videos.forEach(addUrl);
+          Object.values(manifest).forEach((val) => {
+            if (Array.isArray(val)) {
+              val.forEach((item) => {
+                if (typeof item === "string" && /\.(mp4|webm|mov|m4v)(\?|$)/i.test(item)) addUrl(item);
+                else if (item && typeof item === "object") {
+                  const candidate = item.src || item.url || item.video;
+                  if (typeof candidate === "string") addUrl(candidate);
+                }
+              });
+            }
+          });
+        }
+        return list;
+      }
+
+      function pickHubVid(step) {
         if (!videos.length) return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
         cursor = (cursor + step + 19) % videos.length;
         return videos[cursor];
       }
 
-      function renderStory() {
-        const host = document.getElementById("rawx-ct-grid");
+      function renderChapters() {
+        const host = document.getElementById("rawx-ct-chapters");
         if (!host) return;
-        storyItems = [];
+        storySnapshot = [];
 
-        host.innerHTML = CAST.map((item, idx) => {
-          const src = pickVid(item.step);
-          storyItems.push({
-            slot: idx + 1,
-            code: item.code,
-            name: item.name,
-            tag: item.tag,
-            step: item.step,
-            src
+        host.innerHTML = STORY_CHAPTERS.map((ch, cIdx) => {
+          const reels = [];
+          for (let s = 0; s < ch.slots; s++) {
+            reels.push(pickHubVid(ch.step + s * 30));
+          }
+          storySnapshot.push({
+            chapter: cIdx + 1,
+            code: ch.code,
+            name: ch.name,
+            tag: ch.tag,
+            style: ch.style,
+            step: ch.step,
+            reels
           });
 
-          return `
-            <article class="rawx-ct-card" data-ct-step="${item.step}" title="${item.name}">
+          const cardsHtml = reels.map((src, sIdx) => `
+            <article class="rawx-ct-card ${sIdx === 0 ? "is-primary" : ""}" data-ct-step="${ch.step + sIdx * 30}" data-ch-idx="${cIdx}" data-slot-idx="${sIdx}" title="${ch.name}">
               <video autoplay muted loop playsinline preload="metadata" src="${src}"></video>
               <div class="rawx-ct-top">
-                <span>${item.code}</span>
-                <span class="rawx-ct-glyph">${item.glyph}</span>
+                <span>${ch.code}</span>
+                <span class="rawx-ct-glyph">${ch.glyph}</span>
               </div>
               <div class="rawx-ct-bottom">
                 <div>
-                  <div class="rawx-ct-name">${item.name}</div>
-                  <div class="rawx-ct-tag">${item.tag}</div>
+                  <div class="rawx-ct-name">${ch.name}</div>
+                  <div class="rawx-ct-tag">${ch.tag}</div>
                 </div>
               </div>
             </article>
-          `;
+          `).join("");
+
+          return `<section class="rawx-ch-row ${ch.style}">${cardsHtml}</section>`;
         }).join("");
 
-        host.querySelectorAll(".rawx-ct-card").forEach((card, idx) => {
+        host.querySelectorAll(".rawx-ct-card").forEach((card) => {
           card.addEventListener("mouseenter", () => {
             const v = card.querySelector("video");
             const st = Number(card.getAttribute("data-ct-step") || 30);
+            const cIdx = Number(card.getAttribute("data-ch-idx") || 0);
+            const sIdx = Number(card.getAttribute("data-slot-idx") || 0);
             if (v && videos.length > 1) {
-              const nextSrc = pickVid(st);
+              const nextSrc = pickHubVid(st);
               v.src = nextSrc;
               v.play().catch(() => {});
-              if (storyItems[idx]) storyItems[idx].src = nextSrc;
+              if (storySnapshot[cIdx] && storySnapshot[cIdx].reels) {
+                storySnapshot[cIdx].reels[sIdx] = nextSrc;
+              }
             }
           });
         });
       }
 
-      document.getElementById("rawx-ct-shuffle").addEventListener("click", renderStory);
+      document.getElementById("rawx-ct-shuffle").addEventListener("click", renderChapters);
 
       document.getElementById("rawx-ct-push").addEventListener("click", () => {
         const schema = {
           engine: "RAWx-Section-OS",
           story: "CURVES & THONGS",
           currency: "USD",
-          sections: storyItems.slice(0, 4).map((s, idx) => ({
+          sections: storySnapshot.slice(0, 4).map((s, idx) => ({
             id: "ct-" + (idx + 1),
-            type: idx % 2 === 0 ? "hero" : "drop",
+            type: idx % 2 === 0 ? "hero" : "theater",
             title: "RAWx // " + s.name.toUpperCase(),
             step: s.step
           }))
@@ -115,7 +151,7 @@
       });
 
       document.getElementById("rawx-ct-export").addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify({ brand: "RAWx", story: "Curves & Thongs", items: storyItems }, null, 2)], { type: "application/json" });
+        const blob = new Blob([JSON.stringify({ brand: "RAWx", story: "Curves & Thongs", chapters: storySnapshot }, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
@@ -126,9 +162,9 @@
 
       fetch("/rawx-root/media-manifest.json?v=" + Date.now())
         .then((r) => (r.ok ? r.json() : null))
-        .then((d) => { if (d && Array.isArray(d.videos)) videos = d.videos; })
+        .then((d) => { videos = extractHubVideos(d); })
         .catch(() => {})
-        .finally(renderStory);
+        .finally(renderChapters);
     })();
   </script>
   <script defer src="/rawx-root/massive-governor.js"></script>
