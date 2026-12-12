@@ -1,32 +1,66 @@
 ﻿(function () {
-  if (window.__RAWX_LEFT_MENU_AND_PRO_SB__) return;
-  window.__RAWX_LEFT_MENU_AND_PRO_SB__ = true;
+  if (window.__RAWX_SEPARATED_MENU_AND_STORY_CATALOG__) return;
+  window.__RAWX_SEPARATED_MENU_AND_STORY_CATALOG__ = true;
 
-  const PANELS = [
-    { num: "01", title: "MAIN HUB",          sub: "ZERO-DEVIATION ROOT",     cat: "PANELS",  url: "/",                      step: 1   },
-    { num: "02", title: "ALL STORIES HUB",   sub: "16 UNIFIED CHAPTERS",     cat: "STORIES", url: "/stories-hub.html",      step: 30  },
-    { num: "03", title: "SINGLE STORY",      sub: "DUAL-PANE THEATER",       cat: "STORIES", url: "/single-story.html",     step: 200 },
-    { num: "04", title: "ORTHODOX RAW",      sub: "অর্থোডক্স র · ऑर्थोडॉक्स रॉ", cat: "STORIES", url: "/orthodox-raw.html",     step: 57  },
-    { num: "05", title: "CURVES & CRACKS",   sub: "ACTIVEWEAR · TRILINGUAL", cat: "STORIES", url: "/activewear-curves.html",step: 137 },
-    { num: "06", title: "THONGS & GARTER",   sub: "টেনশন স্ট্র্যাপ · HARDWARE",cat: "STORIES", url: "/thongs-garter.html",    step: 89  },
-    { num: "07", title: "MICRO GLUTES EYES", sub: "RAWx SKIN · 6 ACTS",      cat: "STORIES", url: "/micro-glutes-eyes.html",step: 241 },
-    { num: "08", title: "CURVES & THONGS",   sub: "SOUTH ASIAN CAST",        cat: "STORIES", url: "/curves-thongs.html",    step: 113 },
-    { num: "09", title: "LEATHER BAGS",      sub: "2.4MM HIDE · 316L STEEL", cat: "WINGS",   url: "/leather-bags.html",     step: 311 },
-    { num: "10", title: "SLIDER CINEMA",     sub: "5 KINETIC RAILS",         cat: "CINEMA",  url: "/slider-cinema.html",    step: 17  },
-    { num: "11", title: "HIDE & 316L VAULT", sub: "15 HARDWARE STYLES",      cat: "WINGS",   url: "/hardware-vault.html",   step: 73  },
-    { num: "12", title: "QUIET",             sub: "সংযত অবয়ব · STILLNESS",  cat: "STORIES", url: "/story-quiet.html",      step: 151 },
-    { num: "13", title: "REEL STRIP",        sub: "VERTICAL FILMSTRIP",      cat: "CINEMA",  url: "/reel-strip.html",       step: 181 },
-    { num: "14", title: "LOOKBOOK SPLIT",    sub: "DUAL EDITORIAL",          cat: "CINEMA",  url: "/lookbook-split.html",   step: 211 },
-    { num: "15", title: "BENTO MATRIX",      sub: "MULTI-SPAN GRID",         cat: "CINEMA",  url: "/bento-matrix.html",     step: 251 },
-    { num: "16", title: "STORE BUILDER",     sub: "SECTION & CMS OS",        cat: "PANELS",  url: "/store-builder.html",    step: 281 },
-    { num: "17", title: "PRESET VAULT",      sub: "SELLABLE JSON PACKS",     cat: "PANELS",  url: "/preset-vault.html",     step: 307 },
-    { num: "18", title: "SNAPSHOT VAULT",    sub: "VERSION DIFF & RESTORE",  cat: "PANELS",  url: "/snapshot-vault.html",   step: 19  }
+  // 1. MAIN MENU PAGES ONLY (WINGS · ECO SYSTEM · ARCHITECT — NO STORIES)
+  const MAIN_MENU_SECTIONS = [
+    {
+      pillar: "WINGS",
+      code: "01 // ATELIER WINGS",
+      items: [
+        { num: "W1", title: "LINGERIE ATELIER",     sub: "INTIMATE ARCHITECTURE",     url: "/rawx-lingerie-main/", step: 1   },
+        { num: "W2", title: "HARNESS SYSTEMS",      sub: "316L HARDWARE STRAPS",      url: "/hardware-vault.html",   step: 73  },
+        { num: "W3", title: "LEATHER BAGS WING",    sub: "2.4MM FULL-GRAIN HIDE",     url: "/leather-bags.html",     step: 311 },
+        { num: "W4", title: "HIDE & 316L BRACELETS",sub: "15 MODULAR STYLES",         url: "/hardware-vault.html",   step: 137 },
+        { num: "W5", title: "CLEAN STAGE",          sub: "MINIMAL WING SHOWCASE",     url: "/rawx-clean.html",       step: 89  }
+      ]
+    },
+    {
+      pillar: "ECO SYSTEM",
+      code: "02 // PLATFORM PORTALS",
+      items: [
+        { num: "E1", title: "HANDS & HEAD HOME",    sub: "CORPORATE ROOT HUB",        url: "/",                      step: 1   },
+        { num: "E2", title: "STORE & SECTION OS",   sub: "LIVE CUSTOMIZER BUILDER",   url: "/store-builder.html",    step: 251 },
+        { num: "E3", title: "PRESET VAULT",         sub: "SELLABLE JSON PACKS",       url: "/preset-vault.html",     step: 281 },
+        { num: "E4", title: "SNAPSHOT VAULT",       sub: "VERSION DIFF & RESTORE",    url: "/snapshot-vault.html",   step: 307 },
+        { num: "E5", title: "PAGES DIRECTORY",      sub: "ALL 125+ SYSTEM ROUTES",    url: "/pages-index.html",      step: 19  }
+      ]
+    },
+    {
+      pillar: "ARCHITECT",
+      code: "03 // RAKIB HIMON",
+      items: [
+        { num: "A1", title: "ARCHITECT MONOGRAPH",  sub: "25+ YRS RMG & LEATHER",     url: "/",                      step: 30  },
+        { num: "A2", title: "THEME MATRIX",         sub: "MULTI-THEME ENGINE",        url: "/theme-matrix.html",     step: 113 },
+        { num: "A3", title: "BENTO MATRIX",         sub: "ARCHITECTURAL GRID",        url: "/bento-matrix.html",     step: 211 },
+        { num: "A4", title: "LOOKBOOK SPLIT",       sub: "EDITORIAL MONOGRAPH",       url: "/lookbook-split.html",   step: 181 },
+        { num: "A5", title: "REEL STRIP",           sub: "VERTICAL FILM ENGINE",      url: "/reel-strip.html",       step: 151 }
+      ]
+    }
+  ];
+
+  // 2. SUPER-CATALOGED STORIES ONLY (FOR BOTTOM RED ROUND BUTTON & NUMBER SLIDER)
+  const STORY_CATALOG = [
+    { num: "01", title: "ALL STORIES HUB",   sub: "16 UNIFIED CHAPTERS",      cat: "MASTER ARCHIVE",     url: "/stories-hub.html",      step: 1   },
+    { num: "02", title: "SINGLE STORY",      sub: "DUAL-PANE THEATER",        cat: "MASTER ARCHIVE",     url: "/single-story.html",     step: 200 },
+    { num: "03", title: "ORTHODOX RAW",      sub: "অর্থোডক্স র · ऑर्थोडॉक्स रॉ", cat: "TRILINGUAL EDITION", url: "/orthodox-raw.html",     step: 57  },
+    { num: "04", title: "CURVES & CRACKS",   sub: "কার্ভস · कर्व्स एंड क्रैक्स", cat: "TRILINGUAL EDITION", url: "/activewear-curves.html",step: 137 },
+    { num: "05", title: "THONGS & GARTER",   sub: "টেনশন · टेंशन स्ट्रैप",     cat: "TRILINGUAL EDITION", url: "/thongs-garter.html",    step: 89  },
+    { num: "06", title: "QUIET",             sub: "সংযত অবয়ব · STILLNESS",   cat: "TRILINGUAL EDITION", url: "/story-quiet.html",      step: 151 },
+    { num: "07", title: "MICRO GLUTES EYES", sub: "RAWx SKIN · 6 ACTS",       cat: "SKIN & SILHOUETTE",  url: "/micro-glutes-eyes.html",step: 241 },
+    { num: "08", title: "CURVES & THONGS",   sub: "SOUTH ASIAN CAST",         cat: "SKIN & SILHOUETTE",  url: "/curves-thongs.html",    step: 113 },
+    { num: "09", title: "SLIDER CINEMA",     sub: "5 KINETIC RAILS",          cat: "MOTION & CINEMA",    url: "/slider-cinema.html",    step: 17  },
+    { num: "10", title: "REEL STRIP",        sub: "VERTICAL FILMSTRIP",       cat: "MOTION & CINEMA",    url: "/reel-strip.html",       step: 181 },
+    { num: "11", title: "LOOKBOOK SPLIT",    sub: "DUAL EDITORIAL",           cat: "MOTION & CINEMA",    url: "/lookbook-split.html",   step: 211 },
+    { num: "12", title: "BENTO MATRIX",      sub: "MULTI-SPAN GRID",          cat: "MOTION & CINEMA",    url: "/bento-matrix.html",     step: 251 },
+    { num: "13", title: "LEATHER MONOLITH",  sub: "2.4MM HIDE STORY",         cat: "ATELIER STORIES",    url: "/leather-bags.html",     step: 311 },
+    { num: "14", title: "HIDE & 316L STORY", sub: "15 HARDWARE ACTS",         cat: "ATELIER STORIES",    url: "/hardware-vault.html",   step: 73  }
   ];
 
   let videos = [];
   let cursor = 0;
   let activeSbCat = "ALL";
-  let selectedSb = PANELS[1];
+  let selectedStory = STORY_CATALOG[0];
   let sbRate = 1;
   let sbAutoTimer = null;
 
@@ -36,49 +70,57 @@
     return videos[cursor];
   }
 
-  function buildLeftDrawerAndProStoryboard() {
+  function mountAll() {
     if (!document.body) return;
 
-    // Clean any old conflicting overlays
-    ["rawx-left-mega-drawer", "rawx-pro-sb-btn", "rawx-pro-sb-modal", "rawx-orbit-story-btn", "rawx-massive-story-panel"].forEach((id) => {
+    ["rawx-left-mega-drawer", "rawx-pro-sb-btn", "rawx-pro-sb-modal", "rawx-num-story-dock"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.remove();
     });
 
-    // 1. Build Left Mega Drawer with Dynamic Video Playback
+    const path = window.location.pathname || "/";
+
+    // =========================================================================
+    // A. LEFT MAIN MENU DRAWER (WINGS · ECO SYSTEM · ARCHITECT — NO STORIES)
+    // =========================================================================
     const drawer = document.createElement("aside");
     drawer.id = "rawx-left-mega-drawer";
-    drawer.setAttribute("aria-hidden", "true");
+    drawer.setAttribute("data-open", "0");
     drawer.innerHTML = `
-      <div class="rawx-lmd-head">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span class="rawx-lmd-title">RAWx // ALL PANELS &amp; WINGS</span>
-          <button type="button" id="rawx-lmd-shuf" class="rawx-sb-pill" title="Shuffle Reels">↻</button>
+      <div class="rawx-lmd-bar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="rawx-lmd-brand">RAWx // NAVIGATION</span>
+          <button type="button" id="rawx-lmd-shuf" class="rawx-lmd-pill" title="Shuffle Wing Reels">↻</button>
         </div>
-        <button type="button" id="rawx-lmd-close" class="rawx-sb-close" title="Close Menu">✕</button>
+        <button type="button" id="rawx-lmd-close" class="rawx-lmd-close" title="Close Menu">✕</button>
       </div>
-      <div class="rawx-lmd-grid" id="rawx-lmd-grid"></div>
+      <div class="rawx-lmd-columns" id="rawx-lmd-columns"></div>
     `;
     document.body.appendChild(drawer);
 
-    function renderLeftDrawer() {
-      const grid = document.getElementById("rawx-lmd-grid");
-      if (!grid) return;
-      grid.innerHTML = PANELS.map((p) => `
-        <a class="rawx-lmd-card" href="${p.url}" data-pstep="${p.step}" title="${p.title}">
-          <video autoplay muted loop playsinline preload="metadata" src="${pickVid(p.step)}"></video>
-          <div class="rawx-lmd-top"><span>${p.num} // ${p.cat}</span><span>↗</span></div>
-          <div class="rawx-lmd-bot">
-            <div class="rawx-lmd-name">${p.title}</div>
-            <div class="rawx-lmd-sub">${p.sub}</div>
-          </div>
-        </a>
+    function renderMainMenu() {
+      const cols = document.getElementById("rawx-lmd-columns");
+      if (!cols) return;
+      cols.innerHTML = MAIN_MENU_SECTIONS.map((sec) => `
+        <div class="rawx-lmd-col">
+          <div class="rawx-lmd-col-head"><span>${sec.pillar}</span><span>${sec.code}</span></div>
+          ${sec.items.map((item) => `
+            <a class="rawx-lmd-card" href="${item.url}" data-mstep="${item.step}" title="${item.title}">
+              <video autoplay muted loop playsinline preload="metadata" src="${pickVid(item.step)}"></video>
+              <div class="rawx-lmd-top"><span>${item.num}</span><span>↗</span></div>
+              <div class="rawx-lmd-bot">
+                <div class="rawx-lmd-name">${item.title}</div>
+                <div class="rawx-lmd-sub">${item.sub}</div>
+              </div>
+            </a>
+          `).join("")}
+        </div>
       `).join("");
 
-      grid.querySelectorAll(".rawx-lmd-card").forEach((card) => {
+      cols.querySelectorAll(".rawx-lmd-card").forEach((card) => {
         card.addEventListener("mouseenter", () => {
           const v = card.querySelector("video");
-          const s = Number(card.getAttribute("data-pstep") || 30);
+          const s = Number(card.getAttribute("data-mstep") || 30);
           if (v && videos.length > 1) {
             v.src = pickVid(s);
             v.play().catch(() => {});
@@ -87,96 +129,132 @@
       });
     }
 
+    function findTopLeftMenuBtn() {
+      const btns = Array.from(document.querySelectorAll("header button, #menu-toggle"));
+      return btns.find((b) => !b.closest("#rawx-left-mega-drawer") && /menu|close/i.test((b.textContent || "").trim()));
+    }
+
     function setLeftDrawer(open) {
+      const topBtn = findTopLeftMenuBtn();
       if (open) {
-        renderLeftDrawer();
-        drawer.classList.add("is-open");
-        drawer.style.setProperty("display", "flex", "important");
-        drawer.setAttribute("aria-hidden", "false");
+        renderMainMenu();
+        drawer.setAttribute("data-open", "1");
+        if (topBtn && !/close/i.test(topBtn.textContent || "")) topBtn.textContent = "✕ CLOSE";
       } else {
-        drawer.classList.remove("is-open");
-        drawer.style.setProperty("display", "none", "important");
-        drawer.setAttribute("aria-hidden", "true");
-        // Sync top-left MENU button text back to = MENU if needed
-        document.querySelectorAll("header button").forEach((b) => {
-          if (/close/i.test((b.textContent || "").trim())) {
-            b.textContent = "≡ MENU";
-          }
-        });
+        drawer.setAttribute("data-open", "0");
+        if (topBtn && /close/i.test(topBtn.textContent || "")) topBtn.textContent = "≡ MENU";
       }
     }
 
+    document.getElementById("rawx-lmd-shuf").addEventListener("click", renderMainMenu);
     document.getElementById("rawx-lmd-close").addEventListener("click", () => setLeftDrawer(false));
-    document.getElementById("rawx-lmd-shuf").addEventListener("click", renderLeftDrawer);
 
-    // Intercept top-left = MENU / CLOSE button clicks reliably
-    document.addEventListener("click", (e) => {
-      const btn = e.target && e.target.closest("header button, #menu-toggle, [aria-label*='Menu']");
-      if (!btn) return;
-      const label = (btn.textContent || "").trim();
-      if (/menu|close/i.test(label) && !btn.closest("#rawx-left-mega-drawer") && !btn.closest("#rawx-pro-sb-modal")) {
-        const willOpen = drawer.getAttribute("aria-hidden") !== "false";
-        setLeftDrawer(willOpen);
-        btn.textContent = willOpen ? "✕ CLOSE" : "≡ MENU";
-      }
-    }, true);
+    const topBtn = findTopLeftMenuBtn();
+    if (topBtn) {
+      topBtn.addEventListener("click", () => {
+        setTimeout(() => {
+          const isCloseLabel = /close/i.test((topBtn.textContent || "").trim());
+          const currentlyOpen = drawer.getAttribute("data-open") === "1";
+          if (isCloseLabel !== currentlyOpen) setLeftDrawer(isCloseLabel);
+        }, 20);
+      });
+      const mo = new MutationObserver(() => {
+        const isCloseLabel = /close/i.test((topBtn.textContent || "").trim());
+        const currentlyOpen = drawer.getAttribute("data-open") === "1";
+        if (isCloseLabel && !currentlyOpen) setLeftDrawer(true);
+        if (!isCloseLabel && currentlyOpen) setLeftDrawer(false);
+      });
+      mo.observe(topBtn, { childList: true, characterData: true, subtree: true });
+      if (/close/i.test((topBtn.textContent || "").trim())) setLeftDrawer(true);
+    }
 
-    // 2. Build Pro Red Round Storyboard Button & Fullscreen Theater
+    // =========================================================================
+    // B. FIXED BOTTOM STORY NUMBER SLIDER (WITH ‹ AND › ARROWS)
+    // =========================================================================
+    const dock = document.createElement("nav");
+    dock.id = "rawx-num-story-dock";
+    dock.setAttribute("aria-label", "Story Number Slider");
+    dock.innerHTML = `
+      <button type="button" class="rawx-slider-arrow" id="rawx-sl-prev" title="Scroll Stories Left" aria-label="Scroll Left">‹</button>
+      <div class="rawx-slider-track" id="rawx-slider-track">
+        ${STORY_CATALOG.map((s) => `
+          <a href="${s.url}" class="rawx-num-pill ${path === s.url ? "is-active" : ""}" title="${s.num} · ${s.title}" aria-label="${s.title}">${s.num}</a>
+        `).join("")}
+      </div>
+      <button type="button" class="rawx-slider-arrow" id="rawx-sl-next" title="Scroll Stories Right" aria-label="Scroll Right">›</button>
+    `;
+    document.body.appendChild(dock);
+
+    const track = document.getElementById("rawx-slider-track");
+    const activePill = track ? track.querySelector(".is-active") : null;
+    if (activePill && track) {
+      track.scrollLeft = Math.max(0, activePill.offsetLeft - track.clientWidth / 2 + 14);
+    }
+    document.getElementById("rawx-sl-prev").addEventListener("click", () => {
+      if (track) track.scrollBy({ left: -160, behavior: "smooth" });
+    });
+    document.getElementById("rawx-sl-next").addEventListener("click", () => {
+      if (track) track.scrollBy({ left: 160, behavior: "smooth" });
+    });
+
+    // =========================================================================
+    // C. SUPER-CATALOGED STORY PANEL (OPENED BY BOTTOM-RIGHT RED ROUND BUTTON)
+    // =========================================================================
     const sbModal = document.createElement("div");
     sbModal.id = "rawx-pro-sb-modal";
-    sbModal.setAttribute("aria-hidden", "true");
+    sbModal.setAttribute("data-open", "0");
     sbModal.innerHTML = `
-      <div class="rawx-sb-topbar">
+      <div class="rawx-lmd-bar">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span class="rawx-lmd-title">RAWx // PRO STORYBOARD</span>
-          <button type="button" class="rawx-sb-pill is-active" data-sbcat="ALL">ALL (18)</button>
-          <button type="button" class="rawx-sb-pill" data-sbcat="STORIES">STORIES</button>
-          <button type="button" class="rawx-sb-pill" data-sbcat="CINEMA">CINEMA</button>
-          <button type="button" class="rawx-sb-pill" data-sbcat="WINGS">WINGS</button>
-          <button type="button" class="rawx-sb-pill" data-sbcat="PANELS">PANELS</button>
+          <span class="rawx-lmd-brand">RAWx // STORY CATALOG</span>
+          <button type="button" class="rawx-lmd-pill is-active" data-sbcat="ALL">ALL (${STORY_CATALOG.length})</button>
+          <button type="button" class="rawx-lmd-pill" data-sbcat="TRILINGUAL EDITION">EN · BN · HI</button>
+          <button type="button" class="rawx-lmd-pill" data-sbcat="SKIN & SILHOUETTE">SKIN &amp; CURVES</button>
+          <button type="button" class="rawx-lmd-pill" data-sbcat="MOTION & CINEMA">CINEMA</button>
+          <button type="button" class="rawx-lmd-pill" data-sbcat="ATELIER STORIES">ATELIER</button>
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <button type="button" id="rawx-sb-auto" class="rawx-sb-pill">▶ AUTO</button>
-          <button type="button" id="rawx-sb-speed" class="rawx-sb-pill">1.0×</button>
-          <button type="button" id="rawx-sb-shuf" class="rawx-sb-pill" title="Shuffle">↻</button>
-          <button type="button" id="rawx-sb-push" class="rawx-sb-pill" title="Send to Builder">⚡</button>
-          <button type="button" id="rawx-sb-close" class="rawx-sb-close" title="Close (Esc)">✕</button>
+          <button type="button" id="rawx-sb-auto" class="rawx-lmd-pill">▶ AUTO</button>
+          <button type="button" id="rawx-sb-speed" class="rawx-lmd-pill">1.0×</button>
+          <button type="button" id="rawx-sb-shuf" class="rawx-lmd-pill" title="Shuffle Reels">↻</button>
+          <button type="button" id="rawx-sb-push" class="rawx-lmd-pill" title="Push Story to Builder">⚡</button>
+          <button type="button" id="rawx-sb-close" class="rawx-lmd-close" title="Close (Esc)">✕</button>
         </div>
       </div>
 
-      <div class="rawx-sb-stage">
-        <div class="rawx-sb-monitor">
-          <div class="rawx-sb-monitor-grid">
-            <div class="rawx-sb-mon-cell is-hero"><video id="rawx-sb-v1" autoplay muted loop playsinline preload="metadata"></video></div>
-            <div class="rawx-sb-mon-cell"><video id="rawx-sb-v2" autoplay muted loop playsinline preload="metadata"></video></div>
-            <div class="rawx-sb-mon-cell"><video id="rawx-sb-v3" autoplay muted loop playsinline preload="metadata"></video></div>
+      <div class="rawx-sb-split">
+        <div class="rawx-lmd-hero-vid" style="min-height:360px;">
+          <div style="position:absolute;inset:0;display:grid;grid-template-columns:1.6fr 0.8fr;grid-template-rows:1fr 1fr;gap:3px;background:#050507;">
+            <div style="grid-row:1 / span 2;overflow:hidden;"><video id="rawx-sb-v1" autoplay muted loop playsinline preload="metadata" style="position:static;width:100%;height:100%;object-fit:cover;opacity:0.92;"></video></div>
+            <div style="overflow:hidden;"><video id="rawx-sb-v2" autoplay muted loop playsinline preload="metadata" style="position:static;width:100%;height:100%;object-fit:cover;opacity:0.86;"></video></div>
+            <div style="overflow:hidden;"><video id="rawx-sb-v3" autoplay muted loop playsinline preload="metadata" style="position:static;width:100%;height:100%;object-fit:cover;opacity:0.86;"></video></div>
           </div>
-          <div class="rawx-sb-mon-top">
-            <span style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;font-weight:800;color:#facc15;" id="rawx-sb-code">02 // STORIES</span>
-            <a href="/stories-hub.html" id="rawx-sb-launch" class="rawx-sb-pill is-active">OPEN STAGE ↗</a>
+          <div style="position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;font-weight:800;color:#facc15;" id="rawx-sb-code">01 // MASTER ARCHIVE</span>
+            <a href="/stories-hub.html" id="rawx-sb-launch" class="rawx-lmd-pill is-active">OPEN STORY ↗</a>
           </div>
-          <div class="rawx-sb-mon-bot">
-            <div class="rawx-sb-mon-title" id="rawx-sb-title">ALL STORIES HUB</div>
+          <div style="position:relative;z-index:3;">
+            <div style="font-family:'Syne',sans-serif;font-weight:900;font-size:clamp(1.6rem,2.8vw,2.4rem);line-height:0.98;color:#ffffff;" id="rawx-sb-title">ALL STORIES HUB</div>
             <div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:#fda4af;margin-top:4px;" id="rawx-sb-sub">16 UNIFIED CHAPTERS</div>
           </div>
         </div>
 
-        <div class="rawx-sb-frames" id="rawx-sb-frames"></div>
+        <div class="rawx-sb-catalog-groups" id="rawx-sb-catalog-groups"></div>
       </div>
     `;
 
     const sbBtn = document.createElement("button");
     sbBtn.id = "rawx-pro-sb-btn";
     sbBtn.type = "button";
-    sbBtn.title = "Pro Storyboard (M)";
-    sbBtn.setAttribute("aria-label", "Pro Storyboard");
+    sbBtn.title = "Stories Catalog (M)";
+    sbBtn.setAttribute("aria-label", "Stories Catalog");
     sbBtn.innerHTML = `<span class="rawx-sb-ico">◈</span>`;
 
     document.body.appendChild(sbModal);
     document.body.appendChild(sbBtn);
 
-    function syncStoryboard(item) {
-      selectedSb = item;
+    function syncStoryTheater(item) {
+      selectedStory = item;
       const code = document.getElementById("rawx-sb-code");
       const title = document.getElementById("rawx-sb-title");
       const sub = document.getElementById("rawx-sb-sub");
@@ -194,71 +272,83 @@
           v.play().catch(() => {});
         }
       });
-
-      sbModal.querySelectorAll(".rawx-sb-frame").forEach((el) => {
-        el.classList.toggle("is-active", el.getAttribute("data-sbnum") === item.num);
-      });
     }
 
-    function renderFrames() {
-      const host = document.getElementById("rawx-sb-frames");
+    function renderStoryCatalog() {
+      const host = document.getElementById("rawx-sb-catalog-groups");
       if (!host) return;
-      const list = activeSbCat === "ALL" ? PANELS : PANELS.filter((x) => x.cat === activeSbCat);
-      host.innerHTML = list.map((p) => `
-        <a class="rawx-sb-frame ${selectedSb.num === p.num ? "is-active" : ""}" href="${p.url}" data-sbnum="${p.num}" title="${p.title}">
-          <video autoplay muted loop playsinline preload="metadata" src="${pickVid(p.step)}"></video>
-          <div class="rawx-sb-frame-top" style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:0.64rem;font-weight:800;color:#facc15;">
-            <span>${p.num}</span><span>↗</span>
+
+      const filtered = activeSbCat === "ALL"
+        ? STORY_CATALOG
+        : STORY_CATALOG.filter((x) => x.cat === activeSbCat);
+
+      // Group stories by catalog category
+      const groups = {};
+      filtered.forEach((s) => {
+        if (!groups[s.cat]) groups[s.cat] = [];
+        groups[s.cat].push(s);
+      });
+
+      host.innerHTML = Object.keys(groups).map((catName) => `
+        <div class="rawx-sb-cat-section">
+          <div class="rawx-sb-cat-title">
+            <span>${catName}</span>
+            <span>${groups[catName].length} STORIES</span>
           </div>
-          <div class="rawx-sb-frame-bot">
-            <div style="font-family:'Syne',sans-serif;font-weight:900;font-size:1.02rem;line-height:1.06;">${p.title}</div>
-            <div style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:#fda4af;margin-top:2px;">${p.sub}</div>
+          <div class="rawx-sb-cat-grid">
+            ${groups[catName].map((s) => `
+              <a class="rawx-lmd-card" href="${s.url}" data-sbnum="${s.num}" title="${s.title}">
+                <video autoplay muted loop playsinline preload="metadata" src="${pickVid(s.step)}"></video>
+                <div class="rawx-lmd-top"><span>${s.num}</span><span>↗</span></div>
+                <div class="rawx-lmd-bot">
+                  <div class="rawx-lmd-name">${s.title}</div>
+                  <div class="rawx-lmd-sub">${s.sub}</div>
+                </div>
+              </a>
+            `).join("")}
           </div>
-        </a>
+        </div>
       `).join("");
 
-      host.querySelectorAll(".rawx-sb-frame").forEach((f) => {
-        f.addEventListener("mouseenter", () => {
-          const found = PANELS.find((x) => x.num === f.getAttribute("data-sbnum"));
-          if (found) syncStoryboard(found);
+      host.querySelectorAll(".rawx-lmd-card").forEach((card) => {
+        card.addEventListener("mouseenter", () => {
+          const found = STORY_CATALOG.find((x) => x.num === card.getAttribute("data-sbnum"));
+          if (found) syncStoryTheater(found);
         });
       });
 
-      if (list[0]) syncStoryboard(list[0]);
+      if (filtered[0]) syncStoryTheater(filtered[0]);
     }
 
-    function setStoryboard(open) {
+    function setStoryPanel(open) {
       if (open) {
         setLeftDrawer(false);
-        renderFrames();
-        sbModal.classList.add("is-open");
-        sbModal.style.setProperty("display", "flex", "important");
-        sbModal.setAttribute("aria-hidden", "false");
+        renderStoryCatalog();
+        sbModal.setAttribute("data-open", "1");
         sbBtn.querySelector(".rawx-sb-ico").textContent = "✕";
       } else {
         if (sbAutoTimer) { clearInterval(sbAutoTimer); sbAutoTimer = null; }
         const autoBtn = document.getElementById("rawx-sb-auto");
         if (autoBtn) { autoBtn.classList.remove("is-active"); autoBtn.textContent = "▶ AUTO"; }
-        sbModal.classList.remove("is-open");
-        sbModal.style.setProperty("display", "none", "important");
-        sbModal.setAttribute("aria-hidden", "true");
+        sbModal.setAttribute("data-open", "0");
         sbBtn.querySelector(".rawx-sb-ico").textContent = "◈";
       }
     }
 
     sbBtn.addEventListener("click", (e) => {
+      e.preventDefault();
       e.stopPropagation();
-      setStoryboard(sbModal.getAttribute("aria-hidden") !== "false");
+      setStoryPanel(sbModal.getAttribute("data-open") !== "1");
     });
 
-    document.getElementById("rawx-sb-close").addEventListener("click", () => setStoryboard(false));
+    document.getElementById("rawx-sb-close").addEventListener("click", () => setStoryPanel(false));
 
     sbModal.querySelectorAll("[data-sbcat]").forEach((tab) => {
       tab.addEventListener("click", () => {
         sbModal.querySelectorAll("[data-sbcat]").forEach((t) => t.classList.remove("is-active"));
         tab.classList.add("is-active");
         activeSbCat = tab.getAttribute("data-sbcat") || "ALL";
-        renderFrames();
+        renderStoryCatalog();
       });
     });
 
@@ -272,9 +362,9 @@
         e.currentTarget.classList.add("is-active");
         e.currentTarget.textContent = "⏸ LIVE";
         sbAutoTimer = setInterval(() => {
-          const list = activeSbCat === "ALL" ? PANELS : PANELS.filter((x) => x.cat === activeSbCat);
-          const idx = list.findIndex((x) => x.num === selectedSb.num);
-          syncStoryboard(list[(idx + 1) % list.length]);
+          const list = activeSbCat === "ALL" ? STORY_CATALOG : STORY_CATALOG.filter((x) => x.cat === activeSbCat);
+          const idx = list.findIndex((x) => x.num === selectedStory.num);
+          syncStoryTheater(list[(idx + 1) % list.length]);
         }, 3600);
       }
     });
@@ -289,16 +379,16 @@
       });
     });
 
-    document.getElementById("rawx-sb-shuf").addEventListener("click", () => syncStoryboard(selectedSb));
+    document.getElementById("rawx-sb-shuf").addEventListener("click", () => syncStoryTheater(selectedStory));
 
     document.getElementById("rawx-sb-push").addEventListener("click", () => {
       const schema = {
         engine: "RAWx-Section-OS",
-        story: selectedSb.title,
+        story: selectedStory.title,
         currency: "USD",
         sections: [
-          { id: "sb-1", type: "hero",    title: "RAWx // " + selectedSb.title, step: selectedSb.step },
-          { id: "sb-2", type: "theater", title: selectedSb.sub + " // REEL",    step: selectedSb.step + 200 }
+          { id: "sb-1", type: "hero",    title: "RAWx // " + selectedStory.title, step: selectedStory.step },
+          { id: "sb-2", type: "theater", title: selectedStory.sub + " // REEL",    step: selectedStory.step + 200 }
         ]
       };
       try { localStorage.setItem("rawx_active_schema_v1", JSON.stringify(schema)); } catch (err) {}
@@ -309,10 +399,10 @@
       if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
       if (e.key === "Escape") {
         setLeftDrawer(false);
-        setStoryboard(false);
+        setStoryPanel(false);
       }
       if (e.key === "m" || e.key === "M") {
-        setStoryboard(sbModal.getAttribute("aria-hidden") !== "false");
+        setStoryPanel(sbModal.getAttribute("data-open") !== "1");
       }
     });
   }
@@ -323,9 +413,9 @@
     .catch(() => {})
     .finally(() => {
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", buildLeftDrawerAndProStoryboard, { once: true });
+        document.addEventListener("DOMContentLoaded", mountAll, { once: true });
       } else {
-        buildLeftDrawerAndProStoryboard();
+        mountAll();
       }
     });
 })();
