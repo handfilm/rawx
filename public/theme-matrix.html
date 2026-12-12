@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAWx — Matrix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800;900&family=Syne:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/rawx-root/theme-matrix.css" />
+  <link rel="stylesheet" href="/rawx-root/massive-governor.css" />
+  <link rel="stylesheet" href="/rawx-root/all-pages-vibe.css" />
+</head>
+<body>
+  <div class="rawx-tm-shell" id="rawx-tm-shell">
+    <header class="rawx-tm-head">
+      <div class="rawx-tm-controls">
+        <span class="rawx-tm-brand">RAWx</span>
+        <button type="button" class="rawx-tm-btn active" data-palette="crimson" title="Crimson Gold" aria-label="Crimson Gold">◈</button>
+        <button type="button" class="rawx-tm-btn" data-palette="gold" title="Gold Atelier" aria-label="Gold Atelier">✦</button>
+        <button type="button" class="rawx-tm-btn" data-palette="steel" title="Steel Mono" aria-label="Steel Mono">◎</button>
+        <button type="button" class="rawx-tm-btn" data-density="compact" title="Compact Grid" aria-label="Compact Grid">⊞</button>
+        <button type="button" class="rawx-tm-btn active" data-density="balanced" title="Balanced Grid" aria-label="Balanced Grid">◫</button>
+        <button type="button" class="rawx-tm-btn" data-density="expansive" title="Expansive Grid" aria-label="Expansive Grid">⤢</button>
+        <button type="button" id="rawx-tm-shuffle" class="rawx-tm-btn" title="Shuffle" aria-label="Shuffle">↻</button>
+        <button type="button" id="rawx-tm-save-json" class="rawx-tm-btn" title="Export JSON" aria-label="Export JSON">↓</button>
+      </div>
+      <span class="rawx-tm-arch">ARCH // RAKIB HIMON</span>
+    </header>
+
+    <main class="rawx-tm-grid" id="rawx-tm-grid"></main>
+  </div>
+
+  <script>
+    (function () {
+      const PALETTES = {
+        crimson: { bg: "#050507", mid: "#fda4af", hi: "#facc15", accent: "#e11d48" },
+        gold:    { bg: "#070604", mid: "#fde68a", hi: "#f59e0b", accent: "#b45309" },
+        steel:   { bg: "#050608", mid: "#cbd5e1", hi: "#e2e8f0", accent: "#334155" }
+      };
+
+      const DENSITIES = {
+        compact:   { min: "160px", row: "210px", gap: "0.55rem" },
+        balanced:  { min: "220px", row: "280px", gap: "0.85rem" },
+        expansive: { min: "300px", row: "360px", gap: "1.2rem" }
+      };
+
+      const STEPS = [1, 200, 30, 137, 89, 241, 57, 311];
+      const GLYPHS = ["↻", "◈", "⚡", "▶", "✦", "◎", "↻", "◈"];
+
+      let activePalette = "crimson";
+      let activeDensity = "balanced";
+      let videos = [];
+      let cursor = 0;
+
+      function applyTokens() {
+        const p = PALETTES[activePalette] || PALETTES.crimson;
+        const d = DENSITIES[activeDensity] || DENSITIES.balanced;
+        const shell = document.getElementById("rawx-tm-shell");
+        if (shell) {
+          shell.style.setProperty("--rawx-tm-bg", p.bg);
+          shell.style.setProperty("--rawx-tm-mid", p.mid);
+          shell.style.setProperty("--rawx-tm-hi", p.hi);
+          shell.style.setProperty("--rawx-tm-accent", p.accent);
+          shell.style.setProperty("--rawx-tm-min", d.min);
+          shell.style.setProperty("--rawx-tm-row", d.row);
+          shell.style.setProperty("--rawx-tm-gap", d.gap);
+        }
+      }
+
+      function pickVid(step) {
+        if (!videos.length) return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
+        cursor = (cursor + step + 19) % videos.length;
+        return videos[cursor];
+      }
+
+      function renderGrid() {
+        applyTokens();
+        const host = document.getElementById("rawx-tm-grid");
+        if (!host) return;
+        const cards = [];
+        for (let i = 0; i < 8; i++) {
+          const st = STEPS[i % STEPS.length];
+          const src = pickVid(st);
+          const gl = GLYPHS[i % GLYPHS.length];
+          cards.push(`
+            <div class="rawx-tm-tile" data-tm-step="${st}" title="RAWx">
+              <video autoplay muted loop playsinline preload="metadata" src="${src}"></video>
+              <span class="rawx-tm-cue">${gl}</span>
+            </div>
+          `);
+        }
+        host.innerHTML = cards.join("");
+        host.querySelectorAll(".rawx-tm-tile").forEach((tile) => {
+          tile.addEventListener("mouseenter", () => {
+            const v = tile.querySelector("video");
+            const st = Number(tile.getAttribute("data-tm-step") || 30);
+            if (v && videos.length > 1) {
+              v.src = pickVid(st);
+              v.play().catch(() => {});
+            }
+          });
+        });
+      }
+
+      document.querySelectorAll("[data-palette]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-palette]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activePalette = btn.getAttribute("data-palette");
+          applyTokens();
+        });
+      });
+
+      document.querySelectorAll("[data-density]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-density]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeDensity = btn.getAttribute("data-density");
+          applyTokens();
+        });
+      });
+
+      document.getElementById("rawx-tm-shuffle").addEventListener("click", renderGrid);
+
+      document.getElementById("rawx-tm-save-json").addEventListener("click", () => {
+        const payload = {
+          brand: "RAWx",
+          palette: activePalette,
+          tokens: PALETTES[activePalette],
+          density: activeDensity,
+          grid: DENSITIES[activeDensity]
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "rawx-theme-matrix.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      fetch("/rawx-root/media-manifest.json?v=" + Date.now())
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (d && Array.isArray(d.videos)) videos = d.videos; })
+        .catch(() => {})
+        .finally(renderGrid);
+    })();
+  </script>
+  <script defer src="/rawx-root/massive-governor.js"></script>
+  <script defer src="/rawx-root/all-pages-healer.js"></script>
+</body>
+</html>
