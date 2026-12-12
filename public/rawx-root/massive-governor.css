@@ -1,0 +1,61 @@
+﻿/* RAWx Massive Build — Zero Italics, Low Text, GPU Motion & Tokenized Rhythm */
+* {
+  font-style: normal !important;
+  box-sizing: border-box;
+}
+
+:root {
+  --rawx-accent: #e11d48;
+  --rawx-gold: #facc15;
+  --rawx-surface: #050507;
+  --rawx-card: #09090e;
+  --rawx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rawx-gov-focused {
+  border-color: var(--rawx-gold) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.78) !important;
+}
+
+.rawx-gov-muted video,
+.rawx-gov-muted img {
+  filter: contrast(0.96) brightness(0.88);
+}
+
+.rawx-gov-active video,
+.rawx-gov-active img {
+  filter: contrast(1.04) brightness(1);
+}
+
+.rawx-hover-pill {
+  position: relative;
+}
+
+.rawx-hover-pill::after {
+  content: attr(data-rawx-glyph);
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 6;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 8, 12, 0.88);
+  border: 1px solid rgba(250, 204, 21, 0.65);
+  color: #facc15;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  opacity: 0;
+  transform: scale(0.78);
+  transition: opacity 0.18s ease, transform 0.22s var(--rawx-ease);
+  pointer-events: none;
+}
+
+.rawx-hover-pill:hover::after {
+  opacity: 1;
+  transform: scale(1.1);
+}
