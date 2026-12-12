@@ -1,0 +1,178 @@
+﻿/* RAWx Final Unified UI — Clean Fullscreen Story Panel, Single Bottom Number Bar & Stuck-Modal Guard */
+* {
+  font-style: normal !important;
+  box-sizing: border-box;
+}
+
+@keyframes rawxOrbitPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.34), 0 0 26px rgba(225, 29, 72, 0.55), 0 12px 30px rgba(0, 0, 0, 0.92);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.3), 0 0 34px rgba(250, 204, 21, 0.45), 0 14px 34px rgba(0, 0, 0, 0.95);
+  }
+}
+
+@keyframes rawxCoreSpin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 1. Hide legacy duplicate bottom bars & stuck mid-screen prototype popups */
+.story-dock,
+#story-dock,
+[class*="story-pill"],
+[id*="story-pill"],
+[data-rawx-killed-modal="1"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* 2. Single Unified Bottom Story Bar with ALL Story Numbers (01 - 14) */
+#rawx-num-story-dock {
+  position: fixed !important;
+  left: 50% !important;
+  bottom: 16px !important;
+  transform: translateX(-50%) !important;
+  z-index: 2147483630 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 5px 8px !important;
+  max-width: calc(100vw - 340px) !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+  border-radius: 999px !important;
+  background: rgba(6, 6, 10, 0.94) !important;
+  backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(250, 204, 21, 0.38) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.9) !important;
+}
+
+#rawx-num-story-dock::-webkit-scrollbar {
+  display: none;
+}
+
+.rawx-num-pill {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: #f4f4f5 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.64rem !important;
+  font-weight: 800 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-decoration: none !important;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease !important;
+}
+
+.rawx-num-pill:hover,
+.rawx-num-pill.is-active {
+  transform: translateY(-2px) scale(1.1) !important;
+  background: #e11d48 !important;
+  color: #ffffff !important;
+}
+
+/* 3. Bottom-Right Round Trigger Button */
+#rawx-g-rot-btn {
+  position: fixed !important;
+  right: 18px !important;
+  bottom: 14px !important;
+  z-index: 2147483647 !important;
+  width: 54px !important;
+  height: 54px !important;
+  border-radius: 999px !important;
+  border: 2px solid #facc15 !important;
+  background: radial-gradient(circle at 30% 30%, #fb7185 0%, #e11d48 52%, #881337 100%) !important;
+  color: #ffffff !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  animation: rawxOrbitPulse 3.4s ease-in-out infinite !important;
+  transition: transform 0.22s ease !important;
+}
+
+#rawx-g-rot-btn::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 1.5px dashed rgba(250, 204, 21, 0.78);
+  animation: rawxCoreSpin 10s linear infinite;
+  pointer-events: none;
+}
+
+#rawx-g-rot-btn:hover {
+  transform: scale(1.1) !important;
+}
+
+#rawx-g-rot-btn .rawx-g-rot-glyph {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #facc15;
+}
+
+/* 4. True Fullscreen Solid Story Panel (100vw x 100vh) */
+#rawx-g-mega-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  z-index: 2147483646 !important;
+  background: #050507 !important;
+  padding: clamp(1rem, 2.5vw, 2rem) !important;
+  padding-bottom: 5rem !important;
+  overflow-y: auto !important;
+  display: none !important;
+  flex-direction: column !important;
+  gap: 1rem !important;
+}
+
+#rawx-g-mega-overlay.is-open {
+  display: flex !important;
+}
+
+.rawx-mega-close {
+  position: relative !important;
+  z-index: 2147483647 !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 999px !important;
+  border: 2px solid #facc15 !important;
+  background: #e11d48 !important;
+  color: #ffffff !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 1.1rem !important;
+  font-weight: 900 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+}
+
+.rawx-mega-close:hover {
+  transform: scale(1.12) !important;
+  background: #be123c !important;
+}
+
+@media (max-width: 900px) {
+  #rawx-num-story-dock {
+    bottom: 64px !important;
+    max-width: calc(100vw - 24px) !important;
+  }
+}
