@@ -1,0 +1,115 @@
+﻿/* RAWx x RAWskin — Short Animated Nav, Icon-Only 72H & Mouse-Over Icon Reveals */
+* {
+  font-style: normal !important;
+}
+
+/* Animated dropdown panels inside header/nav */
+header [aria-expanded="true"] + ul,
+header [aria-expanded="true"] + div,
+header li:hover > ul,
+header li:hover > div,
+nav li:hover > ul,
+nav li:hover > div {
+  animation: rawxDropReveal 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: top center;
+}
+
+@keyframes rawxDropReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scaleY(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+/* Compact icon-only 72H trigger */
+.rawx-icon-72h-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  border-radius: 6px !important;
+  background: rgba(225, 29, 72, 0.22) !important;
+  border: 1px solid rgba(250, 204, 21, 0.55) !important;
+  color: #facc15 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease !important;
+}
+
+.rawx-icon-72h-btn:hover {
+  transform: translateY(-2px) scale(1.06) !important;
+  background: rgba(225, 29, 72, 0.45) !important;
+  border-color: #facc15 !important;
+}
+
+/* Hide verbose paragraphs until mouse over; keep layout crisp with more animation */
+.rawx-less-text-copy {
+  opacity: 0.14;
+  max-height: 1.5em;
+  overflow: hidden;
+  transition: opacity 0.24s ease, max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s ease !important;
+}
+
+*:hover > .rawx-less-text-copy,
+.rawx-less-text-copy:hover {
+  opacity: 0.92;
+  max-height: 7em;
+  transform: translateX(4px);
+}
+
+/* Icon-only hover reveal for slider labels like Atelier Motion Lab, Hide & Steel */
+[data-rawx-hover-icon-only] {
+  position: relative;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, color 0.22s ease !important;
+}
+
+[data-rawx-hover-icon-only] .rawx-hover-label-text {
+  opacity: 0.35;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+[data-rawx-hover-icon-only]:hover .rawx-hover-label-text {
+  opacity: 1;
+  color: #facc15;
+}
+
+[data-rawx-hover-icon-only]::after {
+  content: attr(data-hover-glyph);
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 0.72rem;
+  color: #facc15;
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+[data-rawx-hover-icon-only]:hover::after {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+[data-rawx-hover-icon-only]:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* Extra lively motion across cards and sections on mouse over */
+section, article, .card, .product-card {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease !important;
+}
+
+section:hover img, article:hover img, .card:hover img, .product-card:hover img {
+  transform: scale(1.045) !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
