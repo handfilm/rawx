@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAWx — Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800;900&family=Syne:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/rawx-root/hardware-vault.css" />
+  <link rel="stylesheet" href="/rawx-root/subtle-next-level.css" />
+  <link rel="stylesheet" href="/rawx-root/short-nav-icon-hover.css" />
+  <link rel="stylesheet" href="/rawx-root/vertical-movie-theater.css" />
+</head>
+<body>
+  <div class="rawx-vault-shell">
+    <header class="rawx-vault-top">
+      <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+        <span class="rawx-vault-brand">RAWx</span>
+        <button type="button" id="rawx-vault-pulse-btn" class="rawx-icon-only-trigger" title="Next" aria-label="Next" style="background:#e11d48;color:#fff;border:1px solid #facc15;">⚡</button>
+        <button type="button" id="rawx-vault-distant-btn" class="rawx-icon-only-trigger" title="Shuffle" aria-label="Shuffle" style="background:#14141c;color:#facc15;border:1px solid rgba(255,255,255,0.2);">↻</button>
+      </div>
+      <span class="rawx-vault-arch">ARCH // RAKIB HIMON</span>
+    </header>
+
+    <main class="rawx-vault-grid" id="rawx-vault-matrix"></main>
+  </div>
+
+  <script>
+    (function () {
+      const UNITS = [
+        { code: "CLASP", metric: "MAGNETIC", micro: "15 STYLES", icon: "◈", step: 1 },
+        { code: "HIDE", metric: "FULL-GRAIN", micro: "VEG-TAN", icon: "✦", step: 200 },
+        { code: "HARNESS", metric: "TENSION", micro: "RAW CUT", icon: "⚡", step: 30 },
+        { code: "BUCKLE", metric: "BRASS", micro: "CAST", icon: "◎", step: 137 },
+        { code: "JERSEY", metric: "280 GSM", micro: "COMBED", icon: "▶", step: 89 },
+        { code: "FOOTWEAR", metric: "LEATHER", micro: "BAGS & FLATS", icon: "◈", step: 241 }
+      ];
+
+      let videos = [];
+      let cursor = 0;
+
+      function pickDistant(step) {
+        if (!videos.length) return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
+        cursor = (cursor + step + 17) % videos.length;
+        return videos[cursor];
+      }
+
+      function renderVault() {
+        const host = document.getElementById("rawx-vault-matrix");
+        if (!host) return;
+        host.innerHTML = UNITS.map((u, i) => `
+          <article class="rawx-spec-card" data-vault-step="${u.step}" title="${u.code}">
+            <video class="rawx-spec-media" muted loop playsinline preload="metadata" src="${pickDistant(u.step + i)}"></video>
+            <div class="rawx-spec-layer">
+              <span class="rawx-spec-code">${u.code}</span>
+              <span class="rawx-spec-hover-icon">${u.icon}</span>
+            </div>
+            <div class="rawx-spec-metric">${u.metric}</div>
+            <div class="rawx-spec-micro">${u.micro}</div>
+          </article>
+        `).join("");
+
+        host.querySelectorAll(".rawx-spec-card").forEach((card) => {
+          card.addEventListener("mouseenter", () => {
+            const v = card.querySelector("video");
+            const st = Number(card.getAttribute("data-vault-step") || 30);
+            if (v && videos.length) {
+              v.src = pickDistant(st);
+              v.play().catch(() => {});
+            }
+          });
+        });
+
+        const distantBtn = document.getElementById("rawx-vault-distant-btn");
+        if (distantBtn) {
+          distantBtn.addEventListener("click", () => {
+            host.querySelectorAll("video").forEach((v, idx) => {
+              v.src = pickDistant(UNITS[idx % UNITS.length].step);
+              v.play().catch(() => {});
+            });
+          });
+        }
+
+        const pulseBtn = document.getElementById("rawx-vault-pulse-btn");
+        if (pulseBtn) {
+          pulseBtn.addEventListener("click", () => {
+            window.scrollBy({ top: 360, behavior: "smooth" });
+          });
+        }
+      }
+
+      fetch("/rawx-root/media-manifest.json?v=" + Date.now())
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d && Array.isArray(d.videos) && d.videos.length) videos = d.videos;
+        })
+        .catch(() => {})
+        .finally(renderVault);
+    })();
+  </script>
+  <script defer src="/rawx-root/story-dock.js"></script>
+  <script defer src="/rawx-root/distant-rhythm-shuffle.js"></script>
+  <script defer src="/rawx-root/short-nav-icon-hover.js"></script>
+  <script defer src="/rawx-root/vertical-movie-theater.js"></script>
+</body>
+</html>

@@ -93,7 +93,7 @@
 
   const CHANNELS = [
     { tag: "RAWx // REEL 01", title: "SHADOW &amp; <em>TENSION</em>", specs: ["MOQ 120", "72H SAMPLE", "ULTRASONIC"], link: "/rawx-lingerie-main/" },
-    { tag: "RAWx // REEL 02", title: "HIDE &amp; <em>316L STEEL</em>", specs: ["FULL-GRAIN", "316L STEEL", "ATELIER"], link: "/harness-main/" },
+    { tag: "RAWx // REEL 02", title: "HIDE &amp; <em>STEEL STEEL</em>", specs: ["FULL-GRAIN", "STEEL STEEL", "ATELIER"], link: "/harness-main/" },
     { tag: "RAWx // REEL 03", title: "MOTION <em>LAB</em>", specs: ["±1.2MM", "1,000M / 3D", "CINEMA"], link: "/rawx-motion-lab/" },
     { tag: "RAWx // REEL 04", title: "DHAKA <em>DIRECT</em>", specs: ["2,400+ SKUS", "7–12D LAB", "ZERO MARKUP"], link: "/hub-main/index-b2b.html" }
   ];
@@ -414,3 +414,4 @@
       setInterval(optimizeAndHealMedia, 4000);
     });
 })();
+

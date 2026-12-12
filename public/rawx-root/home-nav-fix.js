@@ -193,7 +193,7 @@
           <a href="/jacket-main/" class="rx-menu-card">
             <span style="font-family:monospace;font-size:10px;color:#e6c79c;">04 // BESPOKE OUTERWEAR</span>
             <strong style="font-size:18px;">FULL-GRAIN JACKETS</strong>
-            <span style="font-size:12px;color:#9ca3af;">Custom pattern leather &amp; 316L steel hardware</span>
+            <span style="font-size:12px;color:#9ca3af;">Custom pattern leather &amp; STEEL steel hardware</span>
           </a>
           <a href="/leather-main/" class="rx-menu-card">
             <span style="font-family:monospace;font-size:10px;color:#e6c79c;">05 // HIDE &amp; GOODS</span>
@@ -281,3 +281,4 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+

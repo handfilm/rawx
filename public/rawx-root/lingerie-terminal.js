@@ -129,7 +129,7 @@ const HERO_IMGS = ["/hub-main/assets/images/activewear (1).png","/hub-main/asset
     {
       kicker: 'SECOND-SKIN ARCHITECTURE // 1,778+ LIVE ARCHIVE PIECES',
       title: 'SCULPTED IN <em>Shadow &amp; Tension.</em>',
-      sub: 'Micro-modal compression, 316L surgical-steel hardware, and zero-seam edge bonding. Engineered directly inside HANDS & HEAD in Dhaka—no showroom markup, no middlemen.',
+      sub: 'Micro-modal compression, STEEL surgical-steel hardware, and zero-seam edge bonding. Engineered directly inside HANDS & HEAD in Dhaka—no showroom markup, no middlemen.',
       vIdx: 0, iIdx: 0, pos: '50% 25%'
     },
     {
@@ -259,3 +259,4 @@ const HERO_IMGS = ["/hub-main/assets/images/activewear (1).png","/hub-main/asset
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+

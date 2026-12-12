@@ -1,4 +1,4 @@
-const B2B_VIDS = ["/rawx-lingerie-main/assets/videos/ash (1).mp4","/rawx-lingerie-main/assets/videos/ash (10).mp4","/rawx-lingerie-main/assets/videos/ash (11).mp4","/rawx-lingerie-main/assets/videos/ash (12).mp4","/rawx-lingerie-main/assets/videos/ash (2).mp4","/rawx-lingerie-main/assets/videos/ash (3).mp4","/rawx-lingerie-main/assets/videos/ash (4).mp4","/rawx-lingerie-main/assets/videos/ash (5).mp4","/rawx-lingerie-main/assets/videos/ash (6).mp4","/rawx-lingerie-main/assets/videos/ash (7).mp4","/rawx-lingerie-main/assets/videos/ash (8).mp4","/rawx-lingerie-main/assets/videos/ash (9).mp4","/rawx-lingerie-main/assets/videos/generated_video (28).mp4","/rawx-lingerie-main/assets/videos/ileana (1).mp4","/rawx-lingerie-main/assets/videos/ileana (2).mp4"];
+﻿const B2B_VIDS = ["/rawx-lingerie-main/assets/videos/ash (1).mp4","/rawx-lingerie-main/assets/videos/ash (10).mp4","/rawx-lingerie-main/assets/videos/ash (11).mp4","/rawx-lingerie-main/assets/videos/ash (12).mp4","/rawx-lingerie-main/assets/videos/ash (2).mp4","/rawx-lingerie-main/assets/videos/ash (3).mp4","/rawx-lingerie-main/assets/videos/ash (4).mp4","/rawx-lingerie-main/assets/videos/ash (5).mp4","/rawx-lingerie-main/assets/videos/ash (6).mp4","/rawx-lingerie-main/assets/videos/ash (7).mp4","/rawx-lingerie-main/assets/videos/ash (8).mp4","/rawx-lingerie-main/assets/videos/ash (9).mp4","/rawx-lingerie-main/assets/videos/generated_video (28).mp4","/rawx-lingerie-main/assets/videos/ileana (1).mp4","/rawx-lingerie-main/assets/videos/ileana (2).mp4"];
 const B2B_IMGS = ["/hub-main/assets/images/activewear (1).png","/hub-main/assets/images/activewear (10).png","/hub-main/assets/images/activewear (11).png","/hub-main/assets/images/activewear (12).png","/hub-main/assets/images/activewear (13).png","/hub-main/assets/images/activewear (14).png","/hub-main/assets/images/activewear (15).png","/hub-main/assets/images/activewear (16).png","/hub-main/assets/images/activewear (17).png","/hub-main/assets/images/activewear (18).png","/hub-main/assets/images/activewear (19).png","/hub-main/assets/images/activewear (2).png","/hub-main/assets/images/activewear (20).png","/hub-main/assets/images/activewear (21).png","/hub-main/assets/images/activewear (22).png","/hub-main/assets/images/activewear (23).png","/hub-main/assets/images/activewear (24).png","/hub-main/assets/images/activewear (25).png","/hub-main/assets/images/activewear (26).png","/hub-main/assets/images/activewear (27).png"];
 (function() {
   function cleanText(root) {
@@ -211,7 +211,7 @@ const B2B_IMGS = ["/hub-main/assets/images/activewear (1).png","/hub-main/assets
             <a href="/rawx-lingerie-main/" class="sb-menu-item"><span>04 // SHAPEWEAR &amp; LINGERIE</span><span class="badge">1,778</span></a>
             <a href="/rawx-motion-lab/" class="sb-menu-item"><span>05 // RAWx MOTION LAB</span><span class="badge">VIDEO</span></a>
             <a href="/jacket-main/" class="sb-menu-item"><span>06 // FULL-GRAIN JACKETS</span><span class="badge">HIDE</span></a>
-            <a href="/leather-main/" class="sb-menu-item"><span>07 // LEATHER &amp; HARNESS</span><span class="badge">316L</span></a>
+            <a href="/leather-main/" class="sb-menu-item"><span>07 // LEATHER &amp; HARNESS</span><span class="badge">STEEL</span></a>
             <a href="/hub-main/index-about.html" class="sb-menu-item"><span>08 // ARCHITECT DOSSIER</span><span class="badge">DHAKA</span></a>
             <a href="https://storyboard.handsandhead.com" target="_blank" class="sb-menu-item" style="color:#eab308;"><span>09 // STORYBOARD.HANDSANDHEAD ↗</span><span class="badge">AI</span></a>
           </div>
@@ -313,7 +313,7 @@ const B2B_IMGS = ["/hub-main/assets/images/activewear (1).png","/hub-main/assets
       vIdx: 2, iIdx: 3, pos: '50% 60%'
     },
     {
-      kicker: '03 // 316L SURGICAL STEEL & TENSION',
+      kicker: '03 // STEEL SURGICAL STEEL & TENSION',
       title: 'ENGINEERED <em>For Scale</em>',
       desc: '±1.2mm 4-needle flatlock stitch tolerances, CAD laser nesting, and FOB/EXW Dhaka global logistics without middleman markups.',
       vIdx: 4, iIdx: 6, pos: '50% 22%'
@@ -410,3 +410,4 @@ const B2B_IMGS = ["/hub-main/assets/images/activewear (1).png","/hub-main/assets
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
