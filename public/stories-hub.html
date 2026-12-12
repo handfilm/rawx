@@ -1,0 +1,227 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAWx — All Stories Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800;900&family=Syne:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/rawx-root/stories-hub.css" />
+  <link rel="stylesheet" href="/rawx-root/massive-governor.css" />
+  <link rel="stylesheet" href="/rawx-root/all-pages-vibe.css" />
+</head>
+<body>
+  <div class="rawx-hub-shell">
+    <header class="rawx-hub-bar">
+      <div class="rawx-hub-left">
+        <span class="rawx-hub-brand">RAWx</span>
+        <div class="rawx-hub-filters">
+          <button type="button" class="rawx-hub-btn active" data-cat="ALL" title="All Stories" aria-label="All Stories">ALL</button>
+          <button type="button" class="rawx-hub-btn" data-cat="CURVES" title="Curves & Thongs" aria-label="Curves & Thongs">◈</button>
+          <button type="button" class="rawx-hub-btn" data-cat="ATELIER" title="Atelier & Hide" aria-label="Atelier & Hide">✦</button>
+          <button type="button" class="rawx-hub-btn" data-cat="CINEMA" title="Cinema & Motion" aria-label="Cinema & Motion">▶</button>
+          <button type="button" class="rawx-hub-btn" data-cat="COMMERCE" title="Builder & Packs" aria-label="Builder & Packs">⚡</button>
+        </div>
+      </div>
+
+      <div class="rawx-hub-left">
+        <button type="button" id="rawx-hub-shuffle" class="rawx-hub-btn" title="Shuffle All Reels" aria-label="Shuffle All Reels">↻</button>
+        <button type="button" id="rawx-hub-push-all" class="rawx-hub-btn active" title="Push Story Schema to Builder" aria-label="Push Story Schema to Builder">⚡</button>
+        <button type="button" id="rawx-hub-export" class="rawx-hub-btn" title="Export All Stories JSON" aria-label="Export All Stories JSON">↓</button>
+        <span class="rawx-hub-arch">ARCH // RAKIB HIMON</span>
+      </div>
+    </header>
+
+    <main class="rawx-hub-stream" id="rawx-hub-stream"></main>
+  </div>
+
+  <script>
+    (function () {
+      const ALL_STORIES = [
+        { id: "st-01", code: "01 // CURVES",   title: "ANANYA ROY",        tag: "CURVES",        cat: "CURVES",   layout: "layout-hero",   slots: 1, step: 1,   href: "/curves-thongs.html" },
+        { id: "st-02", code: "02 // THONGS",   title: "ZOYA RAHMAN",       tag: "THONGS",        cat: "CURVES",   layout: "layout-split",  slots: 2, step: 200, href: "/curves-thongs.html" },
+        { id: "st-03", code: "03 // CURVES",   title: "MEERA NAIR",        tag: "CURVES",        cat: "CURVES",   layout: "layout-triple", slots: 3, step: 30,  href: "/curves-thongs.html" },
+        { id: "st-04", code: "04 // THONGS",   title: "TARA SEN",          tag: "THONGS",        cat: "CURVES",   layout: "layout-bento",  slots: 2, step: 137, href: "/curves-thongs.html" },
+        { id: "st-05", code: "05 // CURVES",   title: "NADIA KARIM",       tag: "CURVES",        cat: "CURVES",   layout: "layout-tall",   slots: 2, step: 89,  href: "/curves-thongs.html" },
+        { id: "st-06", code: "06 // THONGS",   title: "RHEA DAS",          tag: "THONGS",        cat: "CURVES",   layout: "layout-split",  slots: 2, step: 241, href: "/curves-thongs.html" },
+        { id: "st-07", code: "07 // HIDE",     title: "HIDE & STEEL 15",   tag: "316L & HIDE",   cat: "ATELIER",  layout: "layout-quad",   slots: 4, step: 57,  href: "/hardware-vault.html" },
+        { id: "st-08", code: "08 // ATELIER",  title: "ZERO DEVIATION",    tag: "CLEAN STAGE",   cat: "ATELIER",  layout: "layout-bento",  slots: 2, step: 311, href: "/rawx-clean.html" },
+        { id: "st-09", code: "09 // CINEMA",   title: "VERTICAL THEATER",  tag: "REEL STRIP",    cat: "CINEMA",   layout: "layout-hero",   slots: 1, step: 1,   href: "/reel-strip.html" },
+        { id: "st-10", code: "10 // LOOKBOOK", title: "DUAL SPLIT",        tag: "EDITORIAL",     cat: "CINEMA",   layout: "layout-split",  slots: 2, step: 200, href: "/lookbook-split.html" },
+        { id: "st-11", code: "11 // BENTO",    title: "BENTO MATRIX",      tag: "MULTI-SPAN",    cat: "CINEMA",   layout: "layout-triple", slots: 3, step: 30,  href: "/bento-matrix.html" },
+        { id: "st-12", code: "12 // MATRIX",   title: "THEME & DENSITY",   tag: "TOKEN ENGINE",  cat: "COMMERCE", layout: "layout-tall",   slots: 2, step: 137, href: "/theme-matrix.html" },
+        { id: "st-13", code: "13 // STORE OS", title: "SECTION BUILDER",   tag: "COMMERCE OS",   cat: "COMMERCE", layout: "layout-bento",  slots: 2, step: 89,  href: "/store-builder.html" },
+        { id: "st-14", code: "14 // PACKS",    title: "PRESET VAULT",      tag: "SELLABLE JSON", cat: "COMMERCE", layout: "layout-triple", slots: 3, step: 241, href: "/preset-vault.html" },
+        { id: "st-15", code: "15 // SNAPSHOT", title: "VERSION DIFF",      tag: "SCHEMA SNAP",   cat: "COMMERCE", layout: "layout-split",  slots: 2, step: 57,  href: "/snapshot-vault.html" },
+        { id: "st-16", code: "16 // INDEX",    title: "ALL PAGES MATRIX",  tag: "DIRECTORY",     cat: "COMMERCE", layout: "layout-quad",   slots: 4, step: 311, href: "/pages-index.html" }
+      ];
+
+      let activeCat = "ALL";
+      let videos = [];
+      let cursor = 0;
+      let renderedSnapshot = [];
+
+      function extractHubVideos(manifest) {
+        const list = [];
+        const seen = new Set();
+        function addUrl(u) {
+          if (typeof u === "string" && u.trim() && !seen.has(u.trim())) {
+            seen.add(u.trim());
+            list.push(u.trim());
+          }
+        }
+        if (manifest) {
+          if (Array.isArray(manifest.videos)) manifest.videos.forEach(addUrl);
+          Object.values(manifest).forEach((val) => {
+            if (Array.isArray(val)) {
+              val.forEach((item) => {
+                if (typeof item === "string" && /\.(mp4|webm|mov|m4v)(\?|$)/i.test(item)) addUrl(item);
+                else if (item && typeof item === "object") {
+                  const candidate = item.src || item.url || item.video;
+                  if (typeof candidate === "string") addUrl(candidate);
+                }
+              });
+            }
+          });
+        }
+        return list;
+      }
+
+      function pickHubVid(step) {
+        if (!videos.length) return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
+        cursor = (cursor + step + 19) % videos.length;
+        return videos[cursor];
+      }
+
+      function renderHub() {
+        const host = document.getElementById("rawx-hub-stream");
+        if (!host) return;
+        renderedSnapshot = [];
+
+        const filtered = activeCat === "ALL"
+          ? ALL_STORIES
+          : ALL_STORIES.filter((s) => s.cat === activeCat);
+
+        host.innerHTML = filtered.map((st, sIdx) => {
+          const reels = [];
+          for (let i = 0; i < st.slots; i++) {
+            reels.push(pickHubVid(st.step + i * 30));
+          }
+          renderedSnapshot.push({ ...st, reels });
+
+          const tilesHtml = reels.map((src, slotIdx) => `
+            <article class="rawx-hub-tile" data-hub-step="${st.step + slotIdx * 30}" data-st-idx="${sIdx}" data-slot-idx="${slotIdx}" title="${st.title}">
+              <video autoplay muted loop playsinline preload="metadata" src="${src}"></video>
+              <div class="rawx-hub-top">
+                <span>${st.code}</span>
+                <div class="rawx-hub-hud">
+                  <button type="button" class="rawx-hub-btn" data-tile-shuf="1" title="Shuffle Reel" aria-label="Shuffle Reel">↻</button>
+                  <button type="button" class="rawx-hub-btn" data-tile-build="${sIdx}" title="Load in Builder" aria-label="Load in Builder">⚡</button>
+                  <a href="${st.href}" class="rawx-hub-btn" title="Open Story" aria-label="Open Story">↗</a>
+                </div>
+              </div>
+              <div class="rawx-hub-bottom">
+                <div>
+                  <div class="rawx-hub-title">${st.title}</div>
+                  <div class="rawx-hub-sub">${st.tag}</div>
+                </div>
+              </div>
+            </article>
+          `).join("");
+
+          return `<section class="rawx-story-block ${st.layout}">${tilesHtml}</section>`;
+        }).join("");
+
+        host.querySelectorAll(".rawx-hub-tile").forEach((tile) => {
+          const swap = () => {
+            const v = tile.querySelector("video");
+            const step = Number(tile.getAttribute("data-hub-step") || 30);
+            const sIdx = Number(tile.getAttribute("data-st-idx") || 0);
+            const slotIdx = Number(tile.getAttribute("data-slot-idx") || 0);
+            if (v && videos.length > 1) {
+              const nextSrc = pickHubVid(step);
+              v.src = nextSrc;
+              v.play().catch(() => {});
+              if (renderedSnapshot[sIdx] && renderedSnapshot[sIdx].reels) {
+                renderedSnapshot[sIdx].reels[slotIdx] = nextSrc;
+              }
+            }
+          };
+
+          tile.addEventListener("mouseenter", swap);
+          const shufBtn = tile.querySelector("[data-tile-shuf]");
+          if (shufBtn) shufBtn.addEventListener("click", (e) => { e.stopPropagation(); swap(); });
+
+          const buildBtn = tile.querySelector("[data-tile-build]");
+          if (buildBtn) {
+            buildBtn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              const item = renderedSnapshot[Number(buildBtn.getAttribute("data-tile-build"))];
+              if (item) {
+                const schema = {
+                  engine: "RAWx-Section-OS",
+                  story: item.title,
+                  currency: "USD",
+                  sections: [
+                    { id: item.id + "-1", type: "hero", title: "RAWx // " + item.title, step: item.step },
+                    { id: item.id + "-2", type: "theater", title: item.tag + " // REEL", step: item.step + 200 }
+                  ]
+                };
+                try { localStorage.setItem("rawx_active_schema_v1", JSON.stringify(schema)); } catch (err) {}
+                window.location.href = "/store-builder.html";
+              }
+            });
+          }
+        });
+      }
+
+      document.querySelectorAll("[data-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-cat]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCat = btn.getAttribute("data-cat") || "ALL";
+          renderHub();
+        });
+      });
+
+      document.getElementById("rawx-hub-shuffle").addEventListener("click", renderHub);
+
+      document.getElementById("rawx-hub-push-all").addEventListener("click", () => {
+        const schema = {
+          engine: "RAWx-Section-OS",
+          story: "ALL STORIES MASTER",
+          currency: "USD",
+          sections: renderedSnapshot.slice(0, 6).map((s, idx) => ({
+            id: "hub-" + (idx + 1),
+            type: idx % 3 === 0 ? "hero" : (idx % 3 === 1 ? "theater" : "drop"),
+            title: "RAWx // " + s.title,
+            step: s.step
+          }))
+        };
+        try { localStorage.setItem("rawx_active_schema_v1", JSON.stringify(schema)); } catch (err) {}
+        window.location.href = "/store-builder.html";
+      });
+
+      document.getElementById("rawx-hub-export").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ brand: "RAWx", totalStories: renderedSnapshot.length, stories: renderedSnapshot }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "rawx-all-stories-hub.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      fetch("/rawx-root/media-manifest.json?v=" + Date.now())
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { videos = extractHubVideos(d); })
+        .catch(() => {})
+        .finally(renderHub);
+    })();
+  </script>
+  <script defer src="/rawx-root/massive-governor.js"></script>
+  <script defer src="/rawx-root/all-pages-healer.js"></script>
+  <script defer src="/rawx-root/story-dock.js"></script>
+</body>
+</html>
