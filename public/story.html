@@ -3,172 +3,250 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RAWx — STORY // 20 Imaginative Acts</title>
+  <title>RAWx — Single Story &amp; Massive Menu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;800;900&family=Syne:wght@800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/rawx-root/cinema-sections.css" />
-  <link rel="stylesheet" href="/rawx-root/rawskin-titles.css" />
-  <link rel="stylesheet" href="/rawx-root/responsive-clean.css" />
-  <link rel="stylesheet" href="/rawx-root/hover-motion-fast.css" />
-  <link rel="stylesheet" href="/rawx-root/story-page.css" />
-<link rel="stylesheet" href="/rawx-root/story-button-fix.css" />
-<link rel="stylesheet" href="/rawx-root/story-nav-next.css" />
-<link rel="stylesheet" href="/rawx-root/subtle-next-level.css" />
-<link rel="stylesheet" href="/rawx-root/short-nav-icon-hover.css" />
-<link rel="stylesheet" href="/rawx-root/vertical-movie-theater.css" />
-<link rel="stylesheet" href="/rawx-root/dynamic-reveal.css" />
-<link rel="stylesheet" href="/rawx-root/more-grids-stage.css" />
-<link rel="stylesheet" href="/rawx-root/all-pages-vibe.css" />
-<link rel="stylesheet" href="/rawx-root/massive-governor.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800;900&family=Syne:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/rawx-root/single-story.css" />
+  <link rel="stylesheet" href="/rawx-root/massive-governor.css" />
+  <link rel="stylesheet" href="/rawx-root/all-pages-vibe.css" />
 <link rel="stylesheet" href="/rawx-root/global-mega-menu.css" />
 <link rel="stylesheet" href="/rawx-root/classic-mode-dock.css?v=2026" />
 <link rel="stylesheet" href="/rawx-root/global-mega-menu.css?v=2026" />
 <link rel="stylesheet" href="/rawx-root/root-stories-band.css?v=2026" />
+<link rel="stylesheet" href="/rawx-root/story-tab-fix.css?v=2027" />
 </head>
-<body style="margin:0;background:#050507;color:#f4f4f5;font-family:'Plus Jakarta Sans',sans-serif;">
-  <div class="rawx-story-top-blink-wrap">
-    <button type="button" class="rawx-story-blink-btn" id="rawx-story-blink-trigger">
-      <span class="rawx-story-blink-dot"></span>
-      <span>20 STORY ACTS // JUMP &amp; SHUFFLE</span>
-    </button>
-      <a href="/story-two.html" class="rawx-story-action-btn" style="text-decoration:none;">STORY VOL. 02 →</a>
-    <span class="rawx-story-brand-right">RAWx · RAWSKIN · ARCH // RAKIB HIMON</span>
+<body>
+  <div class="rawx-ss-shell">
+    <header class="rawx-ss-top">
+      <div class="rawx-ss-controls">
+        <span class="rawx-ss-brand">RAWx</span>
+        <button type="button" id="rawx-ss-prev" class="rawx-ss-btn" title="Previous Story" aria-label="Previous Story">←</button>
+        <button type="button" id="rawx-ss-next" class="rawx-ss-btn active" title="Next Story" aria-label="Next Story">→</button>
+        <button type="button" id="rawx-ss-shuf" class="rawx-ss-btn" title="Shuffle Reels" aria-label="Shuffle Reels">↻</button>
+        <button type="button" id="rawx-ss-push" class="rawx-ss-btn" title="Send to Builder" aria-label="Send to Builder">⚡</button>
+        <button type="button" id="rawx-ss-export" class="rawx-ss-btn" title="Export JSON" aria-label="Export JSON">↓</button>
+      </div>
+      <span class="rawx-ss-arch">ARCH // RAKIB HIMON</span>
+    </header>
+
+    <main class="rawx-ss-stage" id="rawx-ss-stage"></main>
   </div>
 
-  <main id="rawx-story-20-container"></main>
+  <!-- Super-Massive Fullscreen Menu Panel -->
+  <div class="rawx-mega-panel" id="rawx-mega-panel" aria-hidden="true">
+    <div class="rawx-mega-head">
+      <div class="rawx-ss-controls">
+        <span class="rawx-ss-brand">RAWx</span>
+        <button type="button" id="rawx-mega-shuf" class="rawx-ss-btn" title="Shuffle" aria-label="Shuffle">↻</button>
+      </div>
+      <span class="rawx-ss-arch">ARCH // RAKIB HIMON</span>
+    </div>
+    <div class="rawx-mega-grid" id="rawx-mega-grid"></div>
+  </div>
+
+  <!-- Prominent Rotating Button Right Below -->
+  <button type="button" id="rawx-rot-menu-btn" class="rawx-rot-trigger" title="Massive Menu" aria-label="Massive Menu">
+    <span class="rawx-rot-glyph">↻</span>
+  </button>
 
   <script>
     (function () {
-      const ACTS = [
-        { name: "Naina", item: "Extreme Lingerie", title: "NAINA // BARE <em>HEAT</em>", line: "Quiet room, heavy stares—her desire breaks the silence before a word is spoken." },
-        { name: "Zoya", item: "Thong", title: "ZOYA // MIDNIGHT <em>CUT</em>", line: "High-cut tension and dark hair—owning every curve when the room feels too tight." },
-        { name: "Hania", item: "Harness", title: "HANIA // STRAP &amp; <em>LUST</em>", line: "Straps pulled tight over warm brown skin—fantasy and control colliding in public." },
-        { name: "Brishti", item: "Garter", title: "BRISHTI // THIGH <em>PULSE</em>", line: "Rain-heavy air and a garter line—turning an awkward pause into pure attraction." },
-        { name: "Zara", item: "T-shirt", title: "ZARA // SECOND-SKIN <em>TEE</em>", line: "Simple tee, unmistakable curves—eye contact that refuses to stay polite." },
-        { name: "Purnima", item: "Leather Flats & Bags", title: "PURNIMA // HIDE &amp; <em>ARRIVAL</em>", line: "Soft leather flats and a structured bag—stepping into the night with zero apology." },
-        { name: "Ananya", item: "Extreme Lingerie", title: "ANANYA // VELVET <em>CRAVING</em>", line: "Expressive eyes in dim light—wanting what isn't supposed to be said out loud." },
-        { name: "Aaradhya", item: "Thong", title: "AARADHYA // RAW <em>EDGE</em>", line: "Bold silhouette against an awkward crowd—heat rising beneath calm posture." },
-        { name: "Diya", item: "Harness", title: "DIYA // BOUND <em>FANTASY</em>", line: "Architectural straps framing curvy lines—every glance feels charged." },
-        { name: "Kavya", item: "Garter", title: "KAVYA // TENSION <em>LINE</em>", line: "Garter tension along deep brown curves—turning hesitation into magnetic pull." },
-        { name: "Meera", item: "T-shirt", title: "MEERA // UNFILTERED <em>FIT</em>", line: "Clinging knit and dark hair—raw reality in a room full of whispers." },
-        { name: "Riya", item: "Leather Flats & Bags", title: "RIYA // MIDNIGHT <em>WALK</em>", line: "Leather bag in hand, slow steps—commanding attention without asking for it." },
-        { name: "Tara", item: "Extreme Lingerie", title: "TARA // BARE <em>PROMISE</em>", line: "Lace and skin under warm glow—intimate desire cutting through awkwardness." },
-        { name: "Ayeza", item: "Thong", title: "AYEZA // HIGH <em>VOLTAGE</em>", line: "Sharp thong cut and deep eyes—unapologetic sensuality across every age." },
-        { name: "Mahira", item: "Harness", title: "MAHIRA // DARK <em>COMMAND</em>", line: "Harness geometry over rich curves—fantasy turned into physical presence." },
-        { name: "Sajal", item: "Garter", title: "SAJAL // SILENT <em>HUNGER</em>", line: "Garter clips and breathless poise—turning a tense moment into desire." },
-        { name: "Sana", item: "T-shirt", title: "SANA // RAW <em>BODY</em>", line: "Soft tee over bold curves—natural heat that changes the air around her." },
-        { name: "Yumna", item: "Leather Flats & Bags", title: "YUMNA // NIGHT <em>CLAIM</em>", line: "Supple leather flats and bag—owning the awkward edge with quiet fire." },
-        { name: "Zainab", item: "Extreme Lingerie", title: "ZAINAB // NO <em>SHAME</em>", line: "Extreme lingerie and kohl gaze—desire claimed without a single excuse." },
-        { name: "Mim", item: "Harness & Garter", title: "MIM // FINAL <em>SURRENDER</em>", line: "Harness and garter together—raw South Asian curves in full spotlight." }
+      const STORY_DECK = [
+        { code: "STORY // 01", title: "ORTHODOX RAW",     sub: "অর্থোডক্স র · ऑर्थोडॉक्स रॉ", stepA: 1,   stepB: 200 },
+        { code: "STORY // 02", title: "MICRO THONG SKIN", sub: "RAWx SKIN // 02",           stepA: 200, stepB: 30  },
+        { code: "STORY // 03", title: "GLUTES & EYES",    sub: "PASSION // 03",             stepA: 30,  stepB: 137 },
+        { code: "STORY // 04", title: "CURVES & THONGS",  sub: "ATELIER // 04",             stepA: 137, stepB: 89  },
+        { code: "STORY // 05", title: "HIDE & STEEL 15",  sub: "316L & VEGETABLE HIDE",     stepA: 89,  stepB: 241 }
       ];
 
-      let pool = { videos: [], images: [] };
-      let currentAct = 0;
+      const MASSIVE_ROUTES = [
+        { label: "SINGLE STORY",   url: "/single-story.html" },
+        { label: "ALL STORIES HUB",  url: "/stories-hub.html" },
+        { label: "ORTHODOX RAW",   url: "/orthodox-raw.html" },
+        { label: "MICRO GLUTES",   url: "/micro-glutes-eyes.html" },
+        { label: "CURVES THONGS",  url: "/curves-thongs.html" },
+        { label: "HIDE VAULT",     url: "/hardware-vault.html" },
+        { label: "CLEAN STAGE",    url: "/rawx-clean.html" },
+        { label: "REEL STRIP",     url: "/reel-strip.html" },
+        { label: "LOOKBOOK SPLIT", url: "/lookbook-split.html" },
+        { label: "BENTO MATRIX",   url: "/bento-matrix.html" },
+        { label: "THEME MATRIX",   url: "/theme-matrix.html" },
+        { label: "STORE BUILDER",  url: "/store-builder.html" },
+        { label: "PRESET VAULT",   url: "/preset-vault.html" },
+        { label: "SNAPSHOTS",      url: "/snapshot-vault.html" },
+        { label: "PAGES INDEX",    url: "/pages-index.html" },
+        { label: "MAIN HUB",       url: "/" }
+      ];
 
-      function pickVid(i) {
-        if (Array.isArray(pool.videos) && pool.videos.length > 0) {
-          return pool.videos[i % pool.videos.length];
+      let storyIndex = 0;
+      let videos = [];
+      let cursor = 0;
+      let currentPair = {};
+
+      function extractHubVideos(manifest) {
+        const list = [];
+        const seen = new Set();
+        function addUrl(u) {
+          if (typeof u === "string" && u.trim() && !seen.has(u.trim())) {
+            seen.add(u.trim());
+            list.push(u.trim());
+          }
         }
-        return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
+        if (manifest) {
+          if (Array.isArray(manifest.videos)) manifest.videos.forEach(addUrl);
+          Object.values(manifest).forEach((val) => {
+            if (Array.isArray(val)) {
+              val.forEach((item) => {
+                if (typeof item === "string" && /\.(mp4|webm|mov|m4v)(\?|$)/i.test(item)) addUrl(item);
+                else if (item && typeof item === "object") {
+                  const candidate = item.src || item.url || item.video;
+                  if (typeof candidate === "string") addUrl(candidate);
+                }
+              });
+            }
+          });
+        }
+        return list;
       }
 
-      function render20Acts() {
-        const host = document.getElementById("rawx-story-20-container");
-        if (!host) return;
-        host.innerHTML = ACTS.map((act, idx) => {
-          const num = String(idx + 1).padStart(2, "0");
-          const vid = pickVid(idx);
-          return `
-            <section id="story-act-${num}" class="rawx-story-act" data-act-index="${idx}">
-              <video class="rawx-story-vid" autoplay muted loop playsinline preload="metadata" src="${vid}"></video>
-              <div class="rawx-story-veil" aria-hidden="true"></div>
-              <div class="rawx-story-meta-top">
-                <span>ACT ${num} / 20 · ${act.name.toUpperCase()} · ${act.item.toUpperCase()}</span>
-                <span class="rawx-story-arch">RAWx · ARCH // RAKIB HIMON</span>
-              </div>
-              <h2 class="rawx-story-hero-title">${act.title}</h2>
-              <p class="rawx-story-hover-whisper">${act.line}</p>
-              <div class="rawx-story-bottom-bar">
-                <span class="rawx-story-tag-pill">RAWSKIN // ${act.item.toUpperCase()}</span>
-                <button type="button" class="rawx-story-action-btn" data-shuffle-act="${idx}">SHUFFLE REEL ↻</button>
-              </div>
-            </section>
-          `;
-        }).join("");
+      function pickVid(step) {
+        if (!videos.length) return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
+        cursor = (cursor + step + 19) % videos.length;
+        return videos[cursor];
+      }
 
-        host.querySelectorAll("[data-shuffle-act]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const actIdx = Number(btn.getAttribute("data-shuffle-act"));
-            const sec = host.querySelector(`[data-act-index="${actIdx}"]`);
-            const v = sec ? sec.querySelector("video") : null;
-            if (v && Array.isArray(pool.videos) && pool.videos.length > 0) {
-              v.src = pool.videos[Math.floor(Math.random() * pool.videos.length)];
+      function renderSingleStory() {
+        const host = document.getElementById("rawx-ss-stage");
+        if (!host) return;
+        const st = STORY_DECK[storyIndex % STORY_DECK.length];
+        const v1 = pickVid(st.stepA);
+        const v2 = pickVid(st.stepB);
+        currentPair = { ...st, v1, v2 };
+
+        host.innerHTML = `
+          <article class="rawx-ss-pane" data-ss-step="${st.stepA}" title="${st.title}">
+            <video autoplay muted loop playsinline preload="metadata" src="${v1}"></video>
+            <div class="rawx-ss-meta-top">
+              <span class="rawx-ss-code">${st.code}</span>
+            </div>
+            <div class="rawx-ss-meta-bottom">
+              <div class="rawx-ss-title">${st.title}</div>
+            </div>
+          </article>
+          <article class="rawx-ss-pane" data-ss-step="${st.stepB}" title="${st.sub}">
+            <video autoplay muted loop playsinline preload="metadata" src="${v2}"></video>
+            <div class="rawx-ss-meta-top">
+              <span class="rawx-ss-code">${st.sub}</span>
+            </div>
+            <div class="rawx-ss-meta-bottom">
+              <button type="button" class="rawx-ss-btn active" id="rawx-ss-next-inline" title="Next Story" aria-label="Next Story">→</button>
+            </div>
+          </article>
+        `;
+
+        host.querySelectorAll(".rawx-ss-pane").forEach((pane) => {
+          pane.addEventListener("mouseenter", () => {
+            const v = pane.querySelector("video");
+            const s = Number(pane.getAttribute("data-ss-step") || 30);
+            if (v && videos.length > 1) {
+              v.src = pickVid(s);
               v.play().catch(() => {});
             }
           });
         });
 
-        const blinkBtn = document.getElementById("rawx-story-blink-trigger");
-        if (blinkBtn && !blinkBtn.dataset.bound) {
-          blinkBtn.dataset.bound = "1";
-          blinkBtn.addEventListener("click", () => {
-            currentAct = (currentAct + 1) % ACTS.length;
-            const target = document.getElementById("story-act-" + String(currentAct + 1).padStart(2, "0"));
-            if (target) {
-              target.scrollIntoView({ behavior: "smooth", block: "start" });
-              const v = target.querySelector("video");
-              if (v && Array.isArray(pool.videos) && pool.videos.length > 0) {
-                v.src = pool.videos[Math.floor(Math.random() * pool.videos.length)];
-                v.play().catch(() => {});
-              }
-            }
+        const nextInline = document.getElementById("rawx-ss-next-inline");
+        if (nextInline) {
+          nextInline.addEventListener("click", () => {
+            storyIndex = (storyIndex + 1) % STORY_DECK.length;
+            renderSingleStory();
           });
         }
       }
 
+      function renderMassiveMenu() {
+        const grid = document.getElementById("rawx-mega-grid");
+        if (!grid) return;
+        grid.innerHTML = MASSIVE_ROUTES.map((item, idx) => `
+          <a class="rawx-mega-link" href="${item.url}" title="${item.label}">
+            <span class="rawx-mega-idx">${String(idx + 1).padStart(2, "0")} · ↗</span>
+            <span class="rawx-mega-name">${item.label}</span>
+            <span class="rawx-mega-route">${item.url}</span>
+          </a>
+        `).join("");
+      }
+
+      function toggleMassiveMenu() {
+        const panel = document.getElementById("rawx-mega-panel");
+        if (!panel) return;
+        const isOpen = panel.classList.toggle("is-open");
+        panel.setAttribute("aria-hidden", isOpen ? "false" : "true");
+        if (isOpen) renderMassiveMenu();
+      }
+
+      document.getElementById("rawx-ss-prev").addEventListener("click", () => {
+        storyIndex = (storyIndex - 1 + STORY_DECK.length) % STORY_DECK.length;
+        renderSingleStory();
+      });
+
+      document.getElementById("rawx-ss-next").addEventListener("click", () => {
+        storyIndex = (storyIndex + 1) % STORY_DECK.length;
+        renderSingleStory();
+      });
+
+      document.getElementById("rawx-ss-shuf").addEventListener("click", renderSingleStory);
+      document.getElementById("rawx-mega-shuf").addEventListener("click", renderMassiveMenu);
+      document.getElementById("rawx-rot-menu-btn").addEventListener("click", toggleMassiveMenu);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+        if (e.key === "m" || e.key === "M") toggleMassiveMenu();
+      });
+
+      document.getElementById("rawx-ss-push").addEventListener("click", () => {
+        const schema = {
+          engine: "RAWx-Section-OS",
+          story: currentPair.title || "SINGLE STORY",
+          currency: "USD",
+          sections: [
+            { id: "ss-1", type: "hero", title: "RAWx // " + (currentPair.title || "STORY"), step: currentPair.stepA || 1 },
+            { id: "ss-2", type: "theater", title: currentPair.sub || "REEL", step: currentPair.stepB || 200 }
+          ]
+        };
+        try { localStorage.setItem("rawx_active_schema_v1", JSON.stringify(schema)); } catch (e) {}
+        window.location.href = "/store-builder.html";
+      });
+
+      document.getElementById("rawx-ss-export").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ brand: "RAWx", activeStory: currentPair, routes: MASSIVE_ROUTES }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "rawx-single-story.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
       fetch("/rawx-root/media-manifest.json?v=" + Date.now())
         .then((r) => (r.ok ? r.json() : null))
-        .then((data) => { if (data) pool = data; })
+        .then((d) => { videos = extractHubVideos(d); })
         .catch(() => {})
-        .finally(render20Acts);
+        .finally(() => {
+          renderSingleStory();
+          renderMassiveMenu();
+        });
     })();
   </script>
-  <script defer src="/rawx-root/cinema-sections.js"></script>
-  <script defer src="/rawx-root/rawskin-titles.js"></script>
-  <script defer src="/rawx-root/responsive-clean.js"></script>
-  <script defer src="/rawx-root/hover-motion-fast.js"></script>
-<script defer src="/rawx-root/story-nav-next.js"></script>
-<script src="/rawx-root/force-blink-button.js"></script>
-<script src="/rawx-root/story-dock.js"></script>
-<script src="/rawx-root/story-dramatic-shuffle.js"></script>
-<script src="/rawx-root/distant-rhythm-shuffle.js"></script>
-<script defer src="/rawx-root/subtle-next-level.js"></script>
-<script defer src="/rawx-root/short-nav-icon-hover.js"></script>
-<script defer src="/rawx-root/vertical-movie-theater.js"></script>
-<script defer src="/rawx-root/dynamic-reveal.js"></script>
-<script defer src="/rawx-root/more-grids-stage.js"></script>
-<script defer src="/rawx-root/all-pages-healer.js"></script>
-<script defer src="/rawx-root/massive-governor.js"></script>
+  <script defer src="/rawx-root/massive-governor.js"></script>
+  <script defer src="/rawx-root/all-pages-healer.js"></script>
 <script defer src="/rawx-root/global-mega-menu.js"></script>
 <script defer src="/rawx-root/classic-mode-dock.js?v=2026"></script>
 <script defer src="/rawx-root/global-mega-menu.js?v=2026"></script>
 <script defer src="/rawx-root/root-stories-band.js?v=2026"></script>
+<script defer src="/rawx-root/story-tab-fix.js?v=2027"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

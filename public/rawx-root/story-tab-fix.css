@@ -1,0 +1,68 @@
+﻿/* RAWx Anti-Overlap Mini Pill & Unified Story Tab — Zero Italics, Low Text */
+* {
+  font-style: normal !important;
+  box-sizing: border-box;
+}
+
+/* Shrink and shift the legacy 01-02-03 floating pill away from bottom-right rotating button */
+div[style*="bottom"][style*="right"]:has(a[href*="story"]),
+nav[style*="bottom"][style*="right"]:has(a[href*="story"]),
+.story-dock,
+#story-dock,
+[class*="story-pill"],
+[id*="story-pill"] {
+  right: auto !important;
+  left: 50% !important;
+  bottom: 12px !important;
+  transform: translateX(-50%) scale(0.76) !important;
+  transform-origin: bottom center !important;
+  opacity: 0.72 !important;
+  z-index: 90 !important;
+  transition: opacity 0.2s ease, transform 0.2s ease !important;
+}
+
+div[style*="bottom"][style*="right"]:has(a[href*="story"]):hover,
+nav[style*="bottom"][style*="right"]:has(a[href*="story"]):hover,
+.story-dock:hover,
+#story-dock:hover {
+  opacity: 1 !important;
+  transform: translateX(-50%) scale(0.88) !important;
+}
+
+/* Compact Story Tab Bar for All Stories */
+.rawx-story-subbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  background: rgba(10, 10, 16, 0.94);
+  border-bottom: 1px solid rgba(250, 204, 21, 0.28);
+  position: relative;
+  z-index: 60;
+}
+
+.rawx-story-chip {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #12121b;
+  color: #f4f4f5;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.rawx-story-chip:hover,
+.rawx-story-chip.is-active {
+  transform: translateY(-1px);
+  border-color: #facc15;
+  background: #e11d48;
+  color: #ffffff;
+}
