@@ -1,0 +1,51 @@
+﻿* { font-style: normal !important; box-sizing: border-box; }
+
+html[data-rawx-mode="classic"] p:not(.rawx-story-hover-whisper) {
+  opacity: 1 !important;
+  max-height: none !important;
+  transform: none !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
+.rawx-mode-dock {
+  position: fixed !important;
+  left: 16px !important;
+  bottom: 16px !important;
+  z-index: 2147483640 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 5px 7px !important;
+  border-radius: 999px !important;
+  background: rgba(8, 8, 12, 0.94) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(250, 204, 21, 0.45) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85) !important;
+}
+
+.rawx-mode-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #12121a;
+  color: #facc15;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.rawx-mode-ico:hover,
+.rawx-mode-ico.is-active {
+  transform: translateY(-2px) scale(1.08);
+  background: #e11d48;
+  color: #ffffff;
+  border-color: #facc15;
+}
