@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAWx — STORY VOL. 03 // Obsession Raw</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;800;900&family=Syne:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/rawx-root/cinema-sections.css" />
+  <link rel="stylesheet" href="/rawx-root/rawskin-titles.css" />
+  <link rel="stylesheet" href="/rawx-root/responsive-clean.css" />
+  <link rel="stylesheet" href="/rawx-root/hover-motion-fast.css" />
+  <link rel="stylesheet" href="/rawx-root/story-page.css" />
+  <link rel="stylesheet" href="/rawx-root/story-button-fix.css" />
+  <link rel="stylesheet" href="/rawx-root/story-nav-next.css" />
+</head>
+<body style="margin:0;background:#050507;color:#f4f4f5;font-family:'Plus Jakarta Sans',sans-serif;">
+  <div class="rawx-story-top-blink-wrap">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;">
+      <button type="button" class="rawx-story-blink-btn" id="rawx-story3-blink-trigger">
+        <span class="rawx-story-blink-dot"></span>
+        <span>VOL. 03 // OBSESSION RAW</span>
+      </button>
+      <a href="/story.html" class="rawx-story-action-btn" style="text-decoration:none;">VOL. 01</a>
+      <a href="/story-two.html" class="rawx-story-action-btn" style="text-decoration:none;">VOL. 02</a>
+    </div>
+    <span class="rawx-story-brand-right">RAWx · RAWSKIN · ARCH // RAKIB HIMON</span>
+  </div>
+
+  <main id="rawx-story3-container"></main>
+
+  <script>
+    (function () {
+      const OBSESSION_ACTS = [
+        { name: "Naina", item: "Extreme Lingerie", title: "NAINA // FIXED <em>GAZE</em>", line: "Eyes locked across a crowded table—obsession building beneath calm breath." },
+        { name: "Zoya", item: "Thong", title: "ZOYA // RAW <em>FIXATION</em>", line: "High-cut line and dark hair—impossible to look away once the tension starts." },
+        { name: "Hania", item: "Harness", title: "HANIA // STRAP <em>OBSESSION</em>", line: "Straps drawn taut against brown curves—raw desire held at full stretch." },
+        { name: "Brishti", item: "Garter", title: "BRISHTI // SKIN <em>FEVER</em>", line: "Garter clip and warm skin—an awkward hush turned into pure obsession." },
+        { name: "Zara", item: "T-shirt", title: "ZARA // CLOSE <em>GRAVITY</em>", line: "Simple tee over rich curves—every slow step pulls focus deeper." },
+        { name: "Purnima", item: "Leather Flats & Bags", title: "PURNIMA // RAW <em>PURSUIT</em>", line: "Leather bag and quiet flats—walking out on her own terms with zero hesitation." },
+        { name: "Meera", item: "Extreme Lingerie", title: "MEERA // UNCUT <em>CRAVING</em>", line: "Lace and deep brown glow—obsession that stays long after the room goes quiet." },
+        { name: "Tara", item: "Thong", title: "TARA // BARE <em>INTENSITY</em>", line: "Bold thong cut and kohl eyes—unapologetic heat across every adult age." },
+        { name: "Kavya", item: "Harness", title: "KAVYA // TIGHT <em>GRIP</em>", line: "Harness framing curvy lines—fantasy and raw pressure in sharp focus." },
+        { name: "Diya", item: "Garter", title: "DIYA // SLOW <em>BURN</em>", line: "Garter tension along thigh lines—every glance feels heavier than words." }
+      ];
+
+      let pool = { videos: [], images: [] };
+      let idx = 0;
+
+      function pickVid(i) {
+        if (Array.isArray(pool.videos) && pool.videos.length > 0) {
+          return pool.videos[(i * 3 + 2) % pool.videos.length];
+        }
+        return "/rawx-lingerie-main/assets/videos/rawx-intro.mp4";
+      }
+
+      function renderObsession() {
+        const host = document.getElementById("rawx-story3-container");
+        if (!host) return;
+        host.innerHTML = OBSESSION_ACTS.map((act, i) => {
+          const num = String(i + 1).padStart(2, "0");
+          return `
+            <section id="story3-act-${num}" class="rawx-story-act" data-act3-index="${i}">
+              <video class="rawx-story-vid" autoplay muted loop playsinline preload="metadata" src="${pickVid(i)}"></video>
+              <div class="rawx-story-veil" aria-hidden="true"></div>
+              <div class="rawx-story-meta-top">
+                <span>VOL 03 · ACT ${num} / 10 · ${act.name.toUpperCase()} · ${act.item.toUpperCase()}</span>
+                <span class="rawx-story-arch">RAWx · ARCH // RAKIB HIMON</span>
+              </div>
+              <h2 class="rawx-story-hero-title">${act.title}</h2>
+              <p class="rawx-story-hover-whisper">${act.line}</p>
+              <div class="rawx-story-bottom-bar">
+                <span class="rawx-story-tag-pill">RAWSKIN // ${act.item.toUpperCase()}</span>
+                <button type="button" class="rawx-story-action-btn" data-shuffle3-act="${i}">SHUFFLE REEL ↻</button>
+              </div>
+            </section>
+          `;
+        }).join("");
+
+        host.querySelectorAll("[data-shuffle3-act]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const actIdx = Number(btn.getAttribute("data-shuffle3-act"));
+            const sec = host.querySelector(`[data-act3-index="${actIdx}"]`);
+            const v = sec ? sec.querySelector("video") : null;
+            if (v && Array.isArray(pool.videos) && pool.videos.length > 0) {
+              v.src = pool.videos[Math.floor(Math.random() * pool.videos.length)];
+              v.play().catch(() => {});
+            }
+          });
+        });
+
+        const blinkBtn = document.getElementById("rawx-story3-blink-trigger");
+        if (blinkBtn && !blinkBtn.dataset.bound) {
+          blinkBtn.dataset.bound = "1";
+          blinkBtn.addEventListener("click", () => {
+            idx = (idx + 1) % OBSESSION_ACTS.length;
+            const target = document.getElementById("story3-act-" + String(idx + 1).padStart(2, "0"));
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+              const v = target.querySelector("video");
+              if (v && Array.isArray(pool.videos) && pool.videos.length > 0) {
+                v.src = pool.videos[Math.floor(Math.random() * pool.videos.length)];
+                v.play().catch(() => {});
+              }
+            }
+          });
+        }
+      }
+
+      fetch("/rawx-root/media-manifest.json?v=" + Date.now())
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => { if (data) pool = data; })
+        .catch(() => {})
+        .finally(renderObsession);
+    })();
+  </script>
+  <script defer src="/rawx-root/cinema-sections.js"></script>
+  <script defer src="/rawx-root/rawskin-titles.js"></script>
+  <script defer src="/rawx-root/responsive-clean.js"></script>
+  <script defer src="/rawx-root/hover-motion-fast.js"></script>
+  <script defer src="/rawx-root/story-nav-next.js"></script>
+</body>
+</html>
