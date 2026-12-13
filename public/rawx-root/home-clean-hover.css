@@ -1,0 +1,59 @@
+﻿/* RAWx Home Page Clean Mode: Low Text Density + Mouse-Over Detail Cards (Zero Italics) */
+body.rawx-home-clean * {
+  font-style: normal !important;
+}
+
+/* Trim long descriptive paragraphs & helper sublines on Home while keeping headings/controls intact */
+body.rawx-home-clean main p,
+body.rawx-home-clean [class*="section"] > div > p,
+body.rawx-home-clean [class*="hero"] p,
+body.rawx-home-clean [class*="telemetry"] p,
+body.rawx-home-clean [class*="protocol"] p {
+  max-height: 0;
+  opacity: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  transition: max-height 0.25s ease, opacity 0.22s ease, margin 0.22s ease;
+}
+
+/* Reveal card/section details smoothly on mouse hover */
+body.rawx-home-clean article,
+body.rawx-home-clean [class*="card"],
+body.rawx-home-clean [class*="wing"],
+body.rawx-home-clean [class*="panel"] {
+  position: relative;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.rawx-home-clean article:hover,
+body.rawx-home-clean [class*="card"]:hover,
+body.rawx-home-clean [class*="wing"]:hover,
+body.rawx-home-clean [class*="panel"]:hover {
+  transform: translateY(-3px);
+  border-color: rgba(250, 204, 21, 0.45);
+}
+
+body.rawx-home-clean article:hover p,
+body.rawx-home-clean [class*="card"]:hover p,
+body.rawx-home-clean [class*="wing"]:hover p,
+body.rawx-home-clean [class*="panel"]:hover p,
+body.rawx-home-clean article:hover [class*="detail"],
+body.rawx-home-clean [class*="card"]:hover [class*="detail"],
+body.rawx-home-clean [class*="wing"]:hover [class*="detail"],
+body.rawx-home-clean [class*="panel"]:hover [class*="detail"] {
+  max-height: 160px;
+  opacity: 1;
+  margin-top: 6px !important;
+}
+
+/* Keep extra spec lines hidden until hover on compact cards */
+body.rawx-home-clean article [class*="detail"],
+body.rawx-home-clean [class*="card"] [class*="detail"],
+body.rawx-home-clean [class*="wing"] [class*="detail"],
+body.rawx-home-clean [class*="panel"] [class*="detail"] {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.24s ease, opacity 0.2s ease, margin 0.2s ease;
+}
