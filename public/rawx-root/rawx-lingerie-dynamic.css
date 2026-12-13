@@ -1,0 +1,31 @@
+﻿/* RAWx Lingerie — Dynamic Section Flow & Editorial Motion (Zero Italics) */
+* {
+  font-style: normal !important;
+}
+
+.rawx-lingerie-brand-mark {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@keyframes rawxBeautyDrift {
+  0% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.055) translate3d(0, -1.2%, 0);
+  }
+  100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+}
+
+.rawx-dyn-media-active {
+  animation: rawxBeautyDrift 14s ease-in-out infinite !important;
+  will-change: transform;
+}
+
+.rawx-dyn-media-active img,
+.rawx-dyn-media-active video {
+  object-position: 50% 18% !important;
+}
