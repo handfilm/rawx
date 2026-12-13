@@ -1,0 +1,27 @@
+﻿/* Fix Topbar Dropdown Clipping & Keep All Items Visible (Zero Italics) */
+* { font-style: normal !important; }
+
+header, nav {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 2147483600 !important;
+  overflow: visible !important;
+}
+
+header [role="menu"],
+nav [role="menu"],
+header [class*="dropdown"],
+nav [class*="dropdown"],
+header [class*="menu-panel"],
+nav [class*="menu-panel"],
+header ul ul,
+nav ul ul {
+  position: fixed !important;
+  top: 62px !important;
+  max-height: calc(100vh - 80px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  z-index: 2147483645 !important;
+  transform: none !important;
+  margin-top: 0 !important;
+}
